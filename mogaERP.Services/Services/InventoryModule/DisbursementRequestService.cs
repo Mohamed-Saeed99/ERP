@@ -5,6 +5,9 @@ using mogaERP.Domain.Common;
 using mogaERP.Domain.Contracts.InventoryModule.DisbursementRequest;
 using mogaERP.Domain.Interfaces.InventoryModule;
 using mogaERP.Domain.Interfaces.Notifications;
+using System.Globalization;
+using System.Numerics;
+using System.Threading;
 
 namespace mogaERP.Services.Services.InventoryModule;
 public class DisbursementRequestService(IUnitOfWork unitOfWork,
@@ -88,85 +91,151 @@ public class DisbursementRequestService(IUnitOfWork unitOfWork,
         }
     }
 
-    private async Task SendDisbursementRequestEmail(DisbursementRequest request, string action, CancellationToken cancellationToken)
-    {
+    private async Task SendDisbursementRequestEmail(DisbursementRequest request, string action, CancellationToken cancellationToken) 
+    { 
+         var culture = new CultureInfo("ar-EG");
+        var formattedDate = request.Date.HasValue ? request.Date.Value.ToString("dd MMMM yyyy", culture) : "—";
+
+        var targetName = await ResolveTargetNameAsync(request, cancellationToken);
+        var items = await ResolveItemsAsync(request, cancellationToken);
+
+        var approveUrl = $"https://hms-api.mogasoft.net/api/DisbursementRequest/{request.Id}/approve";
+        var rejectUrl = $"https://hms-api.mogasoft.net/api/DisbursementRequest/{request.Id}/reject";
+
         var email = new MimeMessage();
         email.From.Add(MailboxAddress.Parse("mogasoftpage@gmail.com"));
-        email.To.Add(MailboxAddress.Parse("magd@mogasoft.net"));
-        email.Subject = $" طلب صرف {request.Number} {action}";
+                email.To.Add(MailboxAddress.Parse("magd@mogasoft.net"));
+                email.Subject = $"طلب صرف ل {targetName}";
 
-
-        var approveUrl = $"https://mogasoft-erp.runasp.net/api/DisbursementRequest/{request.Id}/approve";
-        var rejectUrl = $"https://mogasoft-erp.runasp.net/api/DisbursementRequest/{request.Id}/reject";
-
-
-        email.Body = new TextPart(MimeKit.Text.TextFormat.Html)
+            email.Body = new TextPart(MimeKit.Text.TextFormat.Html)
         {
             Text = $@"
-<!DOCTYPE html>
-<html>
-<head>
-<meta charset='utf-8'>
-<style>
-    body {{
-        font-family: Arial, sans-serif;
-        background-color: #f4f6f9;
-        padding: 20px;
-        margin: 0;
-        direction: rtl;
-        text-align: right;
-    }}
-    /* باقي التنسيقات زي السابق */
-</style>
-</head>
-<body>
-<div class='container'>
-    <h3 style='color:#2c3e50; margin-top:0;'>🛒 طلب صرف — {request.Number}</h3>
-    <div class='info'>
-        <p><b>📅 التاريخ:</b> {request.Date:dd MMM yyyy}</p>
-        <p><b>🎯 معرف الهدف:</b> {request.TargetId}</p>
-        <p><b>📝 ملاحظات:</b> {request.Notes}</p>
-    </div>
-    <h4 style='color:#34495e;'>📦 الأصناف المطلوبة</h4>
-    <ul class='items'>
-        {string.Join("", request.Items.Select(i => $@"
-            <li>
-                <span>معرف الصنف:</span> {i.ItemId}<br/>
-                <span>الكمية:</span> {i.Quantity}<br/>
-                <span>معرف الطلب:</span> {i.DisbursementRequestId}
-            </li>
-        "))} 
-    </ul>
-<div class='btns'>
-    <a href='{approveUrl}' style='display:inline-block; padding:10px 20px; background-color:#28a745; color:white; text-decoration:none; border-radius:5px;'>✔ موافقة</a>
-    <a href='{rejectUrl}' style='display:inline-block; padding:10px 20px; background-color:#dc3545; color:white; text-decoration:none; border-radius:5px;'>✖ رفض</a>
-</div>
+                    <!DOCTYPE html>
+                    <html lang='ar'>
+                    <head>
+                    <meta charset='utf-8'>
+                    <style>
+                    body {{
+                        font-family: Tahoma, Arial, sans-serif;
+                        background-color: #f4f6f9;
+                        padding: 20px;
+                        direction: rtl;
+                    }}
 
-    <div class='footer'>
-        <p>تم الإرسال عبر نظام الصرف باستخدام MailKit &amp; MimeKit</p>
-        <p>&copy; 2025 جميع الحقوق محفوظة</p>
-    </div>
-</div>
-</body>
-</html>",
-            ContentTransferEncoding = ContentEncoding.Base64 
-        };
+                    .container {{
+                        max-width: 700px;
+                        background: #ffffff;
+                        margin: auto;
+                        padding: 20px;
+                        border-radius: 8px;
+                    }}
 
+                    h3 {{
+                        margin-top: 0;
+                        color: #2c3e50;
+                    }}
 
+                    .info p {{
+                        margin: 6px 0;
+                    }}
 
-        try
-        {
+                    table {{
+                        width: 100%;
+                        border-collapse: collapse;
+                        margin-top: 15px;
+                    }}
+
+                    table th, table td {{
+                        border: 1px solid #ddd;
+                        padding: 8px;
+                        text-align: center;
+                    }}
+
+                    table th {{
+                        background-color: #f1f1f1;
+                    }}
+
+                    .btns {{
+                        text-align: center;
+                        margin-top: 20px;
+                    }}
+
+                    .btn {{
+                        display: inline-block;
+                        padding: 10px 20px;
+                        margin: 0 5px;
+                        color: #fff;
+                        text-decoration: none;
+                        border-radius: 5px;
+                        font-weight: bold;
+                    }}
+
+                    .approve {{ background-color: #28a745; }}
+                    .reject  {{ background-color: #dc3545; }}
+
+                    .footer {{
+                        margin-top: 25px;
+                        font-size: 12px;
+                        color: #777;
+                        text-align: center;
+                    }}
+                    </style>
+                    </head>
+
+                    <body>
+                    <div class='container'>
+                        <h3>🛒 طلب صرف رقم {request.Number}</h3>
+
+                        <div class='info'>
+                            <p><b>📅 التاريخ:</b> {formattedDate}</p>
+                            <p><b>🎯 جهة الصرف:</b> {targetName}</p>
+                            <p><b>📝 ملاحظات:</b> {request.Notes ?? "—"}</p>
+                        </div>
+
+                        <h4>📦 الأصناف المطلوبة</h4>
+
+                        <table>
+                            <thead>
+                                <tr>
+                                    <th>#</th>
+                                    <th>اسم الصنف</th>
+                                    <th>الوحدة</th>
+                                    <th>الكمية</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                {string.Join("", items.Select((i, index) => $@"
+                                <tr>
+                                    <td>{index + 1}</td>
+                                    <td>{i.ItemName}</td>
+                                    <td>{i.Unit}</td>
+                                    <td>{i.Quantity}</td>
+                                </tr>
+                                "))}
+                            </tbody>
+                        </table>
+
+                        <div class='btns'>
+                            <a href='{approveUrl}' class='btn approve'>✔ موافقة</a>
+                            <a href='{rejectUrl}'  class='btn reject'>✖ رفض</a>
+                        </div>
+
+                        <div class='footer'>
+                            <p>تم الإرسال عبر نظام Infinity Clinic</p>
+                            <p>© 2025 جميع الحقوق محفوظة</p>
+                        </div>
+                    </div>
+                    </body>
+                    </html>",
+                    ContentTransferEncoding = ContentEncoding.Base64
+                };
+
             using var smtp = new MailKit.Net.Smtp.SmtpClient();
             await smtp.ConnectAsync("smtp.gmail.com", 587, MailKit.Security.SecureSocketOptions.StartTls, cancellationToken);
             await smtp.AuthenticateAsync("mogasoftpage@gmail.com", "hhgyblcvvntpperd", cancellationToken);
             await smtp.SendAsync(email, cancellationToken);
             await smtp.DisconnectAsync(true, cancellationToken);
         }
-        catch
-        {
-            throw;
-        }
-    }
 
 
 
@@ -626,11 +695,64 @@ public class DisbursementRequestService(IUnitOfWork unitOfWork,
                 return (null, "N/A");
         }
     }
+    private async Task<string> ResolveTargetNameAsync(DisbursementRequest request, CancellationToken cancellationToken)
+    {
+        if (!request.TargetId.HasValue)
+            return "—";
+
+        return request.Type switch
+        {
+            DisbursementRequestType.StoreTransfer =>
+                (await _unitOfWork.Repository<Store>()
+                    .GetByIdAsync(request.TargetId.Value, cancellationToken))?.Name
+                ?? "—",
+
+            DisbursementRequestType.DepartmentTransfer =>
+                (await _unitOfWork.Repository<JobDepartment>()
+                    .GetByIdAsync(request.TargetId.Value, cancellationToken))?.Name
+                ?? "—",
+
+            _ => "—"
+        };
+    }
+
+    private async Task<List<(string ItemName, decimal Quantity, string Unit)>> ResolveItemsAsync(DisbursementRequest request, CancellationToken cancellationToken)
+    {
+        var itemIds = request.Items
+            .Select(i => i.ItemId)
+            .Distinct()
+            .ToList();
+
+        if (!itemIds.Any())
+            return new();
+
+        var items = await _unitOfWork.Repository<Item>()
+            .Query(x => itemIds.Contains(x.Id))
+            .Select(x => new
+            {
+                x.Id,
+                x.Name,
+                UnitName = x.Unit.Name
+            })
+            .ToListAsync(cancellationToken);
+
+        return request.Items.Select(i =>
+        {
+            var item = items.FirstOrDefault(x => x.Id == i.ItemId);
+
+            return (
+                ItemName: item?.Name ?? "—",
+                Quantity: Convert.ToDecimal(i.Quantity),
+                Unit: item?.UnitName ?? "—"
+            );
+        }).ToList();
+    }
 
 
     // ----------- 
     // Notifications
     // -----------
+
     private async Task SendDisbursementRequestNotification(DisbursementRequest request, string action, CancellationToken cancellationToken)
     {
         try

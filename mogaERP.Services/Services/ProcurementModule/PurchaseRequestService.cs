@@ -11,6 +11,7 @@ using mogaERP.Domain.Entities;
 using mogaERP.Domain.Interfaces.Notifications;
 using mogaERP.Domain.Interfaces.ProcurementModule;
 using Org.BouncyCastle.Crypto.Macs;
+using System.Globalization;
 using System.Net.Mail;
 
 
@@ -94,146 +95,156 @@ public class PurchaseRequestService(
 
     private async Task SendPurchaseRequestEmail(PurchaseRequest request, string action, CancellationToken cancellationToken)
     {
-        var email = new MimeMessage();
-        email.From.Add(MailboxAddress.Parse("mogasoftpage@gmail.com"));
-        email.To.Add(MailboxAddress.Parse("magd@mogasoft.net"));
-        email.Subject = $"طلب شراء {request.RequestNumber} - {action}";
+            var culture = new CultureInfo("ar-EG");
+            var formattedDate = request.RequestDate.Value.ToString("dd MMMM yyyy", culture);
 
+            var approveUrl = $"https://erp-api.mogasoft.net/api/DisbursementRequest/{request.Id}/approve";
+            var rejectUrl = $"https://erp-api.mogasoft.net/api/DisbursementRequest/{request.Id}/reject";
 
+            var email = new MimeMessage();
+            email.From.Add(MailboxAddress.Parse("mogasoftpage@gmail.com"));
+            email.To.Add(MailboxAddress.Parse("magd@mogasoft.net"));
+            email.Subject = $"طلب شراء رقم {request.RequestNumber}";
 
-        var approveUrl = $"https://mogasoft-erp.runasp.net/api/PurchaseRequests/{request.Id}/approve";
-        var rejectUrl = $"https://mogasoft-erp.runasp.net/api/PurchaseRequests/{request.Id}/reject";
+            email.Body = new TextPart(MimeKit.Text.TextFormat.Html)
+            {
+                Text = $@"
+                <!DOCTYPE html>
+                <html lang='ar'>
+                <head>
+                <meta charset='utf-8'>
+                <style>
+                body {{
+                    font-family: Tahoma, Arial, sans-serif;
+                    background-color: #f4f6f9;
+                    padding: 20px;
+                    direction: rtl;
+                }}
 
-        email.Body = new TextPart(MimeKit.Text.TextFormat.Html)
-        {
-            Text = $@"
-<!DOCTYPE html>
-<html>
-<head>
-<meta charset='utf-8'>
-<style>
-    body {{
-        font-family: Arial, sans-serif;
-        background-color: #f4f6f9;
-        padding: 20px;
-        margin: 0;
-        direction: rtl;
-        text-align: right;
-    }}
-    .container {{
-        background: white;
-        max-width: 600px;
-        margin: auto;
-        padding: 20px;
-        border-radius: 12px;
-        box-shadow: 0 2px 10px rgba(0,0,0,0.1);
-    }}
-    .info {{
-        background: #f8f9fa;
-        padding: 12px;
-        border-radius: 8px;
-        margin-bottom: 15px;
-        color: #34495e;
-    }}
-    .items {{
-        padding: 0;
-        list-style: none;
-    }}
-    .items li {{
-        background: #ecf0f1;
-        padding: 10px;
-        margin-bottom: 8px;
-        border-radius: 6px;
-        font-size: 15px;
-        color: #2c3e50;
-    }}
-    .items li span {{
-        font-weight: bold;
-        color: #16a085;
-    }}
-    .btns {{
-        text-align: center;
-        margin-top: 20px;
-    }}
-    .approve-btn, .reject-btn {{
-        padding: 12px 25px;
-        border-radius: 30px;
-        font-size: 16px;
-        text-decoration: none;
-        font-weight: bold;
-        margin: 5px;
-        display: inline-block;
-        color: white;
-    }}
-    .approve-btn {{ background: #27ae60; }}
-    .reject-btn {{ background: #e74c3c; }}
-    .footer {{
-        text-align: center;
-        font-size: 13px;
-        color: #7f8c8d;
-        margin-top: 25px;
-        border-top: 1px solid #dcdde1;
-        padding-top: 15px;
-    }}
-</style>
-</head>
-<body>
+                .container {{
+                    max-width: 700px;
+                    background: #ffffff;
+                    margin: auto;
+                    padding: 20px;
+                    border-radius: 8px;
+                }}
 
-<div class='container'>
+                h3 {{
+                    margin-top: 0;
+                    color: #2c3e50;
+                }}
 
-    <h3 style='color:#2c3e50; margin-top:0;'>🛒 طلب شراء — {request.RequestNumber}</h3>
+                .info p {{
+                    margin: 6px 0;
+                }}
 
-    <div class='info'>
-        <p><b>🏪 معرف الفرع:</b> {request.StoreId}</p>
-        <p><b>🎯 الغرض:</b> {request.Purpose}</p>
-        <p><b>📅 تاريخ الطلب:</b> {request.RequestDate:dd MMM yyyy}</p>
-        <p><b>📝 ملاحظات:</b> {request.Notes}</p>
-    </div>
+                table {{
+                    width: 100%;
+                    border-collapse: collapse;
+                    margin-top: 15px;
+                }}
 
-    <h4 style='color:#34495e;'>📦 الأصناف المطلوبة</h4>
-    <ul class='items'>
-        {string.Join("", request.Items.Select(i => $@"
-            <li>
-                <span>معرف الصنف:</span> {i.ItemId}<br/>
-                <span>الكمية:</span> {i.Quantity}<br/>
-                <span>ملاحظات:</span> {i.Notes}
-            </li>
-        "))} 
-    </ul>
+                table th, table td {{
+                    border: 1px solid #ddd;
+                    padding: 8px;
+                    text-align: center;
+                }}
 
-    <div class='btns'>
-        <a href='{approveUrl}' class='approve-btn'>✔ موافقة</a>
-        <a href='{rejectUrl}' class='reject-btn'>✖ رفض</a>
-    </div>
+                table th {{
+                    background-color: #f1f1f1;
+                }}
 
-    <div class='footer'>
-        <p>تم الإرسال عبر نظام الشراء باستخدام MailKit &amp; MimeKit</p>
-        <p>&copy; 2025 جميع الحقوق محفوظة</p>
-    </div>
+                .btns {{
+                    text-align: center;
+                    margin-top: 20px;
+                }}
 
-</div>
+                .btn {{
+                    display: inline-block;
+                    padding: 10px 20px;
+                    margin: 0 5px;
+                    color: #fff;
+                    text-decoration: none;
+                    border-radius: 5px;
+                    font-weight: bold;
+                }}
 
-</body>
-</html>",
-            ContentTransferEncoding = ContentEncoding.Base64
-        };
+                .approve {{ background-color: #28a745; }}
+                .reject  {{ background-color: #dc3545; }}
 
+                .footer {{
+                    margin-top: 25px;
+                    font-size: 12px;
+                    color: #777;
+                    text-align: center;
+                }}
+                </style>
+                </head>
 
-        try
-        {
+                <body>
+                <div class='container'>
+                    <h3>🛒 طلب شراء رقم {request.RequestNumber}</h3>
+
+                    <div class='info'>
+                        <p><b>📅 تاريخ الطلب:</b> {formattedDate}</p>
+                        <p><b>🏪 المخزن:</b> {request.Store?.Name ?? $"#{request.StoreId}"}</p>
+                        <p><b>🎯 الغرض:</b> {request.Purpose}</p>
+                        <p><b>📝 ملاحظات:</b> {request.Notes ?? "—"}</p>
+                    </div>
+
+                    <h4>📦 الأصناف المطلوبة</h4>
+
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>#</th>
+                                <th>اسم الصنف</th>
+                                <th>الكمية</th>
+                                <th>ملاحظات</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            {string.Join("", request.Items.Select((i, index) => $@"
+                            <tr>
+                                <td>{index + 1}</td>
+                                <td>{i.Item?.Name ?? $"#{i.ItemId}"}</td>
+                                <td>{i.Quantity}</td>
+                                <td>{i.Notes ?? "—"}</td>
+                            </tr>
+                            "))}
+                        </tbody>
+                    </table>
+
+                    <div class='btns'>
+                        <a href='{approveUrl}' class='btn approve'>✔ موافقة</a>
+                        <a href='{rejectUrl}'  class='btn reject'>✖ رفض</a>
+                    </div>
+
+                    <div class='footer'>
+                        <p>تم الإرسال عبر نظام Infinity ERP</p>
+                        <p>© 2025 جميع الحقوق محفوظة</p>
+                    </div>
+                </div>
+                </body>
+                </html>",
+                ContentTransferEncoding = ContentEncoding.Base64
+            };
+
             using var smtp = new MailKit.Net.Smtp.SmtpClient();
-            await smtp.ConnectAsync("smtp.gmail.com", 587, MailKit.Security.SecureSocketOptions.StartTls, cancellationToken);
-            await smtp.AuthenticateAsync("mogasoftpage@gmail.com", "hhgyblcvvntpperd", cancellationToken);
+            await smtp.ConnectAsync(
+                "smtp.gmail.com",
+                587,
+                MailKit.Security.SecureSocketOptions.StartTls,
+                cancellationToken);
+
+            await smtp.AuthenticateAsync(
+                "mogasoftpage@gmail.com",
+                "hhgyblcvvntpperd",
+                cancellationToken);
+
             await smtp.SendAsync(email, cancellationToken);
             await smtp.DisconnectAsync(true, cancellationToken);
         }
-        catch
-        {
-            throw;
-        }
-    }
-
-
 
     public async Task<ApiResponse<string>> UpdatePurchaseRequestStatusAsync(int requestId, PurchaseStatus status)
     {
