@@ -51,7 +51,8 @@ builder.Services.AddCors(options =>
         policy.WithOrigins(
             "http://localhost:4200",
             "https://localhost:4200",
-            "https://erp.mogasoft.net"
+            "https://erp.mogasoft.net",
+            "https://acc.mogasoft.net"
         )
         .AllowAnyHeader()
         .AllowAnyMethod()
