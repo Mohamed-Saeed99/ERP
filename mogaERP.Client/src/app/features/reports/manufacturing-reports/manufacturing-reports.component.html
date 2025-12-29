@@ -142,7 +142,6 @@
     class="modal-dialog modal-xl modal-dialog-centered modal-dialog-scrollable"
   >
     <div class="modal-content">
-      <!-- Header -->
       <div class="modal-header justify-content-center position-relative">
         <h5
           class="modal-title fw-bold text-center"
@@ -152,8 +151,7 @@
         </h5>
       </div>
 
-      <!-- Body -->
-      <div class="modal-body p-3">
+      <div class="modal-body p-3" id="printManufacturingOrdersResults">
         <div *ngIf="manufacturingOrdersData.length > 0; else noData">
           <table class="table table-bordered table-hover">
             <thead class="table-light">
@@ -211,7 +209,6 @@
         </ng-template>
       </div>
 
-      <!-- Footer -->
       <div class="modal-footer justify-content-center">
         <button
           type="button"
@@ -330,7 +327,7 @@
         </h5>
       </div>
 
-      <div class="modal-body p-3">
+      <div class="modal-body p-3" id="printMaterialConsumptionResults">
         <div *ngIf="materialConsumptionData.length > 0; else noData">
           <table class="table table-bordered table-hover">
             <thead class="table-light">
@@ -481,7 +478,7 @@
       </div>
 
       <!-- Body -->
-      <div class="modal-body p-3">
+      <div class="modal-body p-3" id="printManufacturingOperationsResults">
         <div *ngIf="manufacturingOperationsData.length > 0; else noOpsData">
           <div class="table-responsive">
             <table class="table table-bordered table-hover">
@@ -728,7 +725,7 @@
       </div>
 
       <!-- Body -->
-      <div class="modal-body p-3">
+      <div class="modal-body p-3" id="printManufacturingOrderCostResults">
         <div *ngIf="manufacturingCostData.length > 0; else noData">
           <div class="table-responsive">
             <table
@@ -758,13 +755,15 @@
                     <td>{{ order.productName }}</td>
                     <td>{{ order.quantityPlanned }}</td>
                     <td>{{ order.quantityProduced }}</td>
-                    <td>{{ order.totalMaterialCost | number : "1.0-2" }}</td>
-                    <td>{{ order.totalLaborCost | number : "1.0-2" }}</td>
                     <td>
-                      {{ order.totalOperatingExpenses | number : "1.0-2" }}
+                      {{ order.totalMaterialCost | number : "1.2-2" }} جنيه
+                    </td>
+                    <td>{{ order.totalLaborCost | number : "1.2-2" }} جنيه</td>
+                    <td>
+                      {{ order.totalOperatingExpenses | number : "1.2-2" }} جنيه
                     </td>
                     <td class="fw-bold text-primary">
-                      {{ order.totalCost | number : "1.0-2" }}
+                      {{ order.totalCost | number : "1.2-2" }} جنيه
                     </td>
 
                     <td>
@@ -808,9 +807,11 @@
                                 <td>{{ item.itemName }}</td>
                                 <td>{{ item.quantityRequired }}</td>
                                 <td>{{ item.effectiveQuantity }}</td>
-                                <td>{{ item.unitCost | number : "1.0-2" }}</td>
+                                <td>
+                                  {{ item.unitCost | number : "1.2-2" }} جنيه
+                                </td>
                                 <td class="fw-bold">
-                                  {{ item.totalCost | number : "1.0-2" }}
+                                  {{ item.totalCost | number : "1.2-2" }} جنيه
                                 </td>
                               </tr>
                             </tbody>
@@ -846,9 +847,13 @@
                                 <td>{{ op.expectedHours }}</td>
                                 <td>{{ op.actualHours }}</td>
                                 <td class="fw-bold">
-                                  {{ op.laborCost | number : "1.0-3" }}
+                                  {{ op.laborCost | number : "1.2-2" }} جنيه
                                 </td>
-                                <td>{{ getStatus(op.status) }}</td>
+                                <td *ngIf="getStatus(op) as status">
+                                  <span [ngClass]="status.class">
+                                    {{ status.text }}
+                                  </span>
+                                </td>
                               </tr>
                             </tbody>
                           </table>
@@ -976,7 +981,7 @@
       </div>
 
       <!-- Body -->
-      <div class="modal-body p-3">
+      <div class="modal-body p-3" id="printMaterialUsageCostResults">
         <div *ngIf="materialUsageCostData.length > 0; else noData">
           <div class="table-responsive">
             <table
@@ -1191,7 +1196,7 @@
       </div>
 
       <!-- Body -->
-      <div class="modal-body p-3">
+      <div class="modal-body p-3" id="printManufacturingWasteItemsResults">
         <div *ngIf="manufacturingWasteItemsData.length > 0; else noData">
           <div class="table-responsive">
             <table class="table table-bordered align-middle text-center">

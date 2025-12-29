@@ -49,7 +49,7 @@ namespace mogaERP.Services.Services.Dashboard
                 .ToListAsync(cancellationToken);
 
             var expenseDetails = details
-                .Where(d => d.Account != null && d.Account.AccountNumber.StartsWith("3"))
+                .Where(d => d.Account != null && d.Account.AccountNumber.StartsWith("4"))
                 .Select(d => (d.Debit ?? 0m) - (d.Credit ?? 0m))
                 .Where(amount => amount != 0);
 
@@ -441,14 +441,22 @@ namespace mogaERP.Services.Services.Dashboard
             decimal expectedSalaries = await GetAccountBalanceByNumberAsync("4010101", cancellationToken);
 
 
-            decimal expectedBalance =
+            if (cashBalance < 1)
+            {
+                decimal expectedBalance = 0;
+                return expectedBalance;
+            }
+            else
+            {
+                decimal expectedBalance =
                 cashBalance
                 + expectedClientPayments
                 - expectedSupplierPayments
                 - totalExpectedExpenses
                 - expectedSalaries;
+                return expectedBalance;
+            }
 
-            return expectedBalance;
         }
 
         // help get expected Balance

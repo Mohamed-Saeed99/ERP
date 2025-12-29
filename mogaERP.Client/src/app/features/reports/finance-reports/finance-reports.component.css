@@ -6,10 +6,9 @@
   border-right: 5px solid var(--primary-color) !important;
 }
 .num-col {
-  width: 140px; /* 👈 غيّر الرقم حسب ما يناسب التصميم */
+  width: 140px;
   min-width: 140px;
   max-width: 140px;
-  /* text-align: end !important; */
   white-space: nowrap;
 }
 @media (max-width: 768px) {

@@ -17,9 +17,7 @@ public class ManufacturingReportService(IUnitOfWork unitOfWork, ILogger<Manufact
     private readonly IUnitOfWork _unitOfWork = unitOfWork;
     private readonly ILogger<ManufacturingReportService> _logger = logger;
 
-    public async Task<ApiResponse<List<ManufacturingOrderReportResult>>> GetManufacturingOrdersReportAsync(
-        GetManufacturingOrdersReportRequest request,
-        CancellationToken cancellationToken = default)
+    public async Task<ApiResponse<List<ManufacturingOrderReportResult>>> GetManufacturingOrdersReportAsync( GetManufacturingOrdersReportRequest request, CancellationToken cancellationToken = default)
     {
         try
         {

@@ -5,8 +5,8 @@ import { BehaviorSubject } from 'rxjs';
 
 @Injectable({ providedIn: 'root' })
 export class NotificationsService {
-  private apiUrl = 'https://mogasoft-erp.runasp.net/api/Notifications';
-  private hubUrl = 'https://mogasoft-erp.runasp.net/hubs/notifications';
+  private apiUrl = 'https://erp-api.mogasoft.net/api/Notifications';
+  private hubUrl = 'https://erp-api.mogasoft.net/hubs/notifications';
 
   private hubConnection!: signalR.HubConnection;
   private connectionStarted = false;

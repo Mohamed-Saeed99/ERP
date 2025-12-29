@@ -1448,7 +1448,7 @@ namespace mogaERP.Infrastructure.Migrations
 
                     b.HasIndex("UpdatedById");
 
-                    b.ToTable("ContractAttachment");
+                    b.ToTable("ContractAttachment", (string)null);
                 });
 
             modelBuilder.Entity("mogaERP.Domain.Entities.CostCenterTree", b =>
@@ -3662,7 +3662,7 @@ namespace mogaERP.Infrastructure.Migrations
 
                     b.HasIndex("UpdatedById");
 
-                    b.ToTable("ProductionOperationTemplate");
+                    b.ToTable("ProductionOperationTemplate", (string)null);
                 });
 
             modelBuilder.Entity("mogaERP.Domain.Entities.Project", b =>
