@@ -15,7 +15,7 @@
             </li>
           </ol>
         </nav>
-        <div class="d-flex gap-2">
+        <div class="d-flex gap-2 flex-res">
           <button class="btn-blue" (click)="createAccount(null)">
             إضافة حساب رئيسي
           </button>
@@ -99,7 +99,7 @@
             <button
               *ngIf="account.isParent"
               (click)="createAccount(account); $event.stopPropagation()"
-              class="btn-blue mx-2"
+              class="btn-blue mx-2 res-space"
             >
               إنشاء حساب
             </button>

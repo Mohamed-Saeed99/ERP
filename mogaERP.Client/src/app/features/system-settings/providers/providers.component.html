@@ -42,13 +42,13 @@
         </div>
         <div>
           <button
-            class="btn btn-danger gap-1"
+            class="btn btn-danger gap-1 res-space"
             type="button"
             (click)="toggleFilter()"
           >
             <i class="bi bi-funnel"></i> فلتر
           </button>
-          <app-table-utility> </app-table-utility>
+          <app-table-utility class="res-utility"> </app-table-utility>
         </div>
       </div>
       <div *ngIf="isFilterOpen">
@@ -59,84 +59,86 @@
         </app-table-filter>
       </div>
       <!-- Table -->
-      <table class="table table-bordered table-hover">
-        <thead class="table-light">
-          <tr>
-            <th>رقم المورد</th>
-            <th>إسم المورد</th>
-            <th>إسم المسئول</th>
-            <th>رقم الهاتف</th>
-            <th>الإجراءات</th>
-          </tr>
-        </thead>
-        <tbody *ngIf="providers">
-          <tr
-            *ngFor="
-              let provider of filterproviders.length
-                ? filterproviders
-                : providers;
-              trackBy: trackByProvider
-            "
-            [ngClass]="{ 'deleted-row': provider.isDeleted }"
-          >
-            <td class="id">{{ provider.id }}</td>
-            <td>{{ provider.name }}</td>
-            <td>{{ provider.responsibleName1 }}</td>
-            <td>{{ provider.phone1 }}</td>
-            <td class="text-center">
-              <div class="dropdown">
-                <button
-                  class="btn p-0 border-0 bg-transparent"
-                  type="button"
-                  data-bs-toggle="dropdown"
-                  aria-expanded="false"
-                >
-                  <i
-                    class="bi bi-three-dots fs-5"
-                    style="color: var(--text-blue)"
-                  ></i>
-                </button>
-                <ul
-                  class="dropdown-menu dropdown-menu-end custom-dropdown"
-                  dir="rtl"
-                >
-                  <li>
-                    <button
-                      class="dropdown-item"
-                      (click)="editProvider(provider.id)"
-                    >
-                      تعديل
-                    </button>
-                  </li>
-                  <hr class="m-0" />
-                  <li *ngIf="!provider.isDeleted">
-                    <button
-                      class="dropdown-item custom-danger"
-                      (click)="deleteProvider(provider.id)"
-                    >
-                      حذف
-                    </button>
-                  </li>
+      <div class="table-responsive">
+        <table class="table table-bordered table-hover">
+          <thead class="table-light">
+            <tr>
+              <th>رقم المورد</th>
+              <th>إسم المورد</th>
+              <th>إسم المسئول</th>
+              <th>رقم الهاتف</th>
+              <th>الإجراءات</th>
+            </tr>
+          </thead>
+          <tbody *ngIf="providers">
+            <tr
+              *ngFor="
+                let provider of filterproviders.length
+                  ? filterproviders
+                  : providers;
+                trackBy: trackByProvider
+              "
+              [ngClass]="{ 'deleted-row': provider.isDeleted }"
+            >
+              <td class="id">{{ provider.id }}</td>
+              <td>{{ provider.name }}</td>
+              <td>{{ provider.responsibleName1 }}</td>
+              <td>{{ provider.phone1 }}</td>
+              <td class="text-center">
+                <div class="dropdown">
+                  <button
+                    class="btn p-0 border-0 bg-transparent"
+                    type="button"
+                    data-bs-toggle="dropdown"
+                    aria-expanded="false"
+                  >
+                    <i
+                      class="bi bi-three-dots fs-5"
+                      style="color: var(--text-blue)"
+                    ></i>
+                  </button>
+                  <ul
+                    class="dropdown-menu dropdown-menu-end custom-dropdown"
+                    dir="rtl"
+                  >
+                    <li>
+                      <button
+                        class="dropdown-item"
+                        (click)="editProvider(provider.id)"
+                      >
+                        تعديل
+                      </button>
+                    </li>
+                    <hr class="m-0" />
+                    <li *ngIf="!provider.isDeleted">
+                      <button
+                        class="dropdown-item custom-danger"
+                        (click)="deleteProvider(provider.id)"
+                      >
+                        حذف
+                      </button>
+                    </li>
 
-                  <li *ngIf="provider.isDeleted">
-                    <button
-                      class="dropdown-item custom-warning"
-                      (click)="restoreProvider(provider.id)"
-                    >
-                      إلغاء الحذف
-                    </button>
-                  </li>
-                </ul>
-              </div>
-            </td>
-          </tr>
-        </tbody>
-        <tbody *ngIf="providers?.length === 0">
-          <tr>
-            <td colspan="6" class="text-center">لا يوجد موردين</td>
-          </tr>
-        </tbody>
-      </table>
+                    <li *ngIf="provider.isDeleted">
+                      <button
+                        class="dropdown-item custom-warning"
+                        (click)="restoreProvider(provider.id)"
+                      >
+                        إلغاء الحذف
+                      </button>
+                    </li>
+                  </ul>
+                </div>
+              </td>
+            </tr>
+          </tbody>
+          <tbody *ngIf="providers?.length === 0">
+            <tr>
+              <td colspan="6" class="text-center">لا يوجد موردين</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
 
       <!-- <div dir="rtl">
           <p-paginator

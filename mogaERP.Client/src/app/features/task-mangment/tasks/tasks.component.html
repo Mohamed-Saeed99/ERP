@@ -46,13 +46,13 @@
         </div>
         <div>
           <button
-            class="btn btn-danger gap-1"
+            class="btn btn-danger gap-1 res-space"
             type="button"
             (click)="toggleFilter()"
           >
             <i class="bi bi-funnel"></i> فلتر
           </button>
-          <app-table-utility> </app-table-utility>
+          <app-table-utility class="res-utility"> </app-table-utility>
         </div>
       </div>
       <div *ngIf="isFilterOpen">
@@ -62,137 +62,139 @@
         >
         </app-table-filter>
       </div>
-      <table class="table table-bordered table-hover">
-        <thead class="table-light">
-          <tr>
-            <th>رقم المهمة</th>
-            <th>اسم المهمة</th>
-            <th>فترة المهمة</th>
-            <th>الحالة</th>
-            <th>الأولوية</th>
-            <th>المسؤول</th>
-            <th>المرفقات</th>
-            <th></th>
-          </tr>
-        </thead>
-        <tbody>
-          <tr
-            *ngFor="let task of filtertasks?.length ? filtertasks : tasks"
-            [ngClass]="{ 'deleted-row': task.isDeleted }"
-          >
-            <td class="id">{{ task.taskNumber }}</td>
-            <td>{{ task.title | slice : 0 : 20 }}</td>
-            <td>
-              {{ task.startDate | date : "MM/dd/yyyy" }} -
-              {{ task.endDate | date : "MM/dd/yyyy" }}
-            </td>
-            <td>
-              <span
-                class="status-dot me-2"
-                [ngClass]="getStatusDotClass(task.status)"
-              ></span>
-              {{ task.status }}
-            </td>
-            <td>
-              <span
-                class="status-dot me-2"
-                [ngClass]="getPriorityDotClass(task.priority)"
-              ></span>
-              {{ task.priority }}
-            </td>
-            <td>
-              <span *ngFor="let emp of task.assignees">
-                <img
-                  [src]="
-                    emp.avatarPath
-                      ? apiBaseUrl + emp.avatarPath
-                      : '/assets/vendors/imgs/Avatar.png'
-                  "
-                  class="user-image"
-                  [alt]="emp.fullName"
-                  [title]="emp.fullName"
-                />
-              </span>
-            </td>
-            <td>
-              <span
-                *ngIf="task.files?.length > 0"
-                class="custom-badge bg-success"
-                >{{ task.files?.length }}</span
-              >
-              <span
-                *ngIf="task.files?.length === 0"
-                class="custom-badge bg-secondary"
-                >0</span
-              >
-            </td>
-            <td class="text-center">
-              <div class="dropdown">
-                <button
-                  class="btn p-0 border-0 bg-transparent"
-                  type="button"
-                  data-bs-toggle="dropdown"
-                  aria-expanded="false"
-                  (click)="$event.stopPropagation()"
+      <div class="table-responsive">
+        <table class="table table-bordered table-hover">
+          <thead class="table-light">
+            <tr>
+              <th>رقم المهمة</th>
+              <th>اسم المهمة</th>
+              <th>فترة المهمة</th>
+              <th>الحالة</th>
+              <th>الأولوية</th>
+              <th>المسؤول</th>
+              <th>المرفقات</th>
+              <th></th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr
+              *ngFor="let task of filtertasks?.length ? filtertasks : tasks"
+              [ngClass]="{ 'deleted-row': task.isDeleted }"
+            >
+              <td class="id">{{ task.taskNumber }}</td>
+              <td>{{ task.title | slice : 0 : 20 }}</td>
+              <td>
+                {{ task.startDate | date : "MM/dd/yyyy" }} -
+                {{ task.endDate | date : "MM/dd/yyyy" }}
+              </td>
+              <td>
+                <span
+                  class="status-dot me-2"
+                  [ngClass]="getStatusDotClass(task.status)"
+                ></span>
+                {{ task.status }}
+              </td>
+              <td>
+                <span
+                  class="status-dot me-2"
+                  [ngClass]="getPriorityDotClass(task.priority)"
+                ></span>
+                {{ task.priority }}
+              </td>
+              <td>
+                <span *ngFor="let emp of task.assignees">
+                  <img
+                    [src]="
+                      emp.avatarPath
+                        ? apiBaseUrl + emp.avatarPath
+                        : '/assets/vendors/imgs/Avatar.png'
+                    "
+                    class="user-image"
+                    [alt]="emp.fullName"
+                    [title]="emp.fullName"
+                  />
+                </span>
+              </td>
+              <td>
+                <span
+                  *ngIf="task.files?.length > 0"
+                  class="custom-badge bg-success"
+                  >{{ task.files?.length }}</span
                 >
-                  <i
-                    class="bi bi-three-dots fs-5"
-                    style="color: var(--text-blue)"
-                  ></i>
-                </button>
-                <ul
-                  class="dropdown-menu dropdown-menu-end custom-dropdown"
-                  dir="rtl"
+                <span
+                  *ngIf="task.files?.length === 0"
+                  class="custom-badge bg-secondary"
+                  >0</span
                 >
-                  <li *ngIf="!task.isRedirected">
-                    <button
-                      class="dropdown-item"
-                      data-bs-toggle="modal"
-                      data-bs-target="#addTaskModal"
-                      (click)="redirectTask(task)"
-                      [disabled]="task.isDeleted"
-                    >
-                      إعادة توجيه
-                    </button>
-                  </li>
-                  <hr class="m-0" *ngIf="!task.isRedirected" />
-                  <li>
-                    <button
-                      class="dropdown-item"
-                      (click)="openTaskModal(task.id)"
-                      [disabled]="task.isDeleted"
-                    >
-                      تحديث حالة المهمة
-                    </button>
-                  </li>
-                  <hr class="m-0" />
-                  <li *ngIf="!task.isDeleted">
-                    <button
-                      class="dropdown-item custom-danger"
-                      (click)="deleteTask(task.id)"
-                    >
-                      حذف
-                    </button>
-                  </li>
-                  <li *ngIf="task.isDeleted">
-                    <button
-                      class="dropdown-item custom-warning"
-                      (click)="deleteTask(task.id); $event.stopPropagation()"
-                    >
-                      استعادة
-                    </button>
-                  </li>
-                </ul>
-              </div>
-            </td>
-          </tr>
-        </tbody>
-        <tbody *ngIf="tasks?.length === 0">
-          <tr>
-            <td colspan="6" class="text-center">لا يوجد مهمات</td>
-          </tr>
-        </tbody>
-      </table>
+              </td>
+              <td class="text-center">
+                <div class="dropdown">
+                  <button
+                    class="btn p-0 border-0 bg-transparent"
+                    type="button"
+                    data-bs-toggle="dropdown"
+                    aria-expanded="false"
+                    (click)="$event.stopPropagation()"
+                  >
+                    <i
+                      class="bi bi-three-dots fs-5"
+                      style="color: var(--text-blue)"
+                    ></i>
+                  </button>
+                  <ul
+                    class="dropdown-menu dropdown-menu-end custom-dropdown"
+                    dir="rtl"
+                  >
+                    <li *ngIf="!task.isRedirected">
+                      <button
+                        class="dropdown-item"
+                        data-bs-toggle="modal"
+                        data-bs-target="#addTaskModal"
+                        (click)="redirectTask(task)"
+                        [disabled]="task.isDeleted"
+                      >
+                        إعادة توجيه
+                      </button>
+                    </li>
+                    <hr class="m-0" *ngIf="!task.isRedirected" />
+                    <li>
+                      <button
+                        class="dropdown-item"
+                        (click)="openTaskModal(task.id)"
+                        [disabled]="task.isDeleted"
+                      >
+                        تحديث حالة المهمة
+                      </button>
+                    </li>
+                    <hr class="m-0" />
+                    <li *ngIf="!task.isDeleted">
+                      <button
+                        class="dropdown-item custom-danger"
+                        (click)="deleteTask(task.id)"
+                      >
+                        حذف
+                      </button>
+                    </li>
+                    <li *ngIf="task.isDeleted">
+                      <button
+                        class="dropdown-item custom-warning"
+                        (click)="deleteTask(task.id); $event.stopPropagation()"
+                      >
+                        استعادة
+                      </button>
+                    </li>
+                  </ul>
+                </div>
+              </td>
+            </tr>
+          </tbody>
+          <tbody *ngIf="tasks?.length === 0">
+            <tr>
+              <td colspan="6" class="text-center">لا يوجد مهمات</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
 
       <!-- Pagination -->
       <div

@@ -18,7 +18,7 @@
         </nav>
         <div>
           <button
-            class="btn-blue"
+            class="btn-blue res-space"
             data-bs-toggle="modal"
             data-bs-target="#addOfferModal"
           >
@@ -54,13 +54,13 @@
         </div>
         <div>
           <button
-            class="btn btn-danger gap-1"
+            class="btn btn-danger gap-1 res-space"
             type="button"
             (click)="toggleFilter()"
           >
             <i class="bi bi-funnel"></i> فلتر
           </button>
-          <app-table-utility> </app-table-utility>
+          <app-table-utility class="res-utility"> </app-table-utility>
         </div>
       </div>
       <div *ngIf="isFilterOpen">
@@ -71,102 +71,104 @@
         </app-table-filter>
       </div>
 
-      <table class="table table-bordered table-hover">
-        <thead class="table-light">
-          <tr>
-            <th>رقم العرض</th>
-            <th>رقم طلب الشراء</th>
-            <th>تاريخ العرض</th>
-            <th>اسم المورد</th>
-            <th>الحالة</th>
-            <th></th>
-          </tr>
-        </thead>
-        <tbody *ngIf="priceQuotations.length > 0">
-          <tr
-            *ngFor="
-              let quotation of filterpriceQuotations.length
-                ? filterpriceQuotations
-                : priceQuotations;
-              trackBy: trackByQoute
-            "
-            [ngClass]="{ 'deleted-row': quotation.isDeleted }"
-          >
-            <td class="id">{{ quotation.quotationNumber }}</td>
-            <td>{{ quotation.purchaseRequestNumber }}</td>
-            <td>
-              {{ quotation.quotationDate | date : "dd/MM/yyyy, hh:mm a" }}
-            </td>
-            <td>{{ quotation.supplierName || "-" }}</td>
-            <td>
-              <span
-                class="status-dot me-2"
-                [ngClass]="getStatusDotClass(quotation.status)"
-              ></span>
-              {{ getStatusName(quotation.status) }}
-            </td>
-            <td class="text-center">
-              <div class="dropdown">
-                <button
-                  class="btn p-0 border-0 bg-transparent"
-                  type="button"
-                  data-bs-toggle="dropdown"
-                  aria-expanded="false"
-                >
-                  <i
-                    class="bi bi-three-dots fs-5"
-                    style="color: var(--text-blue)"
-                  ></i>
-                </button>
-                <ul
-                  class="dropdown-menu dropdown-menu-end custom-dropdown"
-                  dir="rtl"
-                >
-                  <li>
-                    <button
-                      class="dropdown-item"
-                      (click)="generatePriceQoutationPDFById(quotation.id)"
-                    >
-                      طباعة
-                    </button>
-                  </li>
-                  <hr class="m-0" />
-                  <li *ngIf="!quotation.isDeleted">
-                    <button
-                      class="dropdown-item"
-                      (click)="editPriceQoutation(quotation.id)"
-                    >
-                      تعديل
-                    </button>
-                  </li>
-                  <hr class="m-0" />
-                  <li *ngIf="!quotation.isDeleted">
-                    <button
-                      class="dropdown-item custom-danger"
-                      (click)="deletePriceQoutation(quotation.id)"
-                    >
-                      حذف
-                    </button>
-                  </li>
-                  <li *ngIf="quotation.isDeleted">
-                    <button
-                      class="dropdown-item custom-danger"
-                      (click)="restorePriceQoutation(quotation.id)"
-                    >
-                      الغاء الحذف
-                    </button>
-                  </li>
-                </ul>
-              </div>
-            </td>
-          </tr>
-        </tbody>
-        <tbody *ngIf="priceQuotations.length === 0">
-          <tr>
-            <td colspan="6" class="text-center">لا يوجد عروض أسعار</td>
-          </tr>
-        </tbody>
-      </table>
+      <div class="table-responsive">
+        <table class="table table-bordered table-hover">
+          <thead class="table-light">
+            <tr>
+              <th>رقم العرض</th>
+              <th>رقم طلب الشراء</th>
+              <th>تاريخ العرض</th>
+              <th>اسم المورد</th>
+              <th>الحالة</th>
+              <th></th>
+            </tr>
+          </thead>
+          <tbody *ngIf="priceQuotations.length > 0">
+            <tr
+              *ngFor="
+                let quotation of filterpriceQuotations.length
+                  ? filterpriceQuotations
+                  : priceQuotations;
+                trackBy: trackByQoute
+              "
+              [ngClass]="{ 'deleted-row': quotation.isDeleted }"
+            >
+              <td class="id">{{ quotation.quotationNumber }}</td>
+              <td>{{ quotation.purchaseRequestNumber }}</td>
+              <td>
+                {{ quotation.quotationDate | date : "dd/MM/yyyy, hh:mm a" }}
+              </td>
+              <td>{{ quotation.supplierName || "-" }}</td>
+              <td>
+                <span
+                  class="status-dot me-2"
+                  [ngClass]="getStatusDotClass(quotation.status)"
+                ></span>
+                {{ getStatusName(quotation.status) }}
+              </td>
+              <td class="text-center">
+                <div class="dropdown">
+                  <button
+                    class="btn p-0 border-0 bg-transparent"
+                    type="button"
+                    data-bs-toggle="dropdown"
+                    aria-expanded="false"
+                  >
+                    <i
+                      class="bi bi-three-dots fs-5"
+                      style="color: var(--text-blue)"
+                    ></i>
+                  </button>
+                  <ul
+                    class="dropdown-menu dropdown-menu-end custom-dropdown"
+                    dir="rtl"
+                  >
+                    <li>
+                      <button
+                        class="dropdown-item"
+                        (click)="generatePriceQoutationPDFById(quotation.id)"
+                      >
+                        طباعة
+                      </button>
+                    </li>
+                    <hr class="m-0" />
+                    <li *ngIf="!quotation.isDeleted">
+                      <button
+                        class="dropdown-item"
+                        (click)="editPriceQoutation(quotation.id)"
+                      >
+                        تعديل
+                      </button>
+                    </li>
+                    <hr class="m-0" />
+                    <li *ngIf="!quotation.isDeleted">
+                      <button
+                        class="dropdown-item custom-danger"
+                        (click)="deletePriceQoutation(quotation.id)"
+                      >
+                        حذف
+                      </button>
+                    </li>
+                    <li *ngIf="quotation.isDeleted">
+                      <button
+                        class="dropdown-item custom-danger"
+                        (click)="restorePriceQoutation(quotation.id)"
+                      >
+                        الغاء الحذف
+                      </button>
+                    </li>
+                  </ul>
+                </div>
+              </td>
+            </tr>
+          </tbody>
+          <tbody *ngIf="priceQuotations.length === 0">
+            <tr>
+              <td colspan="6" class="text-center">لا يوجد عروض أسعار</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
 
       <!-- Pagination -->
       <div

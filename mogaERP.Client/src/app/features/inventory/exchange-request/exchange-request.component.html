@@ -47,13 +47,13 @@
         </div>
         <div>
           <button
-            class="btn btn-danger gap-1"
+            class="btn btn-danger gap-1 res-space"
             type="button"
             (click)="toggleFilter()"
           >
             <i class="bi bi-funnel"></i> فلتر
           </button>
-          <app-table-utility> </app-table-utility>
+          <app-table-utility class="res-utility"> </app-table-utility>
         </div>
       </div>
       <div *ngIf="isFilterOpen">
@@ -65,112 +65,114 @@
       </div>
 
       <!-- Table -->
-      <table class="table table-bordered table-hover">
-        <thead class="table-light">
-          <tr>
-            <th>طلب الصرف</th>
-            <th>التاريخ</th>
-            <th>جهة الطلب</th>
-            <th>الحالة</th>
-            <th></th>
-          </tr>
-        </thead>
-        <tbody *ngIf="exchangeRequests">
-          <tr
-            *ngFor="
-              let order of filterexchangeRequests.length
-                ? filterexchangeRequests
-                : exchangeRequests;
-              trackBy: trackByExchangePermission
-            "
-            [ngClass]="{ 'deleted-row': order.isDeleted }"
-            (click)="openExchangeRequestDetails(order)"
-            style="cursor: pointer"
-          >
-            <td class="id">{{ order.number }}</td>
-            <td>{{ order.date | date : "dd/MM/yyyy, hh:mm a" }}</td>
-            <td>{{ order.targetName }}</td>
-            <td>
-              <span
-                class="status-dot me-2"
-                [ngClass]="getStatusDotClass(order.status)"
-              ></span>
-              {{ getStatusName(order.status) }}
-            </td>
-            <td class="text-center">
-              <div class="dropdown" (click)="$event.stopPropagation()">
-                <button
-                  class="btn p-0 border-0 bg-transparent"
-                  type="button"
-                  data-bs-toggle="dropdown"
-                  aria-expanded="false"
-                >
-                  <i
-                    class="bi bi-three-dots fs-5"
-                    style="color: var(--text-blue)"
-                  ></i>
-                </button>
-                <ul
-                  class="dropdown-menu dropdown-menu-end custom-dropdown"
-                  dir="rtl"
-                >
-                  <div *ngIf="order.status === 'Pending'">
+      <div class="table-responsive">
+        <table class="table table-bordered table-hover">
+          <thead class="table-light">
+            <tr>
+              <th>طلب الصرف</th>
+              <th>التاريخ</th>
+              <th>جهة الطلب</th>
+              <th>الحالة</th>
+              <th></th>
+            </tr>
+          </thead>
+          <tbody *ngIf="exchangeRequests">
+            <tr
+              *ngFor="
+                let order of filterexchangeRequests.length
+                  ? filterexchangeRequests
+                  : exchangeRequests;
+                trackBy: trackByExchangePermission
+              "
+              [ngClass]="{ 'deleted-row': order.isDeleted }"
+              (click)="openExchangeRequestDetails(order)"
+              style="cursor: pointer"
+            >
+              <td class="id">{{ order.number }}</td>
+              <td>{{ order.date | date : "dd/MM/yyyy, hh:mm a" }}</td>
+              <td>{{ order.targetName }}</td>
+              <td>
+                <span
+                  class="status-dot me-2"
+                  [ngClass]="getStatusDotClass(order.status)"
+                ></span>
+                {{ getStatusName(order.status) }}
+              </td>
+              <td class="text-center">
+                <div class="dropdown" (click)="$event.stopPropagation()">
+                  <button
+                    class="btn p-0 border-0 bg-transparent"
+                    type="button"
+                    data-bs-toggle="dropdown"
+                    aria-expanded="false"
+                  >
+                    <i
+                      class="bi bi-three-dots fs-5"
+                      style="color: var(--text-blue)"
+                    ></i>
+                  </button>
+                  <ul
+                    class="dropdown-menu dropdown-menu-end custom-dropdown"
+                    dir="rtl"
+                  >
+                    <div *ngIf="order.status === 'Pending'">
+                      <li>
+                        <button
+                          class="dropdown-item"
+                          (click)="approveExchangeRequest(order.id, 'Approved')"
+                        >
+                          موافقة
+                        </button>
+                      </li>
+                      <hr class="m-0" />
+                    </div>
                     <li>
                       <button
                         class="dropdown-item"
-                        (click)="approveExchangeRequest(order.id, 'Approved')"
+                        (click)="generateExchangeRequestPDFById(order.id)"
                       >
-                        موافقة
+                        طباعة
                       </button>
                     </li>
                     <hr class="m-0" />
-                  </div>
-                  <li>
-                    <button
-                      class="dropdown-item"
-                      (click)="generateExchangeRequestPDFById(order.id)"
-                    >
-                      طباعة
-                    </button>
-                  </li>
-                  <hr class="m-0" />
-                  <li *ngIf="!order.isDeleted">
-                    <button
-                      class="dropdown-item"
-                      (click)="editExchangePermission(order.id)"
-                    >
-                      تعديل
-                    </button>
-                  </li>
-                  <hr class="m-0" />
-                  <li *ngIf="!order.isDeleted">
-                    <button
-                      class="dropdown-item custom-danger"
-                      (click)="deleteExchangePermission(order.id)"
-                    >
-                      حذف
-                    </button>
-                  </li>
-                  <hr class="m-0" />
-                  <li *ngIf="order.isDeleted">
-                    <button
-                      class="dropdown-item custom-danger"
-                      (click)="restoreExchangePermission(order.id)"
-                    >
-                      إلغاء الحذف
-                    </button>
-                  </li>
-                </ul>
-              </div>
-            </td>
-          </tr>
-        </tbody>
-        <tbody *ngIf="exchangeRequests?.length === 0">
-          <tr>
-            <td colspan="6" class="text-center">لا يوجد طلب صرف</td>
-          </tr>
-        </tbody>
-      </table>
+                    <li *ngIf="!order.isDeleted">
+                      <button
+                        class="dropdown-item"
+                        (click)="editExchangePermission(order.id)"
+                      >
+                        تعديل
+                      </button>
+                    </li>
+                    <hr class="m-0" />
+                    <li *ngIf="!order.isDeleted">
+                      <button
+                        class="dropdown-item custom-danger"
+                        (click)="deleteExchangePermission(order.id)"
+                      >
+                        حذف
+                      </button>
+                    </li>
+                    <hr class="m-0" />
+                    <li *ngIf="order.isDeleted">
+                      <button
+                        class="dropdown-item custom-danger"
+                        (click)="restoreExchangePermission(order.id)"
+                      >
+                        إلغاء الحذف
+                      </button>
+                    </li>
+                  </ul>
+                </div>
+              </td>
+            </tr>
+          </tbody>
+          <tbody *ngIf="exchangeRequests?.length === 0">
+            <tr>
+              <td colspan="6" class="text-center">لا يوجد طلب صرف</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
       <!-- Pagination -->
       <div
         class="d-flex justify-content-between align-items-center mt-3"

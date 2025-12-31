@@ -42,84 +42,87 @@
       </div>
 
       <!-- Table -->
-      <table class="table table-bordered table-hover">
-        <thead class="table-light">
-          <tr>
-            <!-- <th>رقم أمر التصنيع</th> -->
-            <th>اسم</th>
-            <!-- <th>الكمية المطلوبة</th> -->
-            <th>المرحلة الحالية</th>
-            <th>وقت بداية المرحلة الحالية</th>
-            <th>المرحلة التالية</th>
-            <th>نسبة الإنجاز</th>
-            <th></th>
-          </tr>
-        </thead>
-        <tbody *ngIf="operations?.length > 0">
-          <tr
-            style="cursor: pointer"
-            *ngFor="let operation of operations; trackBy: trackByOperation"
-            (click)="openOrderDetails(operation)"
-          >
-            <!-- <td class="id">{{ operation.orderId }}</td> -->
-            <td>
-              عمليات تابعة لأمر تصنيع
-              <span class="id">{{ operation.orderNumber }}</span>
-            </td>
-            <!-- <td>{{ operation.quantity }}</td> -->
-            <td>{{ operation.currentOperationName || "منتهية" }}</td>
-            <td>
-              {{
-                operation.currentOperationStartTime | date : "yyyy-MM-dd HH:mm"
-              }}
-            </td>
-            <td>{{ operation.nextOperationName || "لا يوجد" }}</td>
-            <td [ngClass]="getProgressClass(operation.progressPercentage)">
-              {{ operation.progressPercentage }} %
-            </td>
-            <td (click)="$event.stopPropagation()" class="text-center">
-              <div class="dropdown">
-                <button
-                  class="btn p-0 border-0 bg-transparent"
-                  type="button"
-                  data-bs-toggle="dropdown"
-                  aria-expanded="false"
-                >
-                  <i
-                    class="bi bi-three-dots fs-5"
-                    style="color: var(--text-blue)"
-                  ></i>
-                </button>
-                <ul
-                  class="dropdown-menu dropdown-menu-end custom-dropdown"
-                  dir="rtl"
-                >
-                  <hr class="m-0" />
-                  <li>
-                    <button
-                      class="dropdown-item"
-                      (click)="
-                        openCompleteOperation(
-                          operation.orderId,
-                          operation.currentOperationId,
-                          operation.nextOperationName
-                        )
-                      "
-                    >
-                      اكمال العملية الحالية
-                    </button>
-                  </li>
-                </ul>
-              </div>
-            </td>
-          </tr>
-        </tbody>
-        <tbody *ngIf="operations?.length === 0">
-          <tr>
-            <td colspan="6" class="text-center">لا يوجد عمليات</td>
-          </tr>
-        </tbody>
-      </table>
+      <div class="table-responsive">
+        <table class="table table-bordered table-hover">
+          <thead class="table-light">
+            <tr>
+              <!-- <th>رقم أمر التصنيع</th> -->
+              <th>اسم</th>
+              <!-- <th>الكمية المطلوبة</th> -->
+              <th>المرحلة الحالية</th>
+              <th>وقت بداية المرحلة الحالية</th>
+              <th>المرحلة التالية</th>
+              <th>نسبة الإنجاز</th>
+              <th></th>
+            </tr>
+          </thead>
+          <tbody *ngIf="operations?.length > 0">
+            <tr
+              style="cursor: pointer"
+              *ngFor="let operation of operations; trackBy: trackByOperation"
+              (click)="openOrderDetails(operation)"
+            >
+              <!-- <td class="id">{{ operation.orderId }}</td> -->
+              <td>
+                عمليات تابعة لأمر تصنيع
+                <span class="id">{{ operation.orderNumber }}</span>
+              </td>
+              <!-- <td>{{ operation.quantity }}</td> -->
+              <td>{{ operation.currentOperationName || "منتهية" }}</td>
+              <td>
+                {{
+                  operation.currentOperationStartTime
+                    | date : "yyyy-MM-dd HH:mm"
+                }}
+              </td>
+              <td>{{ operation.nextOperationName || "لا يوجد" }}</td>
+              <td [ngClass]="getProgressClass(operation.progressPercentage)">
+                {{ operation.progressPercentage }} %
+              </td>
+              <td (click)="$event.stopPropagation()" class="text-center">
+                <div class="dropdown">
+                  <button
+                    class="btn p-0 border-0 bg-transparent"
+                    type="button"
+                    data-bs-toggle="dropdown"
+                    aria-expanded="false"
+                  >
+                    <i
+                      class="bi bi-three-dots fs-5"
+                      style="color: var(--text-blue)"
+                    ></i>
+                  </button>
+                  <ul
+                    class="dropdown-menu dropdown-menu-end custom-dropdown"
+                    dir="rtl"
+                  >
+                    <hr class="m-0" />
+                    <li>
+                      <button
+                        class="dropdown-item"
+                        (click)="
+                          openCompleteOperation(
+                            operation.orderId,
+                            operation.currentOperationId,
+                            operation.nextOperationName
+                          )
+                        "
+                      >
+                        اكمال العملية الحالية
+                      </button>
+                    </li>
+                  </ul>
+                </div>
+              </td>
+            </tr>
+          </tbody>
+          <tbody *ngIf="operations?.length === 0">
+            <tr>
+              <td colspan="6" class="text-center">لا يوجد عمليات</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
 
       <!-- Pagination -->
       <div

@@ -229,7 +229,18 @@
       display: none;
     }
   } */
-
+@media (max-width: 992px) {
+  .main {
+    overflow: hidden;
+  }
+  .sidebar {
+    width: 55% !important;
+  }
+  .sidebar.collapsed {
+    transition: 0.3s;
+    width: 15% !important;
+  }
+}
 .menu a i {
   min-width: 30px;
   text-align: center;

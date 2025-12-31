@@ -1,115 +1,125 @@
-#list-returns{
-    min-height: 100vh;
+#list-returns {
+  min-height: 100vh;
 }
-  #printableReturn {
-    position: relative;
-    min-height: 1122px;
+#printableReturn {
+  position: relative;
+  min-height: 1122px;
+}
+
+.invoice-box {
+  background: #fff;
+  border-radius: 8px;
+  box-shadow: 0 0 10px rgba(0, 0, 0, 0.1);
+  .invoice-header {
+    /* background-color: #d3d3d3; */
+    color: white;
+    /* padding: 20px; */
+    border-radius: 6px 6px 0 0;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
   }
-  
-  
-  .invoice-box {
-    background: #fff;
+  .invoice-header .logo {
+    font-size: 24px;
+    font-weight: bold;
+    color: #cc1e79;
+  }
+  .invoice-title {
+    color: #cc1e79;
+  }
+  .section-title {
+    color: #cc1e79;
+    font-weight: bold;
+    margin-top: 20px;
+  }
+  table th,
+  table td {
+    white-space: nowrap;
+    text-align: center;
+    vertical-align: middle;
+    border: 3px solid white;
+  }
+  table.table th {
+    background-color: #cc1e79;
+    color: white !important;
+    padding: 10px 15px;
+  }
+  tbody tr:nth-child(odd) {
+    background-color: red !important;
+  }
+  .serial {
+    width: 10%;
+  }
+  .th-blue {
+    background-color: #1287c2 !important;
+    color: white;
+    width: 15%;
+  }
+  .id-table {
+    font-weight: 700;
+  }
+  table.table td,
+  table.table th {
+    vertical-align: middle;
+  }
+  tfoot th {
+    background-color: #1287c2 !important;
+    color: white !important;
+  }
+  .total-box {
+    /* text-align: left; */
+  }
+  .total-box h5 {
+    background-color: #cc1e79;
+    color: white;
+    padding: 10px 15px;
+    display: inline-block;
+  }
+  .terms strong {
+    color: #cc1e79;
+    font-weight: bold;
+    margin-top: 20px;
+  }
+  .footer {
+    background-color: lightgray;
+    color: white;
+    padding: 15px;
+    margin-top: 30px;
+    border-radius: 0 0 6px 6px;
+  }
+  .footer i {
+    margin-left: 5px;
+  }
+  .signature .line {
+    width: 200px;
+    border-top: 1px solid lightgray;
+    margin-top: 40px;
+    margin-inline: auto;
+  }
+  .footer {
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    width: 100%;
+  }
+  .footer .bi {
+    background-color: #cc1e79;
+    color: white;
+    padding: 5px;
     border-radius: 8px;
-    box-shadow: 0 0 10px rgba(0,0,0,0.1);
-    .invoice-header {
-      /* background-color: #d3d3d3; */
-      color: white;
-      /* padding: 20px; */
-      border-radius: 6px 6px 0 0;
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-    }
-    .invoice-header .logo {
-      font-size: 24px;
-      font-weight: bold;
-      color: #CC1E79;
-    }
-    .invoice-title {
-      color: #CC1E79;
-    }
-    .section-title {
-      color: #CC1E79;
-      font-weight: bold;
-      margin-top: 20px;
-    }
-    table th , table td {
-      white-space: nowrap;
-      text-align: center;
-      vertical-align: middle;
-      border: 3px solid white;
-    }
-    table.table th {
-      background-color: #CC1E79;
-      color: white !important;
-      padding: 10px 15px;
-    }
-    tbody tr:nth-child(odd) {
-      background-color: red !important;
-    }       
-    .serial{
-        width: 10%;
-    }
-    .th-blue{
-        background-color: #1287C2 !important;
-        color: white;
-        width: 15%;
-    }
-    .id-table{
-        font-weight: 700;
-    }
-    table.table td, table.table th {
-      vertical-align: middle;
-    }
-    tfoot th{
-        background-color: #1287C2 !important;
-        color: white !important;
-    }
-    .total-box {
-      /* text-align: left; */
-    }
-    .total-box h5 {
-      background-color: #CC1E79;
-      color: white;
-      padding: 10px 15px;
-      display: inline-block;
-    }
-    .terms strong {
-      color: #CC1E79;
-      font-weight: bold;
-      margin-top: 20px;
-    }
-    .footer {
-      background-color: lightgray;
-      color: white;
-      padding: 15px;
-      margin-top: 30px;
-      border-radius: 0 0 6px 6px;
-    }
-    .footer i {
-      margin-left: 5px;
-    }
-    .signature .line {
-      width: 200px;
-      border-top: 1px solid lightgray;
-      margin-top: 40px;
-      margin-inline: auto;
-    }
-    .footer {
-      position: absolute;
-      bottom: 0;
-      left: 0;
-      width: 100%;
-    }    
-    .footer .bi{
-        background-color: #CC1E79;
-        color: white;
-        padding: 5px;
-        border-radius: 8px;
-    }
   }
-  
-  .form-check-input{
-    width: 1.3em !important;
-    height: 1.3em !important;
+}
+
+.form-check-input {
+  width: 1.3em !important;
+  height: 1.3em !important;
+}
+
+@media (max-width: 992px) {
+  .res-space {
+    margin: 4px !important;
   }
+  .res-utility {
+    display: block !important;
+  }
+}

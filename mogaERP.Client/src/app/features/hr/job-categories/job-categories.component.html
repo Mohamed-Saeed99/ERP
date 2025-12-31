@@ -47,13 +47,13 @@
         </div>
         <div>
           <button
-            class="btn btn-danger gap-1"
+            class="btn btn-danger gap-1 res-space"
             type="button"
             (click)="toggleFilter()"
           >
             <i class="bi bi-funnel"></i> فلتر
           </button>
-          <app-table-utility> </app-table-utility>
+          <app-table-utility class="res-utility"> </app-table-utility>
         </div>
       </div>
       <div *ngIf="isFilterOpen">
@@ -64,87 +64,89 @@
         </app-table-filter>
       </div>
       <!-- Table -->
-      <table class="table table-bordered table-hover table">
-        <thead class="table-light">
-          <tr>
-            <th>رقم المستوى</th>
-            <th>إسم المستوى</th>
-            <th>الحالة</th>
-            <th></th>
-          </tr>
-        </thead>
-        <tbody *ngIf="categories">
-          <tr
-            *ngFor="
-              let category of filtercategories.length
-                ? filtercategories
-                : categories;
-              trackBy: trackByCategory
-            "
-            [ngClass]="{ 'deleted-row': category.isDeleted }"
-          >
-            <td class="id">{{ category.id }}</td>
-            <td>{{ category.name }}</td>
-            <td>
-              <span
-                class="status-dot me-2"
-                [ngClass]="getStatusDotClass(category.status)"
-              ></span>
-              {{ getStatusName(category.status) }}
-            </td>
-            <td class="text-center">
-              <div class="dropdown">
-                <button
-                  class="btn p-0 border-0 bg-transparent"
-                  type="button"
-                  data-bs-toggle="dropdown"
-                  aria-expanded="false"
-                >
-                  <i
-                    class="bi bi-three-dots fs-5"
-                    style="color: var(--text-blue)"
-                  ></i>
-                </button>
-                <ul
-                  class="dropdown-menu dropdown-menu-end custom-dropdown"
-                  dir="rtl"
-                >
-                  <li>
-                    <button
-                      class="dropdown-item"
-                      (click)="editJobCategory(category.id)"
-                    >
-                      تعديل
-                    </button>
-                  </li>
-                  <hr class="m-0" />
-                  <li *ngIf="!category.isDeleted">
-                    <button
-                      class="dropdown-item custom-danger"
-                      (click)="deleteJobCategory(category.id)"
-                    >
-                      حذف
-                    </button>
-                  </li>
-                  <li *ngIf="category.isDeleted">
-                    <button
-                      class="dropdown-item custom-warning"
-                      (click)="restoreJobCategory(category.id)"
-                    >
-                      إلغاء الحذف
-                    </button>
-                  </li>
-                </ul>
-              </div>
-            </td>
-          </tr>
-        </tbody>
-        <tbody *ngIf="categories?.length === 0">
-          <tr>
-            <td colspan="4" class="text-center">لا يوجد مستويات</td>
-          </tr>
-        </tbody>
-      </table>
+      <div class="table-responsive">
+        <table class="table table-bordered table-hover">
+          <thead class="table-light">
+            <tr>
+              <th>رقم المستوى</th>
+              <th>إسم المستوى</th>
+              <th>الحالة</th>
+              <th></th>
+            </tr>
+          </thead>
+          <tbody *ngIf="categories">
+            <tr
+              *ngFor="
+                let category of filtercategories.length
+                  ? filtercategories
+                  : categories;
+                trackBy: trackByCategory
+              "
+              [ngClass]="{ 'deleted-row': category.isDeleted }"
+            >
+              <td class="id">{{ category.id }}</td>
+              <td>{{ category.name }}</td>
+              <td>
+                <span
+                  class="status-dot me-2"
+                  [ngClass]="getStatusDotClass(category.status)"
+                ></span>
+                {{ getStatusName(category.status) }}
+              </td>
+              <td class="text-center">
+                <div class="dropdown">
+                  <button
+                    class="btn p-0 border-0 bg-transparent"
+                    type="button"
+                    data-bs-toggle="dropdown"
+                    aria-expanded="false"
+                  >
+                    <i
+                      class="bi bi-three-dots fs-5"
+                      style="color: var(--text-blue)"
+                    ></i>
+                  </button>
+                  <ul
+                    class="dropdown-menu dropdown-menu-end custom-dropdown"
+                    dir="rtl"
+                  >
+                    <li>
+                      <button
+                        class="dropdown-item"
+                        (click)="editJobCategory(category.id)"
+                      >
+                        تعديل
+                      </button>
+                    </li>
+                    <hr class="m-0" />
+                    <li *ngIf="!category.isDeleted">
+                      <button
+                        class="dropdown-item custom-danger"
+                        (click)="deleteJobCategory(category.id)"
+                      >
+                        حذف
+                      </button>
+                    </li>
+                    <li *ngIf="category.isDeleted">
+                      <button
+                        class="dropdown-item custom-warning"
+                        (click)="restoreJobCategory(category.id)"
+                      >
+                        إلغاء الحذف
+                      </button>
+                    </li>
+                  </ul>
+                </div>
+              </td>
+            </tr>
+          </tbody>
+          <tbody *ngIf="categories?.length === 0">
+            <tr>
+              <td colspan="4" class="text-center">لا يوجد مستويات</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
     </div>
   </div>
 </main>

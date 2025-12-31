@@ -51,110 +51,112 @@
       </div>
 
       <!-- Table -->
-      <table class="table table-bordered table-hover table-responsive">
-        <thead class="table-light">
-          <tr>
-            <th>رقم الطلب</th>
-            <th>تاريخ الطلب</th>
-            <th>اسم المخزن</th>
-            <th>الغرض</th>
-            <th>الحالة</th>
-            <th></th>
-          </tr>
-        </thead>
-        <tbody *ngIf="purchaseRequests.length > 0">
-          <tr
-            *ngFor="let order of purchaseRequests; trackBy: trackByRequest"
-            [ngClass]="{ 'deleted-row': order.isDeleted }"
-            (click)="openPurchaseRequestDetails(order)"
-            style="cursor: pointer"
-          >
-            <td class="id">{{ order.requestNumber }}</td>
-            <td>
-              {{ order.requestDate | date : "dd/MM/yyyy, hh:mm a" }}
-            </td>
-            <td>{{ order.storeName }}</td>
-            <td>{{ order.purpose || "-" }}</td>
-            <td>
-              <span
-                class="status-dot me-2"
-                [ngClass]="getStatusDotClass(order.status)"
-              ></span>
-              {{ getStatusName(order.status) }}
-            </td>
-            <td class="text-center">
-              <div class="dropdown" (click)="$event.stopPropagation()">
-                <button
-                  class="btn p-0 border-0 bg-transparent"
-                  type="button"
-                  data-bs-toggle="dropdown"
-                  aria-expanded="false"
-                >
-                  <i
-                    class="bi bi-three-dots fs-5"
-                    style="color: var(--text-blue)"
-                  ></i>
-                </button>
-                <ul
-                  class="dropdown-menu dropdown-menu-end custom-dropdown"
-                  dir="rtl"
-                >
-                  <div *ngIf="order.status === 'Pending' && !order.isDeleted">
+      <div class="table-responsive">
+        <table class="table table-bordered table-hover">
+          <thead class="table-light">
+            <tr>
+              <th>رقم الطلب</th>
+              <th>تاريخ الطلب</th>
+              <th>اسم المخزن</th>
+              <th>الغرض</th>
+              <th>الحالة</th>
+              <th></th>
+            </tr>
+          </thead>
+          <tbody *ngIf="purchaseRequests.length > 0">
+            <tr
+              *ngFor="let order of purchaseRequests; trackBy: trackByRequest"
+              [ngClass]="{ 'deleted-row': order.isDeleted }"
+              (click)="openPurchaseRequestDetails(order)"
+              style="cursor: pointer"
+            >
+              <td class="id">{{ order.requestNumber }}</td>
+              <td>
+                {{ order.requestDate | date : "dd/MM/yyyy, hh:mm a" }}
+              </td>
+              <td>{{ order.storeName }}</td>
+              <td>{{ order.purpose || "-" }}</td>
+              <td>
+                <span
+                  class="status-dot me-2"
+                  [ngClass]="getStatusDotClass(order.status)"
+                ></span>
+                {{ getStatusName(order.status) }}
+              </td>
+              <td class="text-center">
+                <div class="dropdown" (click)="$event.stopPropagation()">
+                  <button
+                    class="btn p-0 border-0 bg-transparent"
+                    type="button"
+                    data-bs-toggle="dropdown"
+                    aria-expanded="false"
+                  >
+                    <i
+                      class="bi bi-three-dots fs-5"
+                      style="color: var(--text-blue)"
+                    ></i>
+                  </button>
+                  <ul
+                    class="dropdown-menu dropdown-menu-end custom-dropdown"
+                    dir="rtl"
+                  >
+                    <div *ngIf="order.status === 'Pending' && !order.isDeleted">
+                      <li>
+                        <button
+                          class="dropdown-item"
+                          (click)="approvePurchaseRequest(order.id)"
+                        >
+                          موافقة
+                        </button>
+                      </li>
+                      <hr class="m-0" />
+                    </div>
                     <li>
                       <button
                         class="dropdown-item"
-                        (click)="approvePurchaseRequest(order.id)"
+                        (click)="generatePurchaseRequestPDFById(order.id)"
                       >
-                        موافقة
+                        طباعة
                       </button>
                     </li>
                     <hr class="m-0" />
-                  </div>
-                  <li>
-                    <button
-                      class="dropdown-item"
-                      (click)="generatePurchaseRequestPDFById(order.id)"
-                    >
-                      طباعة
-                    </button>
-                  </li>
-                  <hr class="m-0" />
-                  <li *ngIf="!order.isDeleted">
-                    <button
-                      class="dropdown-item"
-                      (click)="editPurchaseRequest(order.id)"
-                    >
-                      تعديل
-                    </button>
-                  </li>
-                  <hr class="m-0" />
-                  <li *ngIf="!order.isDeleted">
-                    <button
-                      class="dropdown-item custom-danger"
-                      (click)="deletePurchaseRequest(order.id)"
-                    >
-                      حذف
-                    </button>
-                  </li>
-                  <li *ngIf="order.isDeleted">
-                    <button
-                      class="dropdown-item custom-danger"
-                      (click)="restorePurchaseRequest(order.id)"
-                    >
-                      إلغاء الحذف
-                    </button>
-                  </li>
-                </ul>
-              </div>
-            </td>
-          </tr>
-        </tbody>
-        <tbody *ngIf="purchaseRequests.length === 0">
-          <tr>
-            <td colspan="6" class="text-center">لا يوجد طلبات شراء</td>
-          </tr>
-        </tbody>
-      </table>
+                    <li *ngIf="!order.isDeleted">
+                      <button
+                        class="dropdown-item"
+                        (click)="editPurchaseRequest(order.id)"
+                      >
+                        تعديل
+                      </button>
+                    </li>
+                    <hr class="m-0" />
+                    <li *ngIf="!order.isDeleted">
+                      <button
+                        class="dropdown-item custom-danger"
+                        (click)="deletePurchaseRequest(order.id)"
+                      >
+                        حذف
+                      </button>
+                    </li>
+                    <li *ngIf="order.isDeleted">
+                      <button
+                        class="dropdown-item custom-danger"
+                        (click)="restorePurchaseRequest(order.id)"
+                      >
+                        إلغاء الحذف
+                      </button>
+                    </li>
+                  </ul>
+                </div>
+              </td>
+            </tr>
+          </tbody>
+          <tbody *ngIf="purchaseRequests.length === 0">
+            <tr>
+              <td colspan="6" class="text-center">لا يوجد طلبات شراء</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
       <!-- Pagination -->
       <div
         class="d-flex justify-content-between align-items-center mt-3"

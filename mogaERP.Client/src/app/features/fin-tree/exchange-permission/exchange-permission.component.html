@@ -51,103 +51,107 @@
       </div>
 
       <!-- Table -->
-      <table class="table table-bordered table-hover table">
-        <thead class="table-light">
-          <tr>
-            <th>رقم الاذن</th>
-            <th>تاريخ الإذن</th>
-            <th>الخزينة</th>
-            <th>مركز التكلفة</th>
-            <th>الحساب</th>
-            <th>المبلغ</th>
-            <th></th>
-          </tr>
-        </thead>
-        <tbody *ngIf="exchangePermissions">
-          <tr
-            *ngFor="
-              let exchangePermission of exchangePermissions;
-              trackBy: trackByExchangePermission
-            "
-            [ngClass]="{ 'deleted-row': exchangePermission.isDeleted }"
-          >
-            <td class="id">
-              {{ exchangePermission.dispensePermissionNumber }}
-            </td>
-            <td>
-              {{ exchangePermission.date | date : "dd/MM/yyyy, hh:mm a" }}
-            </td>
-            <td>{{ exchangePermission.treasuryName }}</td>
-            <td>
-              {{ getCostCenterNameById(exchangePermission.costCenterId) }}
-            </td>
-            <td>{{ getAccountNameById(exchangePermission.accountId) }}</td>
-            <td>{{ exchangePermission.amount | number : "1.2-2" }} جنيه</td>
-            <td class="text-center">
-              <div class="dropdown">
-                <button
-                  class="btn p-0 border-0 bg-transparent"
-                  type="button"
-                  data-bs-toggle="dropdown"
-                  aria-expanded="false"
-                >
-                  <i
-                    class="bi bi-three-dots fs-5"
-                    style="color: var(--text-blue)"
-                  ></i>
-                </button>
-                <ul
-                  class="dropdown-menu dropdown-menu-end custom-dropdown"
-                  dir="rtl"
-                >
-                  <li>
-                    <button
-                      class="dropdown-item"
-                      (click)="
-                        generateExchangePermissionPDFById(exchangePermission.id)
-                      "
-                    >
-                      طباعة
-                    </button>
-                  </li>
-                  <hr class="m-0" />
-                  <li *ngIf="!exchangePermission.isDeleted">
-                    <button
-                      class="dropdown-item"
-                      (click)="editPermission(exchangePermission.id)"
-                    >
-                      تعديل
-                    </button>
-                  </li>
-                  <hr class="m-0" />
-                  <li *ngIf="!exchangePermission.isDeleted">
-                    <button
-                      class="dropdown-item custom-danger"
-                      (click)="deletePermission(exchangePermission.id)"
-                    >
-                      حذف
-                    </button>
-                  </li>
-                  <hr class="m-0" />
-                  <li *ngIf="exchangePermission.isDeleted">
-                    <button
-                      class="dropdown-item custom-danger"
-                      (click)="restorePermission(exchangePermission.id)"
-                    >
-                      الغاء الحذف
-                    </button>
-                  </li>
-                </ul>
-              </div>
-            </td>
-          </tr>
-        </tbody>
-        <tbody *ngIf="exchangePermissions?.length === 0">
-          <tr>
-            <td colspan="5" class="text-center">لا يوجد أذون صرف</td>
-          </tr>
-        </tbody>
-      </table>
+      <div class="table-responsive">
+        <table class="table table-bordered table-hover">
+          <thead class="table-light">
+            <tr>
+              <th>رقم الاذن</th>
+              <th>تاريخ الإذن</th>
+              <th>الخزينة</th>
+              <th>مركز التكلفة</th>
+              <th>الحساب</th>
+              <th>المبلغ</th>
+              <th></th>
+            </tr>
+          </thead>
+          <tbody *ngIf="exchangePermissions">
+            <tr
+              *ngFor="
+                let exchangePermission of exchangePermissions;
+                trackBy: trackByExchangePermission
+              "
+              [ngClass]="{ 'deleted-row': exchangePermission.isDeleted }"
+            >
+              <td class="id">
+                {{ exchangePermission.dispensePermissionNumber }}
+              </td>
+              <td>
+                {{ exchangePermission.date | date : "dd/MM/yyyy, hh:mm a" }}
+              </td>
+              <td>{{ exchangePermission.treasuryName }}</td>
+              <td>
+                {{ getCostCenterNameById(exchangePermission.costCenterId) }}
+              </td>
+              <td>{{ getAccountNameById(exchangePermission.accountId) }}</td>
+              <td>{{ exchangePermission.amount | number : "1.2-2" }} جنيه</td>
+              <td class="text-center">
+                <div class="dropdown">
+                  <button
+                    class="btn p-0 border-0 bg-transparent"
+                    type="button"
+                    data-bs-toggle="dropdown"
+                    aria-expanded="false"
+                  >
+                    <i
+                      class="bi bi-three-dots fs-5"
+                      style="color: var(--text-blue)"
+                    ></i>
+                  </button>
+                  <ul
+                    class="dropdown-menu dropdown-menu-end custom-dropdown"
+                    dir="rtl"
+                  >
+                    <li>
+                      <button
+                        class="dropdown-item"
+                        (click)="
+                          generateExchangePermissionPDFById(
+                            exchangePermission.id
+                          )
+                        "
+                      >
+                        طباعة
+                      </button>
+                    </li>
+                    <hr class="m-0" />
+                    <li *ngIf="!exchangePermission.isDeleted">
+                      <button
+                        class="dropdown-item"
+                        (click)="editPermission(exchangePermission.id)"
+                      >
+                        تعديل
+                      </button>
+                    </li>
+                    <hr class="m-0" />
+                    <li *ngIf="!exchangePermission.isDeleted">
+                      <button
+                        class="dropdown-item custom-danger"
+                        (click)="deletePermission(exchangePermission.id)"
+                      >
+                        حذف
+                      </button>
+                    </li>
+                    <hr class="m-0" />
+                    <li *ngIf="exchangePermission.isDeleted">
+                      <button
+                        class="dropdown-item custom-danger"
+                        (click)="restorePermission(exchangePermission.id)"
+                      >
+                        الغاء الحذف
+                      </button>
+                    </li>
+                  </ul>
+                </div>
+              </td>
+            </tr>
+          </tbody>
+          <tbody *ngIf="exchangePermissions?.length === 0">
+            <tr>
+              <td colspan="5" class="text-center">لا يوجد أذون صرف</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
 
       <!-- Pagination -->
       <div

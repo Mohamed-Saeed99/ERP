@@ -51,73 +51,78 @@
       </div>
 
       <!-- Table -->
-      <table class="table table-bordered table-hover">
-        <thead class="table-light">
-          <tr>
-            <th>رقم أمر التصنيع</th>
-            <th>اسم المنتج</th>
-            <th>الكمية</th>
-            <th>تاريخ الانتهاء المخطط</th>
-            <th>الحالة</th>
-            <th></th>
-          </tr>
-        </thead>
-        <tbody *ngIf="productOrders?.length > 0">
-          <tr
-            *ngFor="let product of productOrders; trackBy: trackByProductOrder"
-          >
-            <td class="id">{{ product.orderNumber }}</td>
-            <td>{{ product.productName }}</td>
-            <td>{{ product.requiredQuantity }}</td>
-            <td>{{ product.plannedEndDate | date : "dd/MM/yyyy" }}</td>
-            <td>
-              <span
-                class="status-dot me-2"
-                [ngClass]="getStatusDotClass(product.orderStatus)"
-              ></span>
-              {{ getStatus(product.orderStatus) }}
-            </td>
-            <td class="text-center">
-              <div class="dropdown">
-                <button
-                  class="btn p-0 border-0 bg-transparent"
-                  type="button"
-                  data-bs-toggle="dropdown"
-                  aria-expanded="false"
-                >
-                  <i
-                    class="bi bi-three-dots fs-5"
-                    style="color: var(--text-blue)"
-                  ></i>
-                </button>
-                <ul
-                  class="dropdown-menu dropdown-menu-end custom-dropdown"
-                  dir="rtl"
-                >
-                  <hr class="m-0" />
-                  <li>
-                    <button
-                      class="btn btn-sm btn-primary w-100"
-                      [disabled]="
-                        getNextStatus(product.orderStatus) ===
-                        product.orderStatus
-                      "
-                      (click)="changeToNextStatus(product)"
-                    >
-                      {{ getNextStatusLabel(product.orderStatus) }}
-                    </button>
-                  </li>
-                </ul>
-              </div>
-            </td>
-          </tr>
-        </tbody>
-        <tbody *ngIf="products?.length === 0">
-          <tr>
-            <td colspan="6" class="text-center">لا يوجد منتجات</td>
-          </tr>
-        </tbody>
-      </table>
+      <div class="table-responsive">
+        <table class="table table-bordered table-hover">
+          <thead class="table-light">
+            <tr>
+              <th>رقم أمر التصنيع</th>
+              <th>اسم المنتج</th>
+              <th>الكمية</th>
+              <th>تاريخ الانتهاء المخطط</th>
+              <th>الحالة</th>
+              <th></th>
+            </tr>
+          </thead>
+          <tbody *ngIf="productOrders?.length > 0">
+            <tr
+              *ngFor="
+                let product of productOrders;
+                trackBy: trackByProductOrder
+              "
+            >
+              <td class="id">{{ product.orderNumber }}</td>
+              <td>{{ product.productName }}</td>
+              <td>{{ product.requiredQuantity }}</td>
+              <td>{{ product.plannedEndDate | date : "dd/MM/yyyy" }}</td>
+              <td>
+                <span
+                  class="status-dot me-2"
+                  [ngClass]="getStatusDotClass(product.orderStatus)"
+                ></span>
+                {{ getStatus(product.orderStatus) }}
+              </td>
+              <td class="text-center">
+                <div class="dropdown">
+                  <button
+                    class="btn p-0 border-0 bg-transparent"
+                    type="button"
+                    data-bs-toggle="dropdown"
+                    aria-expanded="false"
+                  >
+                    <i
+                      class="bi bi-three-dots fs-5"
+                      style="color: var(--text-blue)"
+                    ></i>
+                  </button>
+                  <ul
+                    class="dropdown-menu dropdown-menu-end custom-dropdown"
+                    dir="rtl"
+                  >
+                    <hr class="m-0" />
+                    <li>
+                      <button
+                        class="btn btn-sm btn-primary w-100"
+                        [disabled]="
+                          getNextStatus(product.orderStatus) ===
+                          product.orderStatus
+                        "
+                        (click)="changeToNextStatus(product)"
+                      >
+                        {{ getNextStatusLabel(product.orderStatus) }}
+                      </button>
+                    </li>
+                  </ul>
+                </div>
+              </td>
+            </tr>
+          </tbody>
+          <tbody *ngIf="products?.length === 0">
+            <tr>
+              <td colspan="6" class="text-center">لا يوجد منتجات</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
 
       <!-- Pagination -->
       <div

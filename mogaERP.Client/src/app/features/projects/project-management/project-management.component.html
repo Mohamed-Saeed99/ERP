@@ -49,77 +49,78 @@
         </div>
       </div>
       <!-- Table -->
-      <table class="table table-bordered table-hover table">
-        <thead class="table-light">
-          <tr>
-            <th>رقم المشروع</th>
-            <th>إسم المشروع</th>
-            <th>اسم العميل</th>
-            <th>تاريخ البداية</th>
-            <th>تاريخ النهاية</th>
-            <th>الميزانية</th>
+      <div class="table-responsive">
+        <table class="table table-bordered table-hover">
+          <thead class="table-light">
+            <tr>
+              <th>رقم المشروع</th>
+              <th>إسم المشروع</th>
+              <th>اسم العميل</th>
+              <th>تاريخ البداية</th>
+              <th>تاريخ النهاية</th>
+              <th>الميزانية</th>
 
-            <th class="text-center"></th>
-          </tr>
-        </thead>
-        <tbody *ngIf="projects">
-          <tr
-            *ngFor="let project of projects; trackBy: trackByProject"
-            (click)="viewProject(project.id)"
-            style="cursor: pointer"
-            class="hover-row"
-          >
-            <td class="id">{{ project.id }}</td>
-            <td>{{ project.name }}</td>
-            <td>{{ project.customerName || "-" }}</td>
-            <td>{{ project.startDate | date : "dd/MM/yyyy" }}</td>
-            <td>{{ project.endDate | date : "dd/MM/yyyy" }}</td>
-            <td>{{ project.budget | number : "1.2-2" }} جنيه</td>
-
-            <td
-              class="text-center"
-              (click)="openActionsMenu(project.id, $event)"
+              <th class="text-center"></th>
+            </tr>
+          </thead>
+          <tbody *ngIf="projects">
+            <tr
+              *ngFor="let project of projects; trackBy: trackByProject"
+              (click)="viewProject(project.id)"
+              style="cursor: pointer"
+              class="hover-row"
             >
-              <div class="dropdown">
-                <button
-                  class="btn p-0 border-0 bg-transparent"
-                  type="button"
-                  data-bs-toggle="dropdown"
-                  aria-expanded="false"
-                >
-                  <i
-                    class="bi bi-three-dots fs-5"
-                    style="color: var(--text-blue)"
-                  ></i>
-                </button>
-                <ul
-                  class="dropdown-menu dropdown-menu-end custom-dropdown"
-                  dir="rtl"
-                >
-                  <li>
-                    <button
-                      class="dropdown-item"
-                      (click)="editProject(project.id)"
-                    >
-                      تعديل
-                    </button>
-                  </li>
-                  <hr class="m-0" />
-                  <li>
-                    <button
-                      class="dropdown-item custom-danger"
-                      (click)="deleteProject(project.id)"
-                    >
-                      حذف
-                    </button>
-                  </li>
-                </ul>
-              </div>
-            </td>
-          </tr>
-        </tbody>
-      </table>
+              <td class="id">{{ project.id }}</td>
+              <td>{{ project.name }}</td>
+              <td>{{ project.customerName || "-" }}</td>
+              <td>{{ project.startDate | date : "dd/MM/yyyy" }}</td>
+              <td>{{ project.endDate | date : "dd/MM/yyyy" }}</td>
+              <td>{{ project.budget | number : "1.2-2" }} جنيه</td>
 
+              <td
+                class="text-center"
+                (click)="openActionsMenu(project.id, $event)"
+              >
+                <div class="dropdown">
+                  <button
+                    class="btn p-0 border-0 bg-transparent"
+                    type="button"
+                    data-bs-toggle="dropdown"
+                    aria-expanded="false"
+                  >
+                    <i
+                      class="bi bi-three-dots fs-5"
+                      style="color: var(--text-blue)"
+                    ></i>
+                  </button>
+                  <ul
+                    class="dropdown-menu dropdown-menu-end custom-dropdown"
+                    dir="rtl"
+                  >
+                    <li>
+                      <button
+                        class="dropdown-item"
+                        (click)="editProject(project.id)"
+                      >
+                        تعديل
+                      </button>
+                    </li>
+                    <hr class="m-0" />
+                    <li>
+                      <button
+                        class="dropdown-item custom-danger"
+                        (click)="deleteProject(project.id)"
+                      >
+                        حذف
+                      </button>
+                    </li>
+                  </ul>
+                </div>
+              </td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
       <!-- Pagination -->
       <div
         class="d-flex justify-content-between align-items-center mt-3"

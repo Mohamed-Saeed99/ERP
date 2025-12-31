@@ -1,4 +1,11 @@
-#list-exchange-requests{
-    min-height: 100vh;
+#list-exchange-requests {
+  min-height: 100vh;
 }
-
+@media (max-width: 992px) {
+  .res-space {
+    margin: 4px !important;
+  }
+  .res-utility {
+    display: block !important;
+  }
+}

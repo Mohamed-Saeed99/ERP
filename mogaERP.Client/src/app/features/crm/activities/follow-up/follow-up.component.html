@@ -47,13 +47,13 @@
         </div>
         <div>
           <button
-            class="btn btn-outline-secondary gap-1"
+            class="btn btn-outline-secondary gap-1 res-space"
             type="button"
             (click)="toggleFilter()"
           >
             <i class="bi bi-funnel"></i> فلتر
           </button>
-          <app-table-utility> </app-table-utility>
+          <app-table-utility class="res-utility"> </app-table-utility>
         </div>
       </div>
       <div *ngIf="isFilterOpen">
@@ -64,91 +64,93 @@
         </app-table-filter>
       </div>
       <!-- Table -->
-      <table class="table table-bordered table-hover">
-        <thead class="table-light">
-          <tr>
-            <th>م</th>
-            <th>اسم العميل</th>
-            <th>رقم الهاتف</th>
-            <th>تاريخ التواصل</th>
-            <th>تاريخ المتابعة</th>
-            <th>العملية القادمة</th>
-            <th>النتيجة</th>
-            <th></th>
-          </tr>
-        </thead>
-        <tbody *ngIf="followUps?.length > 0">
-          <tr
-            *ngFor="
-              let followUp of filterfollowUps?.length
-                ? filterfollowUps
-                : followUps;
-              trackBy: trackByFollowUp;
-              let i = index
-            "
-            [ngClass]="{ 'deleted-row': followUp.isDeleted }"
-          >
-            <td class="id">{{ i + 1 }}</td>
-            <td>{{ followUp.customerName }}</td>
-            <td>{{ followUp.customerPhone }}</td>
-            <td>{{ followUp.scheduledDate | date : "dd/MM/yyyy" }}</td>
-            <td>{{ followUp.followUpDate | date : "dd/MM/yyyy" }}</td>
-            <td>{{ followUp.nextAction }}</td>
-            <td>{{ outcomeMap[followUp.outcome] || "غير معروف" }}</td>
-            <td class="text-center">
-              <div class="dropdown">
-                <button
-                  class="btn p-0 border-0 bg-transparent"
-                  type="button"
-                  data-bs-toggle="dropdown"
-                  aria-expanded="false"
-                >
-                  <i
-                    class="bi bi-three-dots fs-5"
-                    style="color: var(--text-blue)"
-                  ></i>
-                </button>
-                <ul
-                  class="dropdown-menu dropdown-menu-end custom-dropdown"
-                  dir="rtl"
-                >
-                  <li>
-                    <button
-                      class="dropdown-item custom-success"
-                      (click)="editFollowUp(followUp.id)"
-                    >
-                      تعديل
-                    </button>
-                  </li>
-                  <hr class="m-0" />
-                  <hr class="m-0" />
-                  <li *ngIf="!followUp.isDeleted">
-                    <button
-                      class="dropdown-item custom-danger"
-                      (click)="deleteFollowUp(followUp.id)"
-                    >
-                      حذف
-                    </button>
-                  </li>
-                  <li *ngIf="followUp.isDeleted">
-                    <button
-                      class="dropdown-item custom-warning"
-                      (click)="restoreFollowUp(followUp.id)"
-                    >
-                      إلغاء الحذف
-                    </button>
-                  </li>
-                </ul>
-              </div>
-            </td>
-          </tr>
-        </tbody>
-        <tbody *ngIf="followUps?.length === 0">
-          <tr>
-            <td colspan="6" class="text-center">لا يوجد متابعات</td>
-          </tr>
-        </tbody>
-      </table>
+      <div class="table-responsive">
+        <table class="table table-bordered table-hover">
+          <thead class="table-light">
+            <tr>
+              <th>م</th>
+              <th>اسم العميل</th>
+              <th>رقم الهاتف</th>
+              <th>تاريخ التواصل</th>
+              <th>تاريخ المتابعة</th>
+              <th>العملية القادمة</th>
+              <th>النتيجة</th>
+              <th></th>
+            </tr>
+          </thead>
+          <tbody *ngIf="followUps?.length > 0">
+            <tr
+              *ngFor="
+                let followUp of filterfollowUps?.length
+                  ? filterfollowUps
+                  : followUps;
+                trackBy: trackByFollowUp;
+                let i = index
+              "
+              [ngClass]="{ 'deleted-row': followUp.isDeleted }"
+            >
+              <td class="id">{{ i + 1 }}</td>
+              <td>{{ followUp.customerName }}</td>
+              <td>{{ followUp.customerPhone }}</td>
+              <td>{{ followUp.scheduledDate | date : "dd/MM/yyyy" }}</td>
+              <td>{{ followUp.followUpDate | date : "dd/MM/yyyy" }}</td>
+              <td>{{ followUp.nextAction }}</td>
+              <td>{{ outcomeMap[followUp.outcome] || "غير معروف" }}</td>
+              <td class="text-center">
+                <div class="dropdown">
+                  <button
+                    class="btn p-0 border-0 bg-transparent"
+                    type="button"
+                    data-bs-toggle="dropdown"
+                    aria-expanded="false"
+                  >
+                    <i
+                      class="bi bi-three-dots fs-5"
+                      style="color: var(--text-blue)"
+                    ></i>
+                  </button>
+                  <ul
+                    class="dropdown-menu dropdown-menu-end custom-dropdown"
+                    dir="rtl"
+                  >
+                    <li>
+                      <button
+                        class="dropdown-item custom-success"
+                        (click)="editFollowUp(followUp.id)"
+                      >
+                        تعديل
+                      </button>
+                    </li>
+                    <hr class="m-0" />
+                    <hr class="m-0" />
+                    <li *ngIf="!followUp.isDeleted">
+                      <button
+                        class="dropdown-item custom-danger"
+                        (click)="deleteFollowUp(followUp.id)"
+                      >
+                        حذف
+                      </button>
+                    </li>
+                    <li *ngIf="followUp.isDeleted">
+                      <button
+                        class="dropdown-item custom-warning"
+                        (click)="restoreFollowUp(followUp.id)"
+                      >
+                        إلغاء الحذف
+                      </button>
+                    </li>
+                  </ul>
+                </div>
+              </td>
+            </tr>
+          </tbody>
+          <tbody *ngIf="followUps?.length === 0">
+            <tr>
+              <td colspan="6" class="text-center">لا يوجد متابعات</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
 
       <!-- Pagination -->
       <div

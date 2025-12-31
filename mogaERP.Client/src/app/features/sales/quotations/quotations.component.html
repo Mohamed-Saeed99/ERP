@@ -47,13 +47,13 @@
         </div>
         <div>
           <button
-            class="btn btn-danger gap-1"
+            class="btn btn-danger gap-1 res-space"
             type="button"
             (click)="toggleFilter()"
           >
             <i class="bi bi-funnel"></i> فلتر
           </button>
-          <app-table-utility> </app-table-utility>
+          <app-table-utility class="res-utility"> </app-table-utility>
         </div>
       </div>
       <div *ngIf="isFilterOpen">
@@ -64,93 +64,95 @@
         </app-table-filter>
       </div>
       <!-- Table -->
-      <table class="table table-bordered table-hover">
-        <thead class="table-light">
-          <tr>
-            <th>رقم العرض</th>
-            <th>تاريخ العرض</th>
-            <th>اسم العميل</th>
+      <div class="table-responsive">
+        <table class="table table-bordered table-hover">
+          <thead class="table-light">
+            <tr>
+              <th>رقم العرض</th>
+              <th>تاريخ العرض</th>
+              <th>اسم العميل</th>
 
-            <th></th>
-          </tr>
-        </thead>
-        <tbody *ngIf="quotations.length > 0">
-          <tr
-            *ngFor="
-              let quotation of filterquotations.length
-                ? filterquotations
-                : quotations;
-              trackBy: trackByQuotation
-            "
-            [ngClass]="{ 'deleted-row': quotation.isDeleted }"
-          >
-            <td class="id">{{ quotation.quotationNumber }}</td>
-            <td>
-              {{ quotation.quotationDate | date : "dd/MM/yyyy, hh:mm a" }}
-            </td>
-            <td>{{ quotation.customerName }}</td>
-            <td class="text-center">
-              <div class="dropdown">
-                <button
-                  class="btn p-0 border-0 bg-transparent"
-                  type="button"
-                  data-bs-toggle="dropdown"
-                  aria-expanded="false"
-                >
-                  <i
-                    class="bi bi-three-dots fs-5"
-                    style="color: var(--text-blue)"
-                  ></i>
-                </button>
-                <ul
-                  class="dropdown-menu dropdown-menu-end custom-dropdown"
-                  dir="rtl"
-                >
-                  <li>
-                    <button
-                      class="dropdown-item"
-                      (click)="generateQuotationPDFById(quotation.id)"
-                    >
-                      طباعة
-                    </button>
-                  </li>
-                  <hr class="m-0" />
-                  <li *ngIf="!quotation.isDeleted">
-                    <button
-                      class="dropdown-item"
-                      (click)="editQuotation(quotation.id)"
-                    >
-                      تعديل
-                    </button>
-                  </li>
-                  <hr class="m-0" />
-                  <li *ngIf="!quotation.isDeleted">
-                    <button
-                      class="dropdown-item custom-danger"
-                      (click)="deleteQuotation(quotation.id)"
-                    >
-                      حذف
-                    </button>
-                  </li>
-                  <li *ngIf="quotation.isDeleted">
-                    <button
-                      class="dropdown-item custom-danger"
-                      (click)="restoreQuotation(quotation.id)"
-                    >
-                      الغاء الحذف
-                    </button>
-                  </li>
-                </ul>
-              </div>
-            </td>
-          </tr>
-        </tbody>
-        <tbody *ngIf="quotations.length === 0">
-          <tr>
-            <td colspan="4" class="text-center">لا يوجد عروض أسعار</td>
-          </tr>
-        </tbody>
-      </table>
+              <th></th>
+            </tr>
+          </thead>
+          <tbody *ngIf="quotations.length > 0">
+            <tr
+              *ngFor="
+                let quotation of filterquotations.length
+                  ? filterquotations
+                  : quotations;
+                trackBy: trackByQuotation
+              "
+              [ngClass]="{ 'deleted-row': quotation.isDeleted }"
+            >
+              <td class="id">{{ quotation.quotationNumber }}</td>
+              <td>
+                {{ quotation.quotationDate | date : "dd/MM/yyyy, hh:mm a" }}
+              </td>
+              <td>{{ quotation.customerName }}</td>
+              <td class="text-center">
+                <div class="dropdown">
+                  <button
+                    class="btn p-0 border-0 bg-transparent"
+                    type="button"
+                    data-bs-toggle="dropdown"
+                    aria-expanded="false"
+                  >
+                    <i
+                      class="bi bi-three-dots fs-5"
+                      style="color: var(--text-blue)"
+                    ></i>
+                  </button>
+                  <ul
+                    class="dropdown-menu dropdown-menu-end custom-dropdown"
+                    dir="rtl"
+                  >
+                    <li>
+                      <button
+                        class="dropdown-item"
+                        (click)="generateQuotationPDFById(quotation.id)"
+                      >
+                        طباعة
+                      </button>
+                    </li>
+                    <hr class="m-0" />
+                    <li *ngIf="!quotation.isDeleted">
+                      <button
+                        class="dropdown-item"
+                        (click)="editQuotation(quotation.id)"
+                      >
+                        تعديل
+                      </button>
+                    </li>
+                    <hr class="m-0" />
+                    <li *ngIf="!quotation.isDeleted">
+                      <button
+                        class="dropdown-item custom-danger"
+                        (click)="deleteQuotation(quotation.id)"
+                      >
+                        حذف
+                      </button>
+                    </li>
+                    <li *ngIf="quotation.isDeleted">
+                      <button
+                        class="dropdown-item custom-danger"
+                        (click)="restoreQuotation(quotation.id)"
+                      >
+                        الغاء الحذف
+                      </button>
+                    </li>
+                  </ul>
+                </div>
+              </td>
+            </tr>
+          </tbody>
+          <tbody *ngIf="quotations.length === 0">
+            <tr>
+              <td colspan="4" class="text-center">لا يوجد عروض أسعار</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
 
       <!-- Pagination -->
       <div

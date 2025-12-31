@@ -40,3 +40,11 @@
   font-size: 22px;
   cursor: pointer;
 }
+@media (max-width: 992px) {
+  .res-space {
+    margin: 4px !important;
+  }
+  .res-utility {
+    display: block !important;
+  }
+}

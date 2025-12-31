@@ -52,75 +52,77 @@
       </div>
 
       <!-- Table -->
-      <table class="table table-bordered table-hover">
-        <thead class="table-light">
-          <tr>
-            <th>كود الحساب</th>
-            <th>إسم نوع المخزن</th>
-            <th></th>
-          </tr>
-        </thead>
-        <tbody *ngIf="storeTypes?.length > 0">
-          <tr
-            *ngFor="let storeType of storeTypes; trackBy: trackByStoreType"
-            [ngClass]="{ 'deleted-row': storeType.isDeleted }"
-          >
-            <td class="id">{{ storeType.id }}</td>
-            <td>{{ storeType.name }}</td>
-            <td class="text-center">
-              <div class="dropdown">
-                <button
-                  class="btn p-0 border-0 bg-transparent"
-                  type="button"
-                  data-bs-toggle="dropdown"
-                  aria-expanded="false"
-                >
-                  <i
-                    class="bi bi-three-dots fs-5"
-                    style="color: var(--text-blue)"
-                  ></i>
-                </button>
-                <ul
-                  class="dropdown-menu dropdown-menu-end custom-dropdown"
-                  dir="rtl"
-                >
-                  <li *ngIf="!storeType.isDeleted">
-                    <button
-                      class="dropdown-item"
-                      (click)="editStoreType(storeType.id)"
-                    >
-                      تعديل
-                    </button>
-                  </li>
-                  <hr class="m-0" />
-                  <li *ngIf="!storeType.isDeleted">
-                    <button
-                      class="dropdown-item custom-danger"
-                      (click)="deleteStoreType(storeType.id)"
-                    >
-                      حذف
-                    </button>
-                  </li>
+      <div class="table-responsive">
+        <table class="table table-bordered table-hover">
+          <thead class="table-light">
+            <tr>
+              <th>كود الحساب</th>
+              <th>إسم نوع المخزن</th>
+              <th></th>
+            </tr>
+          </thead>
+          <tbody *ngIf="storeTypes?.length > 0">
+            <tr
+              *ngFor="let storeType of storeTypes; trackBy: trackByStoreType"
+              [ngClass]="{ 'deleted-row': storeType.isDeleted }"
+            >
+              <td class="id">{{ storeType.id }}</td>
+              <td>{{ storeType.name }}</td>
+              <td class="text-center">
+                <div class="dropdown">
+                  <button
+                    class="btn p-0 border-0 bg-transparent"
+                    type="button"
+                    data-bs-toggle="dropdown"
+                    aria-expanded="false"
+                  >
+                    <i
+                      class="bi bi-three-dots fs-5"
+                      style="color: var(--text-blue)"
+                    ></i>
+                  </button>
+                  <ul
+                    class="dropdown-menu dropdown-menu-end custom-dropdown"
+                    dir="rtl"
+                  >
+                    <li *ngIf="!storeType.isDeleted">
+                      <button
+                        class="dropdown-item"
+                        (click)="editStoreType(storeType.id)"
+                      >
+                        تعديل
+                      </button>
+                    </li>
+                    <hr class="m-0" />
+                    <li *ngIf="!storeType.isDeleted">
+                      <button
+                        class="dropdown-item custom-danger"
+                        (click)="deleteStoreType(storeType.id)"
+                      >
+                        حذف
+                      </button>
+                    </li>
 
-                  <li *ngIf="storeType.isDeleted">
-                    <button
-                      class="dropdown-item custom-warning"
-                      (click)="restoreStoreType(storeType.id)"
-                    >
-                      إلغاء الحذف
-                    </button>
-                  </li>
-                </ul>
-              </div>
-            </td>
-          </tr>
-        </tbody>
-        <tbody *ngIf="storeTypes?.length === 0">
-          <tr>
-            <td colspan="6" class="text-center">لا يوجد أنواع مخازن</td>
-          </tr>
-        </tbody>
-      </table>
+                    <li *ngIf="storeType.isDeleted">
+                      <button
+                        class="dropdown-item custom-warning"
+                        (click)="restoreStoreType(storeType.id)"
+                      >
+                        إلغاء الحذف
+                      </button>
+                    </li>
+                  </ul>
+                </div>
+              </td>
+            </tr>
+          </tbody>
+          <tbody *ngIf="storeTypes?.length === 0">
+            <tr>
+              <td colspan="6" class="text-center">لا يوجد أنواع مخازن</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
 
       <!-- <div dir="rtl">
           <p-paginator

@@ -1,7 +1,15 @@
-#list-exchange-permissions{
-    min-height: 100vh;
+#list-exchange-permissions {
+  min-height: 100vh;
 }
 
-.col-lg-2{
-    width: calc(100% / 5);
+.col-lg-2 {
+  width: calc(100% / 5);
+}
+@media (max-width: 992px) {
+  .res-space {
+    margin: 4px !important;
+  }
+  .res-utility {
+    display: block !important;
+  }
 }

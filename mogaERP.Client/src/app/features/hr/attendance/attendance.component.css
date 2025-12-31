@@ -13,3 +13,8 @@
 #attendance {
   min-height: 100vh;
 }
+@media (max-width: 992px) {
+  .grid-list {
+    overflow: auto;
+  }
+}

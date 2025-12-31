@@ -51,97 +51,99 @@
       </div>
 
       <!-- Table -->
-      <table class="table table-bordered table-hover table">
-        <thead class="table-light">
-          <tr>
-            <th>رقم الايصال</th>
-            <th>تاريخ الإيصال</th>
-            <th>الخزينة</th>
-            <th>مركز التكلفة</th>
-            <th>الحساب</th>
-            <th>المبلغ</th>
-            <th></th>
-          </tr>
-        </thead>
-        <tbody *ngIf="receipts">
-          <tr
-            *ngFor="let receipt of receipts; trackBy: trackByReceipt"
-            [ngClass]="{ 'deleted-row': receipt.isDeleted }"
-          >
-            <td class="id">{{ receipt.supplyReceiptNumber }}</td>
-            <td>
-              {{
-                receipt.dailyRestriction.restrictionDate
-                  | date : "yyyy-MM-dd hh:mm a"
-              }}
-            </td>
+      <div class="table-responsive">
+        <table class="table table-bordered table-hover">
+          <thead class="table-light">
+            <tr>
+              <th>رقم الايصال</th>
+              <th>تاريخ الإيصال</th>
+              <th>الخزينة</th>
+              <th>مركز التكلفة</th>
+              <th>الحساب</th>
+              <th>المبلغ</th>
+              <th></th>
+            </tr>
+          </thead>
+          <tbody *ngIf="receipts">
+            <tr
+              *ngFor="let receipt of receipts; trackBy: trackByReceipt"
+              [ngClass]="{ 'deleted-row': receipt.isDeleted }"
+            >
+              <td class="id">{{ receipt.supplyReceiptNumber }}</td>
+              <td>
+                {{
+                  receipt.dailyRestriction.restrictionDate
+                    | date : "yyyy-MM-dd hh:mm a"
+                }}
+              </td>
 
-            <td>{{ receipt.treasuryName }}</td>
-            <td>{{ receipt.costCenterName }}</td>
-            <td>{{ getAccountNameById(receipt.accountId) }}</td>
-            <td>{{ receipt.amount | number : "1.2-2" }} جنيه</td>
-            <td class="text-center">
-              <div class="dropdown">
-                <button
-                  class="btn p-0 border-0 bg-transparent"
-                  type="button"
-                  data-bs-toggle="dropdown"
-                  aria-expanded="false"
-                >
-                  <i
-                    class="bi bi-three-dots fs-5"
-                    style="color: var(--text-blue)"
-                  ></i>
-                </button>
-                <ul
-                  class="dropdown-menu dropdown-menu-end custom-dropdown"
-                  dir="rtl"
-                >
-                  <li>
-                    <button
-                      class="dropdown-item"
-                      (click)="generateSupplyReceiptPDFById(receipt.id)"
-                    >
-                      طباعة
-                    </button>
-                  </li>
-                  <hr class="m-0" />
-                  <li *ngIf="!receipt.isDeleted">
-                    <button
-                      class="dropdown-item"
-                      (click)="editSupplyReceipt(receipt.id)"
-                    >
-                      تعديل
-                    </button>
-                  </li>
-                  <hr class="m-0" />
-                  <li *ngIf="!receipt.isDeleted">
-                    <button
-                      class="dropdown-item custom-danger"
-                      (click)="deleteSupplyReceipt(receipt.id)"
-                    >
-                      حذف
-                    </button>
-                  </li>
-                  <li *ngIf="receipt.isDeleted">
-                    <button
-                      class="dropdown-item custom-danger"
-                      (click)="restoreSupplyReceipt(receipt.id)"
-                    >
-                      الغاء الحذف
-                    </button>
-                  </li>
-                </ul>
-              </div>
-            </td>
-          </tr>
-        </tbody>
-        <tbody *ngIf="receipts?.length === 0">
-          <tr>
-            <td colspan="5" class="text-center">لا يوجد إيصالات توريد</td>
-          </tr>
-        </tbody>
-      </table>
+              <td>{{ receipt.treasuryName }}</td>
+              <td>{{ receipt.costCenterName }}</td>
+              <td>{{ getAccountNameById(receipt.accountId) }}</td>
+              <td>{{ receipt.amount | number : "1.2-2" }} جنيه</td>
+              <td class="text-center">
+                <div class="dropdown">
+                  <button
+                    class="btn p-0 border-0 bg-transparent"
+                    type="button"
+                    data-bs-toggle="dropdown"
+                    aria-expanded="false"
+                  >
+                    <i
+                      class="bi bi-three-dots fs-5"
+                      style="color: var(--text-blue)"
+                    ></i>
+                  </button>
+                  <ul
+                    class="dropdown-menu dropdown-menu-end custom-dropdown"
+                    dir="rtl"
+                  >
+                    <li>
+                      <button
+                        class="dropdown-item"
+                        (click)="generateSupplyReceiptPDFById(receipt.id)"
+                      >
+                        طباعة
+                      </button>
+                    </li>
+                    <hr class="m-0" />
+                    <li *ngIf="!receipt.isDeleted">
+                      <button
+                        class="dropdown-item"
+                        (click)="editSupplyReceipt(receipt.id)"
+                      >
+                        تعديل
+                      </button>
+                    </li>
+                    <hr class="m-0" />
+                    <li *ngIf="!receipt.isDeleted">
+                      <button
+                        class="dropdown-item custom-danger"
+                        (click)="deleteSupplyReceipt(receipt.id)"
+                      >
+                        حذف
+                      </button>
+                    </li>
+                    <li *ngIf="receipt.isDeleted">
+                      <button
+                        class="dropdown-item custom-danger"
+                        (click)="restoreSupplyReceipt(receipt.id)"
+                      >
+                        الغاء الحذف
+                      </button>
+                    </li>
+                  </ul>
+                </div>
+              </td>
+            </tr>
+          </tbody>
+          <tbody *ngIf="receipts?.length === 0">
+            <tr>
+              <td colspan="5" class="text-center">لا يوجد إيصالات توريد</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
 
       <!-- Pagination -->
       <div

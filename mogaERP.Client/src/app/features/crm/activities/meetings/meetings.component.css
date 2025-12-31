@@ -1,5 +1,5 @@
-#list-meetings{
-    min-height: 100vh;
+#list-meetings {
+  min-height: 100vh;
 }
 
 .user-image {
@@ -20,8 +20,8 @@
   z-index: 2;
 }
 .extra-circle {
-    width: 30px;
-    height: 30px;
+  width: 30px;
+  height: 30px;
   background-color: #f0f0f0;
   color: #333;
   font-weight: bold;
@@ -29,4 +29,12 @@
   line-height: 32px;
   font-size: 22px;
   cursor: pointer;
+}
+@media (max-width: 992px) {
+  .res-space {
+    margin: 4px !important;
+  }
+  .res-utility {
+    display: block !important;
+  }
 }

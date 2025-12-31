@@ -1,3 +1,15 @@
-#list-leads{
-    min-height: 100vh;
+#list-leads {
+  min-height: 100vh;
+}
+@media (max-width: 992px) {
+  .res-space {
+    margin: 4px !important;
+  }
+  .res-utility {
+    display: block !important;
+  }
+  .csv-res {
+    margin-top: 8px !important;
+    margin-right: 10px !important;
+  }
 }

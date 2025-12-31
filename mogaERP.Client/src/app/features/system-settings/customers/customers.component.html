@@ -47,77 +47,79 @@
       </div>
 
       <!-- Table -->
-      <table class="table table-bordered table-hover">
-        <thead class="table-light">
-          <tr>
-            <th>كود الحساب</th>
-            <th>إسم العميل</th>
-            <th>رقم الهاتف</th>
-            <th></th>
-          </tr>
-        </thead>
-        <tbody *ngIf="customers.length > 0">
-          <tr
-            *ngFor="let customer of customers; trackBy: trackByCustomer"
-            [ngClass]="{ 'deleted-row': customer.isDeleted }"
-          >
-            <td class="id">{{ customer.id }}</td>
-            <td>{{ customer.name }}</td>
-            <td>{{ customer.phoneNumber }}</td>
-            <td class="text-center">
-              <div class="dropdown">
-                <button
-                  class="btn p-0 border-0 bg-transparent"
-                  type="button"
-                  data-bs-toggle="dropdown"
-                  aria-expanded="false"
-                >
-                  <i
-                    class="bi bi-three-dots fs-5"
-                    style="color: var(--text-blue)"
-                  ></i>
-                </button>
-                <ul
-                  class="dropdown-menu dropdown-menu-end custom-dropdown"
-                  dir="rtl"
-                >
-                  <li *ngIf="!customer.isDeleted">
-                    <button
-                      class="dropdown-item"
-                      (click)="editCustomer(customer.id)"
-                    >
-                      تعديل
-                    </button>
-                  </li>
-                  <hr class="m-0" />
-                  <li *ngIf="!customer.isDeleted">
-                    <button
-                      class="dropdown-item custom-danger"
-                      (click)="deleteCustomer(customer.id)"
-                    >
-                      حذف
-                    </button>
-                  </li>
+      <div class="table-responsive">
+        <table class="table table-bordered table-hover">
+          <thead class="table-light">
+            <tr>
+              <th>كود الحساب</th>
+              <th>إسم العميل</th>
+              <th>رقم الهاتف</th>
+              <th></th>
+            </tr>
+          </thead>
+          <tbody *ngIf="customers.length > 0">
+            <tr
+              *ngFor="let customer of customers; trackBy: trackByCustomer"
+              [ngClass]="{ 'deleted-row': customer.isDeleted }"
+            >
+              <td class="id">{{ customer.id }}</td>
+              <td>{{ customer.name }}</td>
+              <td>{{ customer.phoneNumber }}</td>
+              <td class="text-center">
+                <div class="dropdown">
+                  <button
+                    class="btn p-0 border-0 bg-transparent"
+                    type="button"
+                    data-bs-toggle="dropdown"
+                    aria-expanded="false"
+                  >
+                    <i
+                      class="bi bi-three-dots fs-5"
+                      style="color: var(--text-blue)"
+                    ></i>
+                  </button>
+                  <ul
+                    class="dropdown-menu dropdown-menu-end custom-dropdown"
+                    dir="rtl"
+                  >
+                    <li *ngIf="!customer.isDeleted">
+                      <button
+                        class="dropdown-item"
+                        (click)="editCustomer(customer.id)"
+                      >
+                        تعديل
+                      </button>
+                    </li>
+                    <hr class="m-0" />
+                    <li *ngIf="!customer.isDeleted">
+                      <button
+                        class="dropdown-item custom-danger"
+                        (click)="deleteCustomer(customer.id)"
+                      >
+                        حذف
+                      </button>
+                    </li>
 
-                  <li *ngIf="customer.isDeleted">
-                    <button
-                      class="dropdown-item custom-danger"
-                      (click)="restoreCustomer(customer.id)"
-                    >
-                      إلغاء الحذف
-                    </button>
-                  </li>
-                </ul>
-              </div>
-            </td>
-          </tr>
-        </tbody>
-        <tbody *ngIf="customers.length === 0">
-          <tr>
-            <td colspan="6" class="text-center">لا يوجد عملاء</td>
-          </tr>
-        </tbody>
-      </table>
+                    <li *ngIf="customer.isDeleted">
+                      <button
+                        class="dropdown-item custom-danger"
+                        (click)="restoreCustomer(customer.id)"
+                      >
+                        إلغاء الحذف
+                      </button>
+                    </li>
+                  </ul>
+                </div>
+              </td>
+            </tr>
+          </tbody>
+          <tbody *ngIf="customers.length === 0">
+            <tr>
+              <td colspan="6" class="text-center">لا يوجد عملاء</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
 
       <!-- Pagination -->
       <div

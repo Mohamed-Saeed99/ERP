@@ -22,3 +22,12 @@
 .btn-outline-success {
   border-radius: 16px !important;
 }
+
+@media (max-width: 992px) {
+  .flex-res {
+    flex-wrap: wrap;
+  }
+  .res-space {
+    margin: 3px !important;
+  }
+}

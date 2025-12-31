@@ -51,65 +51,67 @@
       </div>
 
       <!-- Table -->
-      <table class="table table-bordered table-hover">
-        <thead class="table-light">
-          <tr>
-            <th>رقم الخزينة</th>
-            <th>إسم الخزينة</th>
-            <th>الرصيد الافتتاحي</th>
-            <th></th>
-          </tr>
-        </thead>
-        <tbody *ngIf="treasuries.length > 0">
-          <tr *ngFor="let treasury of treasuries; trackBy: trackByTreasury">
-            <td class="id">{{ treasury.id }}</td>
-            <td>{{ treasury.name }}</td>
-            <td>{{ treasury.openingBalance }} {{ treasury.currency }}</td>
-            <td class="text-center">
-              <div class="dropdown">
-                <button
-                  class="btn p-0 border-0 bg-transparent"
-                  type="button"
-                  data-bs-toggle="dropdown"
-                  aria-expanded="false"
-                >
-                  <i
-                    class="bi bi-three-dots fs-5"
-                    style="color: var(--text-blue)"
-                  ></i>
-                </button>
-                <ul
-                  class="dropdown-menu dropdown-menu-end custom-dropdown"
-                  dir="rtl"
-                >
-                  <li>
-                    <button
-                      class="dropdown-item"
-                      (click)="editTreasury(treasury.id)"
-                    >
-                      تعديل
-                    </button>
-                  </li>
-                  <hr class="m-0" />
-                  <li>
-                    <button
-                      class="dropdown-item custom-danger"
-                      (click)="deleteTreasury(treasury.id)"
-                    >
-                      حذف
-                    </button>
-                  </li>
-                </ul>
-              </div>
-            </td>
-          </tr>
-        </tbody>
-        <tbody *ngIf="treasuries.length === 0">
-          <tr>
-            <td colspan="4" class="text-center">لا يوجد خزائن</td>
-          </tr>
-        </tbody>
-      </table>
+      <div class="table-responsive">
+        <table class="table table-bordered table-hover">
+          <thead class="table-light">
+            <tr>
+              <th>رقم الخزينة</th>
+              <th>إسم الخزينة</th>
+              <th>الرصيد الافتتاحي</th>
+              <th></th>
+            </tr>
+          </thead>
+          <tbody *ngIf="treasuries.length > 0">
+            <tr *ngFor="let treasury of treasuries; trackBy: trackByTreasury">
+              <td class="id">{{ treasury.id }}</td>
+              <td>{{ treasury.name }}</td>
+              <td>{{ treasury.openingBalance }} {{ treasury.currency }}</td>
+              <td class="text-center">
+                <div class="dropdown">
+                  <button
+                    class="btn p-0 border-0 bg-transparent"
+                    type="button"
+                    data-bs-toggle="dropdown"
+                    aria-expanded="false"
+                  >
+                    <i
+                      class="bi bi-three-dots fs-5"
+                      style="color: var(--text-blue)"
+                    ></i>
+                  </button>
+                  <ul
+                    class="dropdown-menu dropdown-menu-end custom-dropdown"
+                    dir="rtl"
+                  >
+                    <li>
+                      <button
+                        class="dropdown-item"
+                        (click)="editTreasury(treasury.id)"
+                      >
+                        تعديل
+                      </button>
+                    </li>
+                    <hr class="m-0" />
+                    <li>
+                      <button
+                        class="dropdown-item custom-danger"
+                        (click)="deleteTreasury(treasury.id)"
+                      >
+                        حذف
+                      </button>
+                    </li>
+                  </ul>
+                </div>
+              </td>
+            </tr>
+          </tbody>
+          <tbody *ngIf="treasuries.length === 0">
+            <tr>
+              <td colspan="4" class="text-center">لا يوجد خزائن</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
 
       <!-- Pagination -->
       <div

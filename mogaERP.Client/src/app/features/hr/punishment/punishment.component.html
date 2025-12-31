@@ -44,13 +44,13 @@
         </div>
         <div>
           <button
-            class="btn btn-danger gap-1"
+            class="btn btn-danger gap-1 res-space"
             type="button"
             (click)="toggleFilter()"
           >
             <i class="bi bi-funnel"></i> فلتر
           </button>
-          <app-table-utility></app-table-utility>
+          <app-table-utility class="res-utility"></app-table-utility>
         </div>
       </div>
 
@@ -60,88 +60,90 @@
           (filtersChanged)="applyLocalFilters($event)"
         ></app-table-filter>
       </div>
-      <table class="table table-bordered table-hover table">
-        <thead class="table-light">
-          <tr>
-            <th>رقم العقوبة</th>
-            <th>الموظف</th>
-            <th>نوع العقوبة</th>
-            <th>الخصم</th>
-            <th>السبب</th>
-            <th>التاريخ</th>
-          </tr>
-        </thead>
-        <tbody *ngIf="punishments">
-          <tr
-            *ngFor="
-              let punishment of filterPunishments.length
-                ? filterPunishments
-                : punishments;
-              trackBy: trackByPunishment
-            "
-            [ngClass]="{ 'deleted-row': punishment.isDeleted }"
-          >
-            <td>{{ punishment.id }}</td>
-            <td>{{ punishment.staffName }}</td>
-            <td>{{ getpunishmentType(punishment.punishmentType) }}</td>
-            <td>{{ punishment.deductionAmount | number : "1.2-2" }} جنيه</td>
-            <td>{{ punishment.deductionReason }}</td>
-            <td>
-              {{ punishment.punishmentDate | date : "dd/MM/yyyy, hh:mm a" }}
-            </td>
-            <td class="text-center">
-              <div class="dropdown">
-                <button
-                  class="btn p-0 border-0 bg-transparent"
-                  type="button"
-                  data-bs-toggle="dropdown"
-                  aria-expanded="false"
-                >
-                  <i
-                    class="bi bi-three-dots fs-5"
-                    style="color: var(--text-blue)"
-                  ></i>
-                </button>
-                <ul
-                  class="dropdown-menu dropdown-menu-end custom-dropdown"
-                  dir="rtl"
-                >
-                  <li>
-                    <button
-                      class="dropdown-item"
-                      (click)="editPunishment(punishment.id)"
-                    >
-                      تعديل
-                    </button>
-                  </li>
-                  <hr class="m-0" />
-                  <li *ngIf="!punishment.isDeleted">
-                    <button
-                      class="dropdown-item custom-danger"
-                      (click)="deletePunishment(punishment.id)"
-                    >
-                      حذف
-                    </button>
-                  </li>
-                  <li *ngIf="punishment.isDeleted">
-                    <button
-                      class="dropdown-item custom-success"
-                      (click)="restorePunishment(punishment.id)"
-                    >
-                      استعادة
-                    </button>
-                  </li>
-                </ul>
-              </div>
-            </td>
-          </tr>
-        </tbody>
-        <tbody *ngIf="punishments.length === 0">
-          <tr>
-            <td colspan="7" class="text-center">لا توجد عقوبات</td>
-          </tr>
-        </tbody>
-      </table>
+      <div class="table-responsive">
+        <table class="table table-bordered table-hover">
+          <thead class="table-light">
+            <tr>
+              <th>رقم العقوبة</th>
+              <th>الموظف</th>
+              <th>نوع العقوبة</th>
+              <th>الخصم</th>
+              <th>السبب</th>
+              <th>التاريخ</th>
+            </tr>
+          </thead>
+          <tbody *ngIf="punishments">
+            <tr
+              *ngFor="
+                let punishment of filterPunishments.length
+                  ? filterPunishments
+                  : punishments;
+                trackBy: trackByPunishment
+              "
+              [ngClass]="{ 'deleted-row': punishment.isDeleted }"
+            >
+              <td>{{ punishment.id }}</td>
+              <td>{{ punishment.staffName }}</td>
+              <td>{{ getpunishmentType(punishment.punishmentType) }}</td>
+              <td>{{ punishment.deductionAmount | number : "1.2-2" }} جنيه</td>
+              <td>{{ punishment.deductionReason }}</td>
+              <td>
+                {{ punishment.punishmentDate | date : "dd/MM/yyyy, hh:mm a" }}
+              </td>
+              <td class="text-center">
+                <div class="dropdown">
+                  <button
+                    class="btn p-0 border-0 bg-transparent"
+                    type="button"
+                    data-bs-toggle="dropdown"
+                    aria-expanded="false"
+                  >
+                    <i
+                      class="bi bi-three-dots fs-5"
+                      style="color: var(--text-blue)"
+                    ></i>
+                  </button>
+                  <ul
+                    class="dropdown-menu dropdown-menu-end custom-dropdown"
+                    dir="rtl"
+                  >
+                    <li>
+                      <button
+                        class="dropdown-item"
+                        (click)="editPunishment(punishment.id)"
+                      >
+                        تعديل
+                      </button>
+                    </li>
+                    <hr class="m-0" />
+                    <li *ngIf="!punishment.isDeleted">
+                      <button
+                        class="dropdown-item custom-danger"
+                        (click)="deletePunishment(punishment.id)"
+                      >
+                        حذف
+                      </button>
+                    </li>
+                    <li *ngIf="punishment.isDeleted">
+                      <button
+                        class="dropdown-item custom-success"
+                        (click)="restorePunishment(punishment.id)"
+                      >
+                        استعادة
+                      </button>
+                    </li>
+                  </ul>
+                </div>
+              </td>
+            </tr>
+          </tbody>
+          <tbody *ngIf="punishments.length === 0">
+            <tr>
+              <td colspan="7" class="text-center">لا توجد عقوبات</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
     </div>
   </div>
 </main>

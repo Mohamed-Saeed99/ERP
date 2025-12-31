@@ -46,13 +46,13 @@
         </div>
         <div>
           <button
-            class="btn btn-danger gap-1"
+            class="btn btn-danger gap-1 res-space"
             type="button"
             (click)="toggleFilter()"
           >
             <i class="bi bi-funnel"></i> فلتر
           </button>
-          <app-table-utility></app-table-utility>
+          <app-table-utility class="res-utility"></app-table-utility>
         </div>
       </div>
 
@@ -65,87 +65,89 @@
       </div>
 
       <!-- Table -->
-      <table class="table table-bordered table-hover table">
-        <thead class="table-light">
-          <tr>
-            <th>رقم الإجازة</th>
-            <th>اسم الموظف</th>
-            <th>نوع الإجازة</th>
-            <th>من تاريخ</th>
-            <th>إلى تاريخ</th>
-            <th>المدة</th>
-            <th></th>
-          </tr>
-        </thead>
-        <tbody *ngIf="vacations">
-          <tr
-            *ngFor="
-              let vacation of filterVacations.length
-                ? filterVacations
-                : vacations
-            "
-            [ngClass]="{ 'deleted-row': vacation.isDeleted }"
-          >
-            <td class="id">{{ vacation.vacationId }}</td>
-            <td>{{ vacation.employeeName }}</td>
-            <td>{{ vacationTypeMap[vacation.type] || "غير محدد" }}</td>
-            <td>{{ vacation.fromDate | date : "yyyy/MM/dd" }}</td>
-            <td>{{ vacation.toDate | date : "yyyy/MM/dd" }}</td>
-            <td>{{ vacation.period }} أيام</td>
-            <td class="text-center">
-              <div class="dropdown">
-                <button
-                  class="btn p-0 border-0 bg-transparent"
-                  type="button"
-                  data-bs-toggle="dropdown"
-                  aria-expanded="false"
-                >
-                  <i
-                    class="bi bi-three-dots fs-5"
-                    style="color: var(--text-blue)"
-                  ></i>
-                </button>
-                <ul
-                  class="dropdown-menu dropdown-menu-end custom-dropdown"
-                  dir="rtl"
-                >
-                  <li>
-                    <button
-                      class="dropdown-item"
-                      (click)="editVacation(vacation)"
-                    >
-                      تعديل
-                    </button>
-                  </li>
-                  <hr class="m-0" />
-                  <li *ngIf="!vacation.isDeleted">
-                    <button
-                      class="dropdown-item custom-danger"
-                      (click)="deleteVacation(vacation.vacationId)"
-                    >
-                      حذف
-                    </button>
-                  </li>
-                  <li *ngIf="vacation.isDeleted">
-                    <button
-                      class="dropdown-item custom-success"
-                      (click)="restoreVacation(vacation.vacationId)"
-                    >
-                      استعادة
-                    </button>
-                  </li>
-                </ul>
-              </div>
-            </td>
-          </tr>
-        </tbody>
+      <div class="table-responsive">
+        <table class="table table-bordered table-hover">
+          <thead class="table-light">
+            <tr>
+              <th>رقم الإجازة</th>
+              <th>اسم الموظف</th>
+              <th>نوع الإجازة</th>
+              <th>من تاريخ</th>
+              <th>إلى تاريخ</th>
+              <th>المدة</th>
+              <th></th>
+            </tr>
+          </thead>
+          <tbody *ngIf="vacations">
+            <tr
+              *ngFor="
+                let vacation of filterVacations.length
+                  ? filterVacations
+                  : vacations
+              "
+              [ngClass]="{ 'deleted-row': vacation.isDeleted }"
+            >
+              <td class="id">{{ vacation.vacationId }}</td>
+              <td>{{ vacation.employeeName }}</td>
+              <td>{{ vacationTypeMap[vacation.type] || "غير محدد" }}</td>
+              <td>{{ vacation.fromDate | date : "yyyy/MM/dd" }}</td>
+              <td>{{ vacation.toDate | date : "yyyy/MM/dd" }}</td>
+              <td>{{ vacation.period }} أيام</td>
+              <td class="text-center">
+                <div class="dropdown">
+                  <button
+                    class="btn p-0 border-0 bg-transparent"
+                    type="button"
+                    data-bs-toggle="dropdown"
+                    aria-expanded="false"
+                  >
+                    <i
+                      class="bi bi-three-dots fs-5"
+                      style="color: var(--text-blue)"
+                    ></i>
+                  </button>
+                  <ul
+                    class="dropdown-menu dropdown-menu-end custom-dropdown"
+                    dir="rtl"
+                  >
+                    <li>
+                      <button
+                        class="dropdown-item"
+                        (click)="editVacation(vacation)"
+                      >
+                        تعديل
+                      </button>
+                    </li>
+                    <hr class="m-0" />
+                    <li *ngIf="!vacation.isDeleted">
+                      <button
+                        class="dropdown-item custom-danger"
+                        (click)="deleteVacation(vacation.vacationId)"
+                      >
+                        حذف
+                      </button>
+                    </li>
+                    <li *ngIf="vacation.isDeleted">
+                      <button
+                        class="dropdown-item custom-success"
+                        (click)="restoreVacation(vacation.vacationId)"
+                      >
+                        استعادة
+                      </button>
+                    </li>
+                  </ul>
+                </div>
+              </td>
+            </tr>
+          </tbody>
 
-        <tbody *ngIf="vacations.length === 0">
-          <tr>
-            <td colspan="7" class="text-center">لا توجد إجازات</td>
-          </tr>
-        </tbody>
-      </table>
+          <tbody *ngIf="vacations.length === 0">
+            <tr>
+              <td colspan="7" class="text-center">لا توجد إجازات</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
       <!-- Pagination -->
       <div
         class="d-flex justify-content-between align-items-center mt-3"

@@ -45,13 +45,13 @@
         </div>
         <div>
           <button
-            class="btn btn-danger gap-1"
+            class="btn btn-danger gap-1 res-space"
             type="button"
             (click)="toggleFilter()"
           >
             <i class="bi bi-funnel"></i> فلتر
           </button>
-          <app-table-utility> </app-table-utility>
+          <app-table-utility class="res-utility"> </app-table-utility>
         </div>
       </div>
       <div *ngIf="isFilterOpen">
@@ -62,96 +62,98 @@
         </app-table-filter>
       </div>
       <!-- Table -->
-      <table class="table table-bordered table-hover">
-        <thead class="table-light">
-          <tr>
-            <th>رقم البيان</th>
-            <th>تاريخ البيان</th>
-            <th>اسم العميل</th>
-            <th>رقم الفاتورة</th>
-            <th>السعر الإجمالي</th>
-            <th></th>
-          </tr>
-        </thead>
-        <tbody *ngIf="returns">
-          <tr
-            *ngFor="
-              let return of filterreturns.length ? filterreturns : returns;
-              trackBy: trackByReturn
-            "
-            [ngClass]="{
-              'deleted-row': return.isDeleted
-            }"
-          >
-            <td class="id">{{ return.returnNumber }}</td>
-            <td>
-              {{ return.returnDate | date : "dd/MM/yyyy, hh:mm a" }}
-            </td>
-            <td>{{ return.customerName }}</td>
-            <td>{{ return.invoiceNumber }}</td>
-            <td>{{ return.totalAmount | number : "1.2-2" }} جنيه</td>
-            <td class="text-center">
-              <div class="dropdown">
-                <button
-                  class="btn p-0 border-0 bg-transparent"
-                  type="button"
-                  data-bs-toggle="dropdown"
-                  aria-expanded="false"
-                >
-                  <i
-                    class="bi bi-three-dots fs-5"
-                    style="color: var(--text-blue)"
-                  ></i>
-                </button>
-                <ul
-                  class="dropdown-menu dropdown-menu-end custom-dropdown"
-                  dir="rtl"
-                >
-                  <li>
-                    <button
-                      class="dropdown-item"
-                      (click)="generateReturnPDFById(return.id)"
-                    >
-                      طباعة
-                    </button>
-                  </li>
-                  <hr class="m-0" />
-                  <li *ngIf="!return.isDeleted">
-                    <button
-                      class="dropdown-item"
-                      (click)="editReturn(return.id)"
-                    >
-                      تعديل
-                    </button>
-                  </li>
-                  <hr class="m-0" />
-                  <li *ngIf="!return.isDeleted">
-                    <button
-                      class="dropdown-item custom-danger"
-                      (click)="deleteReturn(return.id)"
-                    >
-                      حذف
-                    </button>
-                  </li>
-                  <li *ngIf="return.isDeleted">
-                    <button
-                      class="dropdown-item custom-danger"
-                      (click)="restoreReturn(return.id)"
-                    >
-                      الغاء الحذف
-                    </button>
-                  </li>
-                </ul>
-              </div>
-            </td>
-          </tr>
-        </tbody>
-        <tbody *ngIf="returns.length === 0">
-          <tr>
-            <td colspan="6" class="text-center">لا يوجد مرتجعات</td>
-          </tr>
-        </tbody>
-      </table>
+      <div class="table-responsive">
+        <table class="table table-bordered table-hover">
+          <thead class="table-light">
+            <tr>
+              <th>رقم البيان</th>
+              <th>تاريخ البيان</th>
+              <th>اسم العميل</th>
+              <th>رقم الفاتورة</th>
+              <th>السعر الإجمالي</th>
+              <th></th>
+            </tr>
+          </thead>
+          <tbody *ngIf="returns">
+            <tr
+              *ngFor="
+                let return of filterreturns.length ? filterreturns : returns;
+                trackBy: trackByReturn
+              "
+              [ngClass]="{
+                'deleted-row': return.isDeleted
+              }"
+            >
+              <td class="id">{{ return.returnNumber }}</td>
+              <td>
+                {{ return.returnDate | date : "dd/MM/yyyy, hh:mm a" }}
+              </td>
+              <td>{{ return.customerName }}</td>
+              <td>{{ return.invoiceNumber }}</td>
+              <td>{{ return.totalAmount | number : "1.2-2" }} جنيه</td>
+              <td class="text-center">
+                <div class="dropdown">
+                  <button
+                    class="btn p-0 border-0 bg-transparent"
+                    type="button"
+                    data-bs-toggle="dropdown"
+                    aria-expanded="false"
+                  >
+                    <i
+                      class="bi bi-three-dots fs-5"
+                      style="color: var(--text-blue)"
+                    ></i>
+                  </button>
+                  <ul
+                    class="dropdown-menu dropdown-menu-end custom-dropdown"
+                    dir="rtl"
+                  >
+                    <li>
+                      <button
+                        class="dropdown-item"
+                        (click)="generateReturnPDFById(return.id)"
+                      >
+                        طباعة
+                      </button>
+                    </li>
+                    <hr class="m-0" />
+                    <li *ngIf="!return.isDeleted">
+                      <button
+                        class="dropdown-item"
+                        (click)="editReturn(return.id)"
+                      >
+                        تعديل
+                      </button>
+                    </li>
+                    <hr class="m-0" />
+                    <li *ngIf="!return.isDeleted">
+                      <button
+                        class="dropdown-item custom-danger"
+                        (click)="deleteReturn(return.id)"
+                      >
+                        حذف
+                      </button>
+                    </li>
+                    <li *ngIf="return.isDeleted">
+                      <button
+                        class="dropdown-item custom-danger"
+                        (click)="restoreReturn(return.id)"
+                      >
+                        الغاء الحذف
+                      </button>
+                    </li>
+                  </ul>
+                </div>
+              </td>
+            </tr>
+          </tbody>
+          <tbody *ngIf="returns.length === 0">
+            <tr>
+              <td colspan="6" class="text-center">لا يوجد مرتجعات</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
 
       <!-- Pagination -->
       <div

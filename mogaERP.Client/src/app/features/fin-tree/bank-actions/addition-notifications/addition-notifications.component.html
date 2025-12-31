@@ -47,13 +47,13 @@
         </div>
         <div>
           <button
-            class="btn btn-danger gap-1"
+            class="btn btn-danger gap-1 res-space"
             type="button"
             (click)="toggleFilter()"
           >
             <i class="bi bi-funnel"></i> فلتر
           </button>
-          <app-table-utility> </app-table-utility>
+          <app-table-utility class="res-utility"> </app-table-utility>
         </div>
       </div>
       <div *ngIf="isFilterOpen">
@@ -64,85 +64,87 @@
         </app-table-filter>
       </div>
       <!-- Table -->
-      <table class="table table-bordered table-hover table">
-        <thead class="table-light">
-          <tr>
-            <th>رقم الاشعار</th>
-            <th>التاريخ</th>
-            <th>البنك</th>
-            <th>المبلغ</th>
-            <th></th>
-          </tr>
-        </thead>
-        <tbody *ngIf="additionNotifications">
-          <tr
-            *ngFor="
-              let order of filteradditionNotifications.length
-                ? filteradditionNotifications
-                : additionNotifications;
-              trackBy: trackByAdditionNotification
-            "
-            [ngClass]="{ 'deleted-row': order.isDeleted }"
-          >
-            <td class="id">{{ order.additionNoticeNumber }}</td>
-            <td>
-              {{ order.date | date : "dd/MM/yyyy, hh:mm a" }}
-            </td>
-            <td>{{ order.bankName }}</td>
-            <td>{{ order.amount | number : "1.2-2" }} جنيه</td>
-            <td class="text-center">
-              <div class="dropdown">
-                <button
-                  class="btn p-0 border-0 bg-transparent"
-                  type="button"
-                  data-bs-toggle="dropdown"
-                  aria-expanded="false"
-                >
-                  <i
-                    class="bi bi-three-dots fs-5"
-                    style="color: var(--text-blue)"
-                  ></i>
-                </button>
-                <ul
-                  class="dropdown-menu dropdown-menu-end custom-dropdown"
-                  dir="rtl"
-                >
-                  <li *ngIf="!order.isDeleted">
-                    <button
-                      class="dropdown-item"
-                      (click)="editAdditionNotification(order.id)"
-                    >
-                      تعديل
-                    </button>
-                  </li>
-                  <hr class="m-0" />
-                  <li *ngIf="!order.isDeleted">
-                    <button
-                      class="dropdown-item custom-danger"
-                      (click)="deleteAdditionNotification(order.id)"
-                    >
-                      حذف
-                    </button>
-                  </li>
-                  <li *ngIf="order.isDeleted">
-                    <button
-                      class="dropdown-item custom-danger"
-                      (click)="restoreAdditionNotification(order.id)"
-                    >
-                      الغاء الحذف
-                    </button>
-                  </li>
-                </ul>
-              </div>
-            </td>
-          </tr>
-        </tbody>
-        <tbody *ngIf="additionNotifications?.length === 0">
-          <tr>
-            <td colspan="5" class="text-center">لا يوجد إشعارات إضافة</td>
-          </tr>
-        </tbody>
-      </table>
+      <div class="table-responsive">
+        <table class="table table-bordered table-hover">
+          <thead class="table-light">
+            <tr>
+              <th>رقم الاشعار</th>
+              <th>التاريخ</th>
+              <th>البنك</th>
+              <th>المبلغ</th>
+              <th></th>
+            </tr>
+          </thead>
+          <tbody *ngIf="additionNotifications">
+            <tr
+              *ngFor="
+                let order of filteradditionNotifications.length
+                  ? filteradditionNotifications
+                  : additionNotifications;
+                trackBy: trackByAdditionNotification
+              "
+              [ngClass]="{ 'deleted-row': order.isDeleted }"
+            >
+              <td class="id">{{ order.additionNoticeNumber }}</td>
+              <td>
+                {{ order.date | date : "dd/MM/yyyy, hh:mm a" }}
+              </td>
+              <td>{{ order.bankName }}</td>
+              <td>{{ order.amount | number : "1.2-2" }} جنيه</td>
+              <td class="text-center">
+                <div class="dropdown">
+                  <button
+                    class="btn p-0 border-0 bg-transparent"
+                    type="button"
+                    data-bs-toggle="dropdown"
+                    aria-expanded="false"
+                  >
+                    <i
+                      class="bi bi-three-dots fs-5"
+                      style="color: var(--text-blue)"
+                    ></i>
+                  </button>
+                  <ul
+                    class="dropdown-menu dropdown-menu-end custom-dropdown"
+                    dir="rtl"
+                  >
+                    <li *ngIf="!order.isDeleted">
+                      <button
+                        class="dropdown-item"
+                        (click)="editAdditionNotification(order.id)"
+                      >
+                        تعديل
+                      </button>
+                    </li>
+                    <hr class="m-0" />
+                    <li *ngIf="!order.isDeleted">
+                      <button
+                        class="dropdown-item custom-danger"
+                        (click)="deleteAdditionNotification(order.id)"
+                      >
+                        حذف
+                      </button>
+                    </li>
+                    <li *ngIf="order.isDeleted">
+                      <button
+                        class="dropdown-item custom-danger"
+                        (click)="restoreAdditionNotification(order.id)"
+                      >
+                        الغاء الحذف
+                      </button>
+                    </li>
+                  </ul>
+                </div>
+              </td>
+            </tr>
+          </tbody>
+          <tbody *ngIf="additionNotifications?.length === 0">
+            <tr>
+              <td colspan="5" class="text-center">لا يوجد إشعارات إضافة</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
     </div>
   </div>
 </main>

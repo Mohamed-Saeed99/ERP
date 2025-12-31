@@ -41,13 +41,13 @@
         </div>
         <div>
           <button
-            class="btn btn-danger gap-1"
+            class="btn btn-danger gap-1 res-space"
             type="button"
             (click)="toggleFilter()"
           >
             <i class="bi bi-funnel"></i> فلتر
           </button>
-          <app-table-utility> </app-table-utility>
+          <app-table-utility class="res-utility"> </app-table-utility>
         </div>
       </div>
       <div *ngIf="isFilterOpen && filtersConfig.length">
@@ -59,40 +59,41 @@
       </div>
 
       <!-- Table -->
-      <table class="table table-bordered table-hover table">
-        <thead class="table-light">
-          <tr>
-            <th>الإسم</th>
-            <th>الوظيفة</th>
-            <th>القسم</th>
-            <th>الحالة</th>
-            <!-- <th></th> -->
-          </tr>
-        </thead>
-        <tbody *ngIf="employees">
-          <tr
-            *ngFor="
-              let employee of filteremployee.length
-                ? filteremployee
-                : employees;
-              trackBy: trackByEmployee
-            "
-            (click)="openStaffModal(employee.id)"
-            data-bs-toggle="modal"
-            data-bs-target="#employeeDetailsModal"
-            style="cursor: pointer"
-          >
-            <td class="id">{{ employee.fullName }}</td>
-            <td>{{ employee.jobTitleName }}</td>
-            <td>{{ employee.jobDepartmentName }}</td>
-            <td>
-              <span
-                class="status-dot me-2"
-                [ngClass]="getStatusDotClass(employee.status)"
-              ></span>
-              {{ getStatusName(employee.status) }}
-            </td>
-            <!-- <td class="text-center">
+      <div class="table-responsive">
+        <table class="table table-bordered table-hover">
+          <thead class="table-light">
+            <tr>
+              <th>الإسم</th>
+              <th>الوظيفة</th>
+              <th>القسم</th>
+              <th>الحالة</th>
+              <!-- <th></th> -->
+            </tr>
+          </thead>
+          <tbody *ngIf="employees">
+            <tr
+              *ngFor="
+                let employee of filteremployee.length
+                  ? filteremployee
+                  : employees;
+                trackBy: trackByEmployee
+              "
+              (click)="openStaffModal(employee.id)"
+              data-bs-toggle="modal"
+              data-bs-target="#employeeDetailsModal"
+              style="cursor: pointer"
+            >
+              <td class="id">{{ employee.fullName }}</td>
+              <td>{{ employee.jobTitleName }}</td>
+              <td>{{ employee.jobDepartmentName }}</td>
+              <td>
+                <span
+                  class="status-dot me-2"
+                  [ngClass]="getStatusDotClass(employee.status)"
+                ></span>
+                {{ getStatusName(employee.status) }}
+              </td>
+              <!-- <td class="text-center">
                 <div class="dropdown">
                   <button class="btn p-0 border-0 bg-transparent" type="button" data-bs-toggle="dropdown" aria-expanded="false">
                     <i class="bi bi-three-dots fs-5" style="color: var(--text-blue);"></i>
@@ -104,14 +105,15 @@
                   </ul>
                 </div>
               </td> -->
-          </tr>
-        </tbody>
-        <tbody *ngIf="employees.length === 0">
-          <tr>
-            <td colspan="6" class="text-center">لا يوجد موظفين</td>
-          </tr>
-        </tbody>
-      </table>
+            </tr>
+          </tbody>
+          <tbody *ngIf="employees.length === 0">
+            <tr>
+              <td colspan="6" class="text-center">لا يوجد موظفين</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
 
       <!-- Pagination -->
       <div

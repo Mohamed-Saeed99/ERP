@@ -47,13 +47,13 @@
         </div>
         <div>
           <button
-            class="btn btn-danger gap-1"
+            class="btn btn-danger gap-1 res-space"
             type="button"
             (click)="toggleFilter()"
           >
             <i class="bi bi-funnel"></i> فلتر
           </button>
-          <app-table-utility> </app-table-utility>
+          <app-table-utility class="res-utility"> </app-table-utility>
         </div>
       </div>
       <div *ngIf="isFilterOpen">
@@ -64,103 +64,108 @@
         </app-table-filter>
       </div>
       <!-- Table -->
-      <table class="table table-bordered table-hover table">
-        <thead class="table-light">
-          <tr>
-            <th>رقم القيد</th>
-            <th>التاريخ</th>
-            <th>المبلغ</th>
-            <th>النوع</th>
-            <th>التوجيه المحاسبي</th>
-            <th></th>
-          </tr>
-        </thead>
-        <tbody *ngIf="entries">
-          <tr
-            *ngFor="
-              let entry of filterentries.length ? filterentries : entries;
-              trackBy: trackByEntry
-            "
-            [ngClass]="{
-              'deleted-row': entry.isDeleted,
-              'from-transaction-row': entry.isFromTransaction
-            }"
-            [attr.title]="
-              entry.isFromTransaction ? 'هذا القيد ناتج عن قيد حركة' : null
-            "
-            (click)="openEntryDetails(entry.id)"
-            style="cursor: pointer"
-          >
-            <td class="id">{{ entry.restrictionNumber }}</td>
-            <td>
-              {{ entry.restrictionDate | date : "dd/MM/yyyy, hh:mm a" }}
-            </td>
-            <td>{{ getTotalDebitForShow(entry) | number : "1.2-2" }} جنيه</td>
-            <td>{{ getArabicName(entry.restrictionType) }}</td>
-            <td>{{ getArabicName(entry.accountingGuidance) }}</td>
-            <td class="text-center">
-              <div class="dropdown">
-                <button
-                  class="btn p-0 border-0 bg-transparent"
-                  type="button"
-                  data-bs-toggle="dropdown"
-                  aria-expanded="false"
-                  (click)="$event.stopPropagation()"
-                >
-                  <i
-                    class="bi bi-three-dots fs-5"
-                    style="color: var(--text-blue)"
-                  ></i>
-                </button>
-                <ul
-                  class="dropdown-menu dropdown-menu-end custom-dropdown"
-                  dir="rtl"
-                >
-                  <li>
-                    <button
-                      class="dropdown-item"
-                      (click)="
-                        generateEntryPDFById(entry.id); $event.stopPropagation()
+      <div class="table-responsive">
+        <table class="table table-bordered table-hover">
+          <thead class="table-light">
+            <tr>
+              <th>رقم القيد</th>
+              <th>التاريخ</th>
+              <th>المبلغ</th>
+              <th>النوع</th>
+              <th>التوجيه المحاسبي</th>
+              <th></th>
+            </tr>
+          </thead>
+          <tbody *ngIf="entries">
+            <tr
+              *ngFor="
+                let entry of filterentries.length ? filterentries : entries;
+                trackBy: trackByEntry
+              "
+              [ngClass]="{
+                'deleted-row': entry.isDeleted,
+                'from-transaction-row': entry.isFromTransaction
+              }"
+              [attr.title]="
+                entry.isFromTransaction ? 'هذا القيد ناتج عن قيد حركة' : null
+              "
+              (click)="openEntryDetails(entry.id)"
+              style="cursor: pointer"
+            >
+              <td class="id">{{ entry.restrictionNumber }}</td>
+              <td>
+                {{ entry.restrictionDate | date : "dd/MM/yyyy, hh:mm a" }}
+              </td>
+              <td>{{ getTotalDebitForShow(entry) | number : "1.2-2" }} جنيه</td>
+              <td>{{ getArabicName(entry.restrictionType) }}</td>
+              <td>{{ getArabicName(entry.accountingGuidance) }}</td>
+              <td class="text-center">
+                <div class="dropdown">
+                  <button
+                    class="btn p-0 border-0 bg-transparent"
+                    type="button"
+                    data-bs-toggle="dropdown"
+                    aria-expanded="false"
+                    (click)="$event.stopPropagation()"
+                  >
+                    <i
+                      class="bi bi-three-dots fs-5"
+                      style="color: var(--text-blue)"
+                    ></i>
+                  </button>
+                  <ul
+                    class="dropdown-menu dropdown-menu-end custom-dropdown"
+                    dir="rtl"
+                  >
+                    <li>
+                      <button
+                        class="dropdown-item"
+                        (click)="
+                          generateEntryPDFById(entry.id);
+                          $event.stopPropagation()
+                        "
+                      >
+                        طباعة
+                      </button>
+                    </li>
+                    <hr class="m-0" />
+                    <li
+                      *ngIf="
+                        !entry.isDeleted &&
+                        !entry.isFromTransaction &&
+                        !entry.isPosted
                       "
                     >
-                      طباعة
-                    </button>
-                  </li>
-                  <hr class="m-0" />
-                  <li
-                    *ngIf="
-                      !entry.isDeleted &&
-                      !entry.isFromTransaction &&
-                      !entry.isPosted
-                    "
-                  >
-                    <button
-                      class="dropdown-item"
-                      (click)="editEntry(entry.id); $event.stopPropagation()"
-                    >
-                      تعديل
-                    </button>
-                  </li>
-                  <hr class="m-0" />
-                  <li *ngIf="!entry.isDeleted && !entry.isFromTransaction">
-                    <button
-                      class="dropdown-item custom-danger"
-                      (click)="deleteEntry(entry.id); $event.stopPropagation()"
-                    >
-                      حذف
-                    </button>
-                  </li>
-                </ul>
-              </div>
-            </td>
-          </tr>
-        </tbody>
-        <tbody *ngIf="entries?.length === 0">
-          <tr>
-            <td colspan="5" class="text-center">لا يوجد قيود يومية</td>
-          </tr>
-        </tbody>
-      </table>
+                      <button
+                        class="dropdown-item"
+                        (click)="editEntry(entry.id); $event.stopPropagation()"
+                      >
+                        تعديل
+                      </button>
+                    </li>
+                    <hr class="m-0" />
+                    <li *ngIf="!entry.isDeleted && !entry.isFromTransaction">
+                      <button
+                        class="dropdown-item custom-danger"
+                        (click)="
+                          deleteEntry(entry.id); $event.stopPropagation()
+                        "
+                      >
+                        حذف
+                      </button>
+                    </li>
+                  </ul>
+                </div>
+              </td>
+            </tr>
+          </tbody>
+          <tbody *ngIf="entries?.length === 0">
+            <tr>
+              <td colspan="5" class="text-center">لا يوجد قيود يومية</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
 
       <!-- Pagination -->
       <div

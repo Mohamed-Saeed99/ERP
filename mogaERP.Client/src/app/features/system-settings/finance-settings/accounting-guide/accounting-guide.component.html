@@ -53,63 +53,65 @@
       </div>
 
       <!-- Table -->
-      <table class="table table-bordered table-hover">
-        <thead class="table-light">
-          <tr>
-            <th>كود الحساب</th>
-            <th>إسم التوجيه</th>
-            <th></th>
-          </tr>
-        </thead>
-        <tbody *ngIf="accounts">
-          <tr *ngFor="let account of accounts; trackBy: trackByAccount">
-            <td class="id">{{ account.id }}</td>
-            <td>{{ account.name }}</td>
-            <td class="text-center">
-              <div class="dropdown">
-                <button
-                  class="btn p-0 border-0 bg-transparent"
-                  type="button"
-                  data-bs-toggle="dropdown"
-                  aria-expanded="false"
-                >
-                  <i
-                    class="bi bi-three-dots fs-5"
-                    style="color: var(--text-blue)"
-                  ></i>
-                </button>
-                <ul
-                  class="dropdown-menu dropdown-menu-end custom-dropdown"
-                  dir="rtl"
-                >
-                  <li>
-                    <button
-                      class="dropdown-item"
-                      (click)="editAccountGuidance(account.id)"
-                    >
-                      تعديل
-                    </button>
-                  </li>
-                  <hr class="m-0" />
-                  <li>
-                    <button
-                      class="dropdown-item custom-danger"
-                      (click)="deleteAccountGuidance(account.id)"
-                    >
-                      حذف
-                    </button>
-                  </li>
-                </ul>
-              </div>
-            </td>
-          </tr>
-        </tbody>
-        <tbody *ngIf="accounts.length === 0">
-          <tr>
-            <td colspan="4" class="text-center">لا يوجد توجيهات محاسبية</td>
-          </tr>
-        </tbody>
-      </table>
+      <div class="table-responsive">
+        <table class="table table-bordered table-hover">
+          <thead class="table-light">
+            <tr>
+              <th>كود الحساب</th>
+              <th>إسم التوجيه</th>
+              <th></th>
+            </tr>
+          </thead>
+          <tbody *ngIf="accounts">
+            <tr *ngFor="let account of accounts; trackBy: trackByAccount">
+              <td class="id">{{ account.id }}</td>
+              <td>{{ account.name }}</td>
+              <td class="text-center">
+                <div class="dropdown">
+                  <button
+                    class="btn p-0 border-0 bg-transparent"
+                    type="button"
+                    data-bs-toggle="dropdown"
+                    aria-expanded="false"
+                  >
+                    <i
+                      class="bi bi-three-dots fs-5"
+                      style="color: var(--text-blue)"
+                    ></i>
+                  </button>
+                  <ul
+                    class="dropdown-menu dropdown-menu-end custom-dropdown"
+                    dir="rtl"
+                  >
+                    <li>
+                      <button
+                        class="dropdown-item"
+                        (click)="editAccountGuidance(account.id)"
+                      >
+                        تعديل
+                      </button>
+                    </li>
+                    <hr class="m-0" />
+                    <li>
+                      <button
+                        class="dropdown-item custom-danger"
+                        (click)="deleteAccountGuidance(account.id)"
+                      >
+                        حذف
+                      </button>
+                    </li>
+                  </ul>
+                </div>
+              </td>
+            </tr>
+          </tbody>
+          <tbody *ngIf="accounts.length === 0">
+            <tr>
+              <td colspan="4" class="text-center">لا يوجد توجيهات محاسبية</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
 
       <!-- Pagination -->
       <div

@@ -47,13 +47,13 @@
         </div>
         <div>
           <button
-            class="btn btn-danger gap-1"
+            class="btn btn-danger gap-1 res-space"
             type="button"
             (click)="toggleFilter()"
           >
             <i class="bi bi-funnel"></i> فلتر
           </button>
-          <app-table-utility> </app-table-utility>
+          <app-table-utility class="res-utility"> </app-table-utility>
         </div>
       </div>
       <div *ngIf="isFilterOpen">
@@ -64,122 +64,126 @@
         </app-table-filter>
       </div>
       <!-- Table -->
-      <table class="table table-bordered table-hover">
-        <thead class="table-light">
-          <tr>
-            <th>م</th>
-            <th>عنوان الاجتماع</th>
-            <th>التاريخ</th>
-            <th>الموقع</th>
-            <th>الحضور</th>
-            <th>الحالة</th>
-            <th></th>
-          </tr>
-        </thead>
-        <tbody *ngIf="meetings?.length > 0">
-          <tr
-            *ngFor="
-              let meeting of filtermeetings?.length ? filtermeetings : meetings;
-              trackBy: trackByMeeting
-            "
-            [ngClass]="{ 'deleted-row': meeting.isDeleted }"
-          >
-            <td class="id">{{ meeting.id }}</td>
-            <td>{{ meeting.subject }}</td>
-            <td>{{ meeting.scheduledDate | date : "medium" }}</td>
-            <td>{{ meeting.location }}</td>
+      <div class="table-responsive">
+        <table class="table table-bordered table-hover">
+          <thead class="table-light">
+            <tr>
+              <th>م</th>
+              <th>عنوان الاجتماع</th>
+              <th>التاريخ</th>
+              <th>الموقع</th>
+              <th>الحضور</th>
+              <th>الحالة</th>
+              <th></th>
+            </tr>
+          </thead>
+          <tbody *ngIf="meetings?.length > 0">
+            <tr
+              *ngFor="
+                let meeting of filtermeetings?.length
+                  ? filtermeetings
+                  : meetings;
+                trackBy: trackByMeeting
+              "
+              [ngClass]="{ 'deleted-row': meeting.isDeleted }"
+            >
+              <td class="id">{{ meeting.id }}</td>
+              <td>{{ meeting.subject }}</td>
+              <td>{{ meeting.scheduledDate | date : "medium" }}</td>
+              <td>{{ meeting.location }}</td>
 
-            <td class="d-flex align-items-center">
-              <!-- أول 3 صور -->
-              <ng-container
-                *ngFor="
-                  let attendee of getDisplayedAttendees(meeting.attendees)
-                "
-              >
-                <img
-                  [src]="getImageUrl(attendee.avatarPath)"
-                  class="user-image me-1"
-                  [alt]="attendee.fullName"
-                  [pTooltip]="attendee.fullName"
-                  tooltipPosition="top"
-                />
-              </ng-container>
-
-              <!-- الباقيين -->
-              <ng-container
-                *ngIf="getHiddenAttendees(meeting.attendees).length > 0"
-              >
-                <div
-                  class="user-image extra-circle"
-                  [pTooltip]="getHiddenAttendeesTooltip(meeting.attendees)"
-                  tooltipPosition="top"
+              <td class="d-flex align-items-center">
+                <!-- أول 3 صور -->
+                <ng-container
+                  *ngFor="
+                    let attendee of getDisplayedAttendees(meeting.attendees)
+                  "
                 >
-                  +{{ getHiddenAttendees(meeting.attendees).length }}
+                  <img
+                    [src]="getImageUrl(attendee.avatarPath)"
+                    class="user-image me-1"
+                    [alt]="attendee.fullName"
+                    [pTooltip]="attendee.fullName"
+                    tooltipPosition="top"
+                  />
+                </ng-container>
+
+                <!-- الباقيين -->
+                <ng-container
+                  *ngIf="getHiddenAttendees(meeting.attendees).length > 0"
+                >
+                  <div
+                    class="user-image extra-circle"
+                    [pTooltip]="getHiddenAttendeesTooltip(meeting.attendees)"
+                    tooltipPosition="top"
+                  >
+                    +{{ getHiddenAttendees(meeting.attendees).length }}
+                  </div>
+                </ng-container>
+              </td>
+
+              <td>
+                <span
+                  class="status-dot me-2"
+                  [ngClass]="getStatusDotClass(meeting.status)"
+                ></span>
+                {{ getStatusName(meeting.status) }}
+              </td>
+              <td class="text-center">
+                <div class="dropdown">
+                  <button
+                    class="btn p-0 border-0 bg-transparent"
+                    type="button"
+                    data-bs-toggle="dropdown"
+                    aria-expanded="false"
+                  >
+                    <i
+                      class="bi bi-three-dots fs-5"
+                      style="color: var(--text-blue)"
+                    ></i>
+                  </button>
+                  <ul
+                    class="dropdown-menu dropdown-menu-end custom-dropdown"
+                    dir="rtl"
+                  >
+                    <li>
+                      <button
+                        class="dropdown-item custom-success"
+                        (click)="editMeeting(meeting.id)"
+                      >
+                        تعديل
+                      </button>
+                    </li>
+                    <hr class="m-0" />
+                    <hr class="m-0" />
+                    <li *ngIf="!meeting.isDeleted">
+                      <button
+                        class="dropdown-item custom-danger"
+                        (click)="deleteMeeting(meeting.id)"
+                      >
+                        حذف
+                      </button>
+                    </li>
+                    <li *ngIf="meeting.isDeleted">
+                      <button
+                        class="dropdown-item custom-warning"
+                        (click)="restoreMeeting(meeting.id)"
+                      >
+                        إلغاء الحذف
+                      </button>
+                    </li>
+                  </ul>
                 </div>
-              </ng-container>
-            </td>
-
-            <td>
-              <span
-                class="status-dot me-2"
-                [ngClass]="getStatusDotClass(meeting.status)"
-              ></span>
-              {{ getStatusName(meeting.status) }}
-            </td>
-            <td class="text-center">
-              <div class="dropdown">
-                <button
-                  class="btn p-0 border-0 bg-transparent"
-                  type="button"
-                  data-bs-toggle="dropdown"
-                  aria-expanded="false"
-                >
-                  <i
-                    class="bi bi-three-dots fs-5"
-                    style="color: var(--text-blue)"
-                  ></i>
-                </button>
-                <ul
-                  class="dropdown-menu dropdown-menu-end custom-dropdown"
-                  dir="rtl"
-                >
-                  <li>
-                    <button
-                      class="dropdown-item custom-success"
-                      (click)="editMeeting(meeting.id)"
-                    >
-                      تعديل
-                    </button>
-                  </li>
-                  <hr class="m-0" />
-                  <hr class="m-0" />
-                  <li *ngIf="!meeting.isDeleted">
-                    <button
-                      class="dropdown-item custom-danger"
-                      (click)="deleteMeeting(meeting.id)"
-                    >
-                      حذف
-                    </button>
-                  </li>
-                  <li *ngIf="meeting.isDeleted">
-                    <button
-                      class="dropdown-item custom-warning"
-                      (click)="restoreMeeting(meeting.id)"
-                    >
-                      إلغاء الحذف
-                    </button>
-                  </li>
-                </ul>
-              </div>
-            </td>
-          </tr>
-        </tbody>
-        <tbody *ngIf="meetings?.length === 0">
-          <tr>
-            <td colspan="6" class="text-center">لا يوجد اجتماعات</td>
-          </tr>
-        </tbody>
-      </table>
+              </td>
+            </tr>
+          </tbody>
+          <tbody *ngIf="meetings?.length === 0">
+            <tr>
+              <td colspan="6" class="text-center">لا يوجد اجتماعات</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
 
       <!-- Pagination -->
       <div

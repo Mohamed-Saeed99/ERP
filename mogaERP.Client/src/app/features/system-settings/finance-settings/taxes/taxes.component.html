@@ -53,62 +53,64 @@
       </div>
 
       <!-- Table -->
-      <table class="table table-bordered table-hover">
-        <thead class="table-light">
-          <tr>
-            <th>رقم الضريبة</th>
-            <th>إسم الضريبة</th>
-            <th>نسبة الضريبة</th>
-            <th></th>
-          </tr>
-        </thead>
-        <tbody *ngIf="taxes">
-          <tr *ngFor="let tax of taxes; trackBy: trackByTax">
-            <td class="id">{{ tax.id }}</td>
-            <td>{{ tax.name }}</td>
-            <td>{{ tax.percentage }} %</td>
-            <td class="text-center">
-              <div class="dropdown">
-                <button
-                  class="btn p-0 border-0 bg-transparent"
-                  type="button"
-                  data-bs-toggle="dropdown"
-                  aria-expanded="false"
-                >
-                  <i
-                    class="bi bi-three-dots fs-5"
-                    style="color: var(--text-blue)"
-                  ></i>
-                </button>
-                <ul
-                  class="dropdown-menu dropdown-menu-end custom-dropdown"
-                  dir="rtl"
-                >
-                  <li>
-                    <button class="dropdown-item" (click)="editTax(tax.id)">
-                      تعديل
-                    </button>
-                  </li>
-                  <hr class="m-0" />
-                  <li>
-                    <button
-                      class="dropdown-item custom-danger"
-                      (click)="deleteTax(tax.id)"
-                    >
-                      حذف
-                    </button>
-                  </li>
-                </ul>
-              </div>
-            </td>
-          </tr>
-        </tbody>
-        <tbody *ngIf="taxes?.length === 0">
-          <tr>
-            <td colspan="4" class="text-center">لا يوجد ضرائب</td>
-          </tr>
-        </tbody>
-      </table>
+      <div class="table-responsive">
+        <table class="table table-bordered table-hover">
+          <thead class="table-light">
+            <tr>
+              <th>رقم الضريبة</th>
+              <th>إسم الضريبة</th>
+              <th>نسبة الضريبة</th>
+              <th></th>
+            </tr>
+          </thead>
+          <tbody *ngIf="taxes">
+            <tr *ngFor="let tax of taxes; trackBy: trackByTax">
+              <td class="id">{{ tax.id }}</td>
+              <td>{{ tax.name }}</td>
+              <td>{{ tax.percentage }} %</td>
+              <td class="text-center">
+                <div class="dropdown">
+                  <button
+                    class="btn p-0 border-0 bg-transparent"
+                    type="button"
+                    data-bs-toggle="dropdown"
+                    aria-expanded="false"
+                  >
+                    <i
+                      class="bi bi-three-dots fs-5"
+                      style="color: var(--text-blue)"
+                    ></i>
+                  </button>
+                  <ul
+                    class="dropdown-menu dropdown-menu-end custom-dropdown"
+                    dir="rtl"
+                  >
+                    <li>
+                      <button class="dropdown-item" (click)="editTax(tax.id)">
+                        تعديل
+                      </button>
+                    </li>
+                    <hr class="m-0" />
+                    <li>
+                      <button
+                        class="dropdown-item custom-danger"
+                        (click)="deleteTax(tax.id)"
+                      >
+                        حذف
+                      </button>
+                    </li>
+                  </ul>
+                </div>
+              </td>
+            </tr>
+          </tbody>
+          <tbody *ngIf="taxes?.length === 0">
+            <tr>
+              <td colspan="4" class="text-center">لا يوجد ضرائب</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
 
       <!-- Pagination -->
       <div

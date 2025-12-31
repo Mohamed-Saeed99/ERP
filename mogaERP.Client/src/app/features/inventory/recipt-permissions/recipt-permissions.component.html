@@ -47,13 +47,13 @@
         </div>
         <div>
           <button
-            class="btn btn-danger gap-1"
+            class="btn btn-danger gap-1 res-space"
             type="button"
             (click)="toggleFilter()"
           >
             <i class="bi bi-funnel"></i> فلتر
           </button>
-          <app-table-utility> </app-table-utility>
+          <app-table-utility class="res-utility"> </app-table-utility>
         </div>
       </div>
       <div *ngIf="isFilterOpen">
@@ -64,164 +64,168 @@
         </app-table-filter>
       </div>
       <!-- Table -->
-      <table class="table table-bordered table-hover">
-        <thead class="table-light">
-          <tr>
-            <th>إذن الإستلام</th>
-            <th>التاريخ</th>
-            <th>طرف الاستلام</th>
-            <!-- <th>رقم أمر التوريد</th> -->
-            <th>رقم المستند</th>
-            <!-- <th>نوع الاستلام</th> -->
-            <th>المبلغ</th>
-            <th>الحالة</th>
-            <th></th>
-          </tr>
-        </thead>
-        <tbody *ngIf="reciptPermissions.length > 0">
-          <tr
-            *ngFor="
-              let reciptPermission of filterreciptPermissions.length
-                ? filterreciptPermissions
-                : reciptPermissions;
-              trackBy: trackByReciptPermission
-            "
-            (click)="openReciptPermissionDetails(reciptPermission)"
-            style="cursor: pointer"
-            [ngClass]="{
-              'deleted-row': reciptPermission.isDeleted,
-              'return-row':
-                reciptPermission.type == 'SalesReturn' ||
-                reciptPermission.type == 'Manufacturing' ||
-                reciptPermission.type == 'StoreTransfer'
-            }"
-            [attr.title]="
-              reciptPermission.type == 'SalesReturn'
-                ? 'إذن استلام ناتج عن مرتجع'
-                : reciptPermission.type == 'Manufacturing'
-                ? 'إذن استلام ناتج عن عملية تصنيع'
-                : reciptPermission.type == 'StoreTransfer'
-                ? 'إذن استلام ناتج عن عملية تحويل'
-                : null
-            "
-          >
-            <td class="id">
-              {{ reciptPermission.permissionNumber }}
-            </td>
-            <td class="text-secondary">
-              {{
-                reciptPermission.permissionDate | date : "dd/MM/yyyy, hh:mm a"
-              }}
-            </td>
-            <td>{{ reciptPermission.targetName }}</td>
-            <!-- <td>
+      <div class="table-responsive">
+        <table class="table table-bordered table-hover">
+          <thead class="table-light">
+            <tr>
+              <th>إذن الإستلام</th>
+              <th>التاريخ</th>
+              <th>طرف الاستلام</th>
+              <!-- <th>رقم أمر التوريد</th> -->
+              <th>رقم المستند</th>
+              <!-- <th>نوع الاستلام</th> -->
+              <th>المبلغ</th>
+              <th>الحالة</th>
+              <th></th>
+            </tr>
+          </thead>
+          <tbody *ngIf="reciptPermissions.length > 0">
+            <tr
+              *ngFor="
+                let reciptPermission of filterreciptPermissions.length
+                  ? filterreciptPermissions
+                  : reciptPermissions;
+                trackBy: trackByReciptPermission
+              "
+              (click)="openReciptPermissionDetails(reciptPermission)"
+              style="cursor: pointer"
+              [ngClass]="{
+                'deleted-row': reciptPermission.isDeleted,
+                'return-row':
+                  reciptPermission.type == 'SalesReturn' ||
+                  reciptPermission.type == 'Manufacturing' ||
+                  reciptPermission.type == 'StoreTransfer'
+              }"
+              [attr.title]="
+                reciptPermission.type == 'SalesReturn'
+                  ? 'إذن استلام ناتج عن مرتجع'
+                  : reciptPermission.type == 'Manufacturing'
+                  ? 'إذن استلام ناتج عن عملية تصنيع'
+                  : reciptPermission.type == 'StoreTransfer'
+                  ? 'إذن استلام ناتج عن عملية تحويل'
+                  : null
+              "
+            >
+              <td class="id">
+                {{ reciptPermission.permissionNumber }}
+              </td>
+              <td class="text-secondary">
+                {{
+                  reciptPermission.permissionDate | date : "dd/MM/yyyy, hh:mm a"
+                }}
+              </td>
+              <td>{{ reciptPermission.targetName }}</td>
+              <!-- <td>
               {{
                 reciptPermission.purchaseOrderNumber ||
                   "-----------------------"
               }}
             </td> -->
-            <td>{{ reciptPermission.documentNumber }}</td>
-            <!-- <td>{{ getAdditionType(reciptPermission.type) }}</td> -->
-            <td>{{ reciptPermission.totalAmount | number : "1.2-2" }} جنيه</td>
-            <td
-              style="cursor: pointer"
-              [attr.title]="
-                reciptPermission.type === 'SalesReturn'
-                  ? 'هذا إذن استلام ناتج عن مرتجع مبيعات'
-                  : reciptPermission.type === 'Manufacturing'
-                  ? 'هذا إذن استلام ناتج عن عملية تصنيع'
-                  : reciptPermission.remainingAmount
-                  ? 'المبلغ المتبقي: ' +
-                    (reciptPermission.remainingAmount | number : '1.2-2') +
-                    ' جنيه'
-                  : null
-              "
-            >
-              <span
-                class="status-dot ms-2"
-                [ngClass]="getStatusDotClass(reciptPermission)"
-              ></span>
+              <td>{{ reciptPermission.documentNumber }}</td>
+              <!-- <td>{{ getAdditionType(reciptPermission.type) }}</td> -->
+              <td>
+                {{ reciptPermission.totalAmount | number : "1.2-2" }} جنيه
+              </td>
+              <td
+                style="cursor: pointer"
+                [attr.title]="
+                  reciptPermission.type === 'SalesReturn'
+                    ? 'هذا إذن استلام ناتج عن مرتجع مبيعات'
+                    : reciptPermission.type === 'Manufacturing'
+                    ? 'هذا إذن استلام ناتج عن عملية تصنيع'
+                    : reciptPermission.remainingAmount
+                    ? 'المبلغ المتبقي: ' +
+                      (reciptPermission.remainingAmount | number : '1.2-2') +
+                      ' جنيه'
+                    : null
+                "
+              >
+                <span
+                  class="status-dot ms-2"
+                  [ngClass]="getStatusDotClass(reciptPermission)"
+                ></span>
 
-              <ng-container [ngSwitch]="reciptPermission.type">
-                <span *ngSwitchCase="'SalesReturn'">مرتجع مبيعات</span>
-                <span *ngSwitchCase="'Manufacturing'">إذن إستلام تصنيع</span>
-                <span *ngSwitchCase="'StoreTransfer'">إذن إستلام تحويل</span>
-                <span *ngSwitchDefault>
-                  {{
-                    reciptPermission.isPaid
-                      ? "مدفوع"
-                      : reciptPermission.paidAmount > 0
-                      ? "مدفوعة جزئيًا"
-                      : "غير مدفوع"
-                  }}
-                </span>
-              </ng-container>
-            </td>
+                <ng-container [ngSwitch]="reciptPermission.type">
+                  <span *ngSwitchCase="'SalesReturn'">مرتجع مبيعات</span>
+                  <span *ngSwitchCase="'Manufacturing'">إذن إستلام تصنيع</span>
+                  <span *ngSwitchCase="'StoreTransfer'">إذن إستلام تحويل</span>
+                  <span *ngSwitchDefault>
+                    {{
+                      reciptPermission.isPaid
+                        ? "مدفوع"
+                        : reciptPermission.paidAmount > 0
+                        ? "مدفوعة جزئيًا"
+                        : "غير مدفوع"
+                    }}
+                  </span>
+                </ng-container>
+              </td>
 
-            <td class="text-center">
-              <div class="dropdown" (click)="$event.stopPropagation()">
-                <button
-                  class="btn p-0 border-0 bg-transparent"
-                  type="button"
-                  data-bs-toggle="dropdown"
-                  aria-expanded="false"
-                >
-                  <i
-                    class="bi bi-three-dots fs-5"
-                    style="color: var(--text-blue)"
-                  ></i>
-                </button>
-                <ul
-                  class="dropdown-menu dropdown-menu-end custom-dropdown"
-                  dir="rtl"
-                >
-                  <li>
-                    <button
-                      class="dropdown-item"
-                      (click)="
-                        generateReceiptPermissionPDFById(reciptPermission.id)
-                      "
-                    >
-                      طباعة
-                    </button>
-                  </li>
-                  <hr class="m-0" />
-                  <li *ngIf="!reciptPermission.isDeleted">
-                    <button
-                      class="dropdown-item"
-                      (click)="editReciptPermission(reciptPermission.id)"
-                    >
-                      تعديل
-                    </button>
-                  </li>
-                  <hr class="m-0" />
-                  <li *ngIf="!reciptPermission.isDeleted">
-                    <button
-                      class="dropdown-item custom-danger"
-                      (click)="deleteReciptPermission(reciptPermission.id)"
-                    >
-                      حذف
-                    </button>
-                  </li>
-                  <li *ngIf="reciptPermission.isDeleted">
-                    <button
-                      class="dropdown-item custom-danger"
-                      (click)="restoreReciptPermission(reciptPermission.id)"
-                    >
-                      الغاء الحذف
-                    </button>
-                  </li>
-                </ul>
-              </div>
-            </td>
-          </tr>
-        </tbody>
-        <tbody *ngIf="reciptPermissions.length === 0">
-          <tr>
-            <td colspan="6" class="text-center">لا يوجد أذون استلام</td>
-          </tr>
-        </tbody>
-      </table>
+              <td class="text-center">
+                <div class="dropdown" (click)="$event.stopPropagation()">
+                  <button
+                    class="btn p-0 border-0 bg-transparent"
+                    type="button"
+                    data-bs-toggle="dropdown"
+                    aria-expanded="false"
+                  >
+                    <i
+                      class="bi bi-three-dots fs-5"
+                      style="color: var(--text-blue)"
+                    ></i>
+                  </button>
+                  <ul
+                    class="dropdown-menu dropdown-menu-end custom-dropdown"
+                    dir="rtl"
+                  >
+                    <li>
+                      <button
+                        class="dropdown-item"
+                        (click)="
+                          generateReceiptPermissionPDFById(reciptPermission.id)
+                        "
+                      >
+                        طباعة
+                      </button>
+                    </li>
+                    <hr class="m-0" />
+                    <li *ngIf="!reciptPermission.isDeleted">
+                      <button
+                        class="dropdown-item"
+                        (click)="editReciptPermission(reciptPermission.id)"
+                      >
+                        تعديل
+                      </button>
+                    </li>
+                    <hr class="m-0" />
+                    <li *ngIf="!reciptPermission.isDeleted">
+                      <button
+                        class="dropdown-item custom-danger"
+                        (click)="deleteReciptPermission(reciptPermission.id)"
+                      >
+                        حذف
+                      </button>
+                    </li>
+                    <li *ngIf="reciptPermission.isDeleted">
+                      <button
+                        class="dropdown-item custom-danger"
+                        (click)="restoreReciptPermission(reciptPermission.id)"
+                      >
+                        الغاء الحذف
+                      </button>
+                    </li>
+                  </ul>
+                </div>
+              </td>
+            </tr>
+          </tbody>
+          <tbody *ngIf="reciptPermissions.length === 0">
+            <tr>
+              <td colspan="6" class="text-center">لا يوجد أذون استلام</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
       <!-- Pagination -->
       <div
         class="d-flex justify-content-between align-items-center mt-3"

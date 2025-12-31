@@ -46,13 +46,13 @@
         </div>
         <div>
           <button
-            class="btn btn-danger gap-1"
+            class="btn btn-danger gap-1 res-space"
             type="button"
             (click)="toggleFilter()"
           >
             <i class="bi bi-funnel"></i> فلتر
           </button>
-          <app-table-utility> </app-table-utility>
+          <app-table-utility class="res-utility"> </app-table-utility>
         </div>
       </div>
       <div *ngIf="isFilterOpen">
@@ -63,108 +63,112 @@
         </app-table-filter>
       </div>
       <!-- Table -->
-      <table class="table table-bordered table-hover">
-        <thead class="table-light">
-          <tr>
-            <th>رقم الصنف</th>
-            <th>إسم الصنف</th>
-            <th>مجموعة الأصناف</th>
-            <th>نوع الصنف</th>
-            <th>حد الطلب</th>
-            <th></th>
-          </tr>
-        </thead>
-        <tbody *ngIf="items.length > 0">
-          <tr
-            *ngFor="let item of filteritems.length ? filteritems : items"
-            [ngClass]="{ 'deleted-row': item.isDeleted }"
-          >
-            <td>{{ item.id }}</td>
-            <td>{{ item.name }}</td>
-            <td>{{ item.groupName || "----" }}</td>
-            <td>
-              {{
-                item.type === "Raw"
-                  ? "خامات"
-                  : item.type === "Service"
-                  ? "خدمات"
-                  : item.type === "Product"
-                  ? "منتج تام"
-                  : "غير محدد"
-              }}
-            </td>
-            <td
-              *ngIf="
-                item.type === 'Raw' ||
-                item.type === 'Service' ||
-                item.type === null
-              "
+      <div class="table-responsive">
+        <table class="table table-bordered table-hover">
+          <thead class="table-light">
+            <tr>
+              <th>رقم الصنف</th>
+              <th>إسم الصنف</th>
+              <th>مجموعة الأصناف</th>
+              <th>نوع الصنف</th>
+              <th>حد الطلب</th>
+              <th></th>
+            </tr>
+          </thead>
+          <tbody *ngIf="items.length > 0">
+            <tr
+              *ngFor="let item of filteritems.length ? filteritems : items"
+              [ngClass]="{ 'deleted-row': item.isDeleted }"
             >
-              {{ item.orderLimit }} {{ item.unitName }}
-            </td>
-            <td *ngIf="item.type === 'Product'">-----</td>
-            <td class="text-center">
-              <div class="dropdown">
-                <button
-                  class="btn p-0 border-0 bg-transparent"
-                  type="button"
-                  data-bs-toggle="dropdown"
-                  aria-expanded="false"
-                >
-                  <i
-                    class="bi bi-three-dots fs-5"
-                    style="color: var(--text-blue)"
-                  ></i>
-                </button>
-                <ul
-                  class="dropdown-menu dropdown-menu-end custom-dropdown"
-                  dir="rtl"
-                >
-                  <li
-                    *ngIf="item.openingBalance <= 0 && item.type !== 'Product'"
+              <td>{{ item.id }}</td>
+              <td>{{ item.name }}</td>
+              <td>{{ item.groupName || "----" }}</td>
+              <td>
+                {{
+                  item.type === "Raw"
+                    ? "خامات"
+                    : item.type === "Service"
+                    ? "خدمات"
+                    : item.type === "Product"
+                    ? "منتج تام"
+                    : "غير محدد"
+                }}
+              </td>
+              <td
+                *ngIf="
+                  item.type === 'Raw' ||
+                  item.type === 'Service' ||
+                  item.type === null
+                "
+              >
+                {{ item.orderLimit }} {{ item.unitName }}
+              </td>
+              <td *ngIf="item.type === 'Product'">-----</td>
+              <td class="text-center">
+                <div class="dropdown">
+                  <button
+                    class="btn p-0 border-0 bg-transparent"
+                    type="button"
+                    data-bs-toggle="dropdown"
+                    aria-expanded="false"
                   >
-                    <button
-                      class="dropdown-item"
-                      (click)="openOpeningBalanceModal(item)"
+                    <i
+                      class="bi bi-three-dots fs-5"
+                      style="color: var(--text-blue)"
+                    ></i>
+                  </button>
+                  <ul
+                    class="dropdown-menu dropdown-menu-end custom-dropdown"
+                    dir="rtl"
+                  >
+                    <li
+                      *ngIf="
+                        item.openingBalance <= 0 && item.type !== 'Product'
+                      "
                     >
-                      إضافة رصيد افتتاحي
-                    </button>
-                  </li>
-                  <hr class="m-0" />
-                  <li *ngIf="!item.isDeleted">
-                    <button class="dropdown-item" (click)="editItem(item.id)">
-                      تعديل
-                    </button>
-                  </li>
-                  <hr class="m-0" />
-                  <li *ngIf="!item.isDeleted">
-                    <button
-                      class="dropdown-item custom-danger"
-                      (click)="deleteItem(item.id)"
-                    >
-                      حذف
-                    </button>
-                  </li>
+                      <button
+                        class="dropdown-item"
+                        (click)="openOpeningBalanceModal(item)"
+                      >
+                        إضافة رصيد افتتاحي
+                      </button>
+                    </li>
+                    <hr class="m-0" />
+                    <li *ngIf="!item.isDeleted">
+                      <button class="dropdown-item" (click)="editItem(item.id)">
+                        تعديل
+                      </button>
+                    </li>
+                    <hr class="m-0" />
+                    <li *ngIf="!item.isDeleted">
+                      <button
+                        class="dropdown-item custom-danger"
+                        (click)="deleteItem(item.id)"
+                      >
+                        حذف
+                      </button>
+                    </li>
 
-                  <li *ngIf="item.isDeleted">
-                    <button
-                      class="dropdown-item custom-danger"
-                      (click)="restoreItem(item.id)"
-                    >
-                      إلغاء الحذف
-                    </button>
-                  </li>
-                </ul>
-              </div>
-            </td>
-          </tr>
-        </tbody>
-        <tbody *ngIf="items.length === 0">
-          <tr>
-            <td colspan="5" class="text-center">لا يوجد أصناف</td>
-          </tr>
-        </tbody>
-      </table>
+                    <li *ngIf="item.isDeleted">
+                      <button
+                        class="dropdown-item custom-danger"
+                        (click)="restoreItem(item.id)"
+                      >
+                        إلغاء الحذف
+                      </button>
+                    </li>
+                  </ul>
+                </div>
+              </td>
+            </tr>
+          </tbody>
+          <tbody *ngIf="items.length === 0">
+            <tr>
+              <td colspan="5" class="text-center">لا يوجد أصناف</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
 
       <!-- Pagination -->
       <div

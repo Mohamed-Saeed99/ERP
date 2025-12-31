@@ -47,13 +47,13 @@
         </div>
         <div>
           <button
-            class="btn btn-danger gap-1"
+            class="btn btn-danger gap-1 res-space"
             type="button"
             (click)="toggleFilter()"
           >
             <i class="bi bi-funnel"></i> فلتر
           </button>
-          <app-table-utility> </app-table-utility>
+          <app-table-utility class="res-utility"> </app-table-utility>
         </div>
       </div>
       <div *ngIf="isFilterOpen">
@@ -64,115 +64,121 @@
         </app-table-filter>
       </div>
       <!-- Table -->
-      <table class="table table-bordered table-hover">
-        <thead class="table-light">
-          <tr>
-            <th>رقم الفاتورة</th>
-            <th>تاريخ الفاتورة</th>
-            <th>اسم العميل</th>
-            <th>رقم عرض السعر</th>
-            <th>الإجمالي</th>
-            <th>الحالة</th>
-            <th></th>
-          </tr>
-        </thead>
-        <tbody *ngIf="invoices.length > 0">
-          <tr
-            *ngFor="
-              let invoice of filterinvoices.length ? filterinvoices : invoices;
-              trackBy: trackByInvoice
-            "
-            [ngClass]="{
-              'deleted-row': invoice.isDeleted,
-              'has-return': invoice.hasReturns
-            }"
-            [attr.title]="invoice.hasReturns ? 'هذه الفاتورة بها مرتجع' : null"
-          >
-            <td class="id">{{ invoice.invoiceNumber }}</td>
-            <td>
-              {{ invoice.invoiceDate | date : "dd/MM/yyyy, hh:mm a" }}
-            </td>
-            <td>{{ invoice.customerName }}</td>
-            <td>{{ invoice.quotationNumber || "ليس له عرض سعر" }}</td>
-            <td>{{ invoice.totalWithTax | number : "1.2-2" }} جنيه</td>
-            <td
-              style="cursor: pointer"
+      <div class="table-responsive">
+        <table class="table table-bordered table-hover">
+          <thead class="table-light">
+            <tr>
+              <th>رقم الفاتورة</th>
+              <th>تاريخ الفاتورة</th>
+              <th>اسم العميل</th>
+              <th>رقم عرض السعر</th>
+              <th>الإجمالي</th>
+              <th>الحالة</th>
+              <th></th>
+            </tr>
+          </thead>
+          <tbody *ngIf="invoices.length > 0">
+            <tr
+              *ngFor="
+                let invoice of filterinvoices.length
+                  ? filterinvoices
+                  : invoices;
+                trackBy: trackByInvoice
+              "
+              [ngClass]="{
+                'deleted-row': invoice.isDeleted,
+                'has-return': invoice.hasReturns
+              }"
               [attr.title]="
-                invoice.remainingAmount
-                  ? 'المبلغ المتبقي: ' +
-                    (invoice.remainingAmount | number : '1.2-2') +
-                    ' جنيه'
-                  : null
+                invoice.hasReturns ? 'هذه الفاتورة بها مرتجع' : null
               "
             >
-              <span
-                class="status-dot me-2"
-                [ngClass]="getStatusDotClass(invoice.status)"
-              ></span>
-              {{ getInvoiceStatusLabel(invoice.status) }}
-            </td>
-            <td class="text-center">
-              <div class="dropdown">
-                <button
-                  class="btn p-0 border-0 bg-transparent"
-                  type="button"
-                  data-bs-toggle="dropdown"
-                  aria-expanded="false"
-                >
-                  <i
-                    class="bi bi-three-dots fs-5"
-                    style="color: var(--text-blue)"
-                  ></i>
-                </button>
-                <ul
-                  class="dropdown-menu dropdown-menu-end custom-dropdown"
-                  dir="rtl"
-                >
-                  <li>
-                    <button
-                      class="dropdown-item"
-                      (click)="generateInvoicePDFById(invoice.id)"
-                    >
-                      طباعة
-                    </button>
-                  </li>
-                  <hr class="m-0" />
-                  <li *ngIf="!invoice.isDeleted">
-                    <button
-                      class="dropdown-item"
-                      (click)="editInvoice(invoice.id)"
-                    >
-                      تعديل
-                    </button>
-                  </li>
-                  <hr class="m-0" />
-                  <li *ngIf="!invoice.isDeleted">
-                    <button
-                      class="dropdown-item custom-danger"
-                      (click)="deleteInvoice(invoice.id)"
-                    >
-                      حذف
-                    </button>
-                  </li>
-                  <li *ngIf="invoice.isDeleted">
-                    <button
-                      class="dropdown-item custom-danger"
-                      (click)="restoreInvocie(invoice.id)"
-                    >
-                      الغاء الحذف
-                    </button>
-                  </li>
-                </ul>
-              </div>
-            </td>
-          </tr>
-        </tbody>
-        <tbody *ngIf="invoices.length === 0">
-          <tr>
-            <td colspan="6" class="text-center">لا يوجد فواتير</td>
-          </tr>
-        </tbody>
-      </table>
+              <td class="id">{{ invoice.invoiceNumber }}</td>
+              <td>
+                {{ invoice.invoiceDate | date : "dd/MM/yyyy, hh:mm a" }}
+              </td>
+              <td>{{ invoice.customerName }}</td>
+              <td>{{ invoice.quotationNumber || "ليس له عرض سعر" }}</td>
+              <td>{{ invoice.totalWithTax | number : "1.2-2" }} جنيه</td>
+              <td
+                style="cursor: pointer"
+                [attr.title]="
+                  invoice.remainingAmount
+                    ? 'المبلغ المتبقي: ' +
+                      (invoice.remainingAmount | number : '1.2-2') +
+                      ' جنيه'
+                    : null
+                "
+              >
+                <span
+                  class="status-dot me-2"
+                  [ngClass]="getStatusDotClass(invoice.status)"
+                ></span>
+                {{ getInvoiceStatusLabel(invoice.status) }}
+              </td>
+              <td class="text-center">
+                <div class="dropdown">
+                  <button
+                    class="btn p-0 border-0 bg-transparent"
+                    type="button"
+                    data-bs-toggle="dropdown"
+                    aria-expanded="false"
+                  >
+                    <i
+                      class="bi bi-three-dots fs-5"
+                      style="color: var(--text-blue)"
+                    ></i>
+                  </button>
+                  <ul
+                    class="dropdown-menu dropdown-menu-end custom-dropdown"
+                    dir="rtl"
+                  >
+                    <li>
+                      <button
+                        class="dropdown-item"
+                        (click)="generateInvoicePDFById(invoice.id)"
+                      >
+                        طباعة
+                      </button>
+                    </li>
+                    <hr class="m-0" />
+                    <li *ngIf="!invoice.isDeleted">
+                      <button
+                        class="dropdown-item"
+                        (click)="editInvoice(invoice.id)"
+                      >
+                        تعديل
+                      </button>
+                    </li>
+                    <hr class="m-0" />
+                    <li *ngIf="!invoice.isDeleted">
+                      <button
+                        class="dropdown-item custom-danger"
+                        (click)="deleteInvoice(invoice.id)"
+                      >
+                        حذف
+                      </button>
+                    </li>
+                    <li *ngIf="invoice.isDeleted">
+                      <button
+                        class="dropdown-item custom-danger"
+                        (click)="restoreInvocie(invoice.id)"
+                      >
+                        الغاء الحذف
+                      </button>
+                    </li>
+                  </ul>
+                </div>
+              </td>
+            </tr>
+          </tbody>
+          <tbody *ngIf="invoices.length === 0">
+            <tr>
+              <td colspan="6" class="text-center">لا يوجد فواتير</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
 
       <!-- Pagination -->
       <div
