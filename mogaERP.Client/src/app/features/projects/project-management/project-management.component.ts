@@ -51,6 +51,8 @@ export class ProjectsManagementComponent implements OnInit {
   pageNumber: number = 1;
   // Form Group
   addProjectForm!: FormGroup;
+  //
+  userRole: string | null = null;
   // Constructor
   constructor(
     private projectService: ProjectsService,
@@ -100,6 +102,7 @@ export class ProjectsManagementComponent implements OnInit {
     this.loadProjects();
     this.loadCustomers();
     this.loadStaffMembers();
+    this.userRole = sessionStorage.getItem('role');
   }
 
   // View Project Details

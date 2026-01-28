@@ -90,8 +90,8 @@
               <td class="id">{{ vacation.vacationId }}</td>
               <td>{{ vacation.employeeName }}</td>
               <td>{{ vacationTypeMap[vacation.type] || "غير محدد" }}</td>
-              <td>{{ vacation.fromDate | date : "yyyy/MM/dd" }}</td>
-              <td>{{ vacation.toDate | date : "yyyy/MM/dd" }}</td>
+              <td>{{ vacation.fromDate | date: "yyyy/MM/dd" }}</td>
+              <td>{{ vacation.toDate | date: "yyyy/MM/dd" }}</td>
               <td>{{ vacation.period }} أيام</td>
               <td class="text-center">
                 <div class="dropdown">
@@ -113,6 +113,7 @@
                     <li>
                       <button
                         class="dropdown-item"
+                        [disabled]="userRole === 'Employee'"
                         (click)="editVacation(vacation)"
                       >
                         تعديل
@@ -122,6 +123,7 @@
                     <li *ngIf="!vacation.isDeleted">
                       <button
                         class="dropdown-item custom-danger"
+                        [disabled]="userRole === 'Employee'"
                         (click)="deleteVacation(vacation.vacationId)"
                       >
                         حذف
@@ -130,6 +132,7 @@
                     <li *ngIf="vacation.isDeleted">
                       <button
                         class="dropdown-item custom-success"
+                        [disabled]="userRole === 'Employee'"
                         (click)="restoreVacation(vacation.vacationId)"
                       >
                         استعادة

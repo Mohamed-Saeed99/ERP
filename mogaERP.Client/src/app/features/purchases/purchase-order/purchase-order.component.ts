@@ -72,6 +72,8 @@ export class PurchaseOrderComponent implements OnInit {
   isFilterOpen: boolean = false;
   private filtersInitialized = false;
   selectedOrder: any = null;
+  //
+  userRole: string | null = null;
 
   constructor(
     private fb: FormBuilder,
@@ -104,6 +106,7 @@ export class PurchaseOrderComponent implements OnInit {
     this.loadPurchaseOrders();
     this.loadFormData();
     this.setupQuotationSelectionListener();
+    this.userRole = sessionStorage.getItem('role');
     this.filterForm = this.fb.group({});
     this.filterForm.valueChanges.subscribe((values) => {
       this.filtersChanged.emit(values);

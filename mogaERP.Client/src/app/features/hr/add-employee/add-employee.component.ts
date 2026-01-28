@@ -80,7 +80,7 @@ export class AddEmployeeComponent {
       Avatar: [''],
       //
       JobDepartmentId: ['', Validators.required],
-      JobLevelId: ['', Validators.required],
+      Role: ['', Validators.required],
       JobTitleId: [{ value: '', disabled: true }, Validators.required],
       JobTypeId: ['', Validators.required],
       hireDate: ['', Validators.required],
@@ -410,7 +410,7 @@ export class AddEmployeeComponent {
           branchId: this.employeeData.branchId,
           hireDate: this.employeeData.hireDate,
           JobDepartmentId: this.employeeData.jobDepartmentId,
-          JobLevelId: this.employeeData.jobLevelId,
+          Role: this.employeeData.Role,
           JobTypeId: this.employeeData.jobTypeId,
           //
           basicSalary: this.employeeData.basicSalary ?? 0,

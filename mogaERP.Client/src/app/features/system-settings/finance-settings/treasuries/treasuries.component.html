@@ -86,6 +86,7 @@
                     <li>
                       <button
                         class="dropdown-item"
+                        [disabled]="userRole === 'Employee'"
                         (click)="editTreasury(treasury.id)"
                       >
                         تعديل
@@ -95,6 +96,7 @@
                     <li>
                       <button
                         class="dropdown-item custom-danger"
+                        [disabled]="userRole === 'Employee'"
                         (click)="deleteTreasury(treasury.id)"
                       >
                         حذف
@@ -236,7 +238,9 @@
                   class="text-danger"
                 >
                   <ng-container
-                    *ngIf="addTreasuryForm.get('accountId')?.errors?.['required']"
+                    *ngIf="
+                      addTreasuryForm.get('accountId')?.errors?.['required']
+                    "
                     >تكويد الحسابات مطلوب</ng-container
                   >
                 </div>
@@ -270,7 +274,9 @@
                   class="text-danger"
                 >
                   <ng-container
-                    *ngIf="addTreasuryForm.get('currency')?.errors?.['required']"
+                    *ngIf="
+                      addTreasuryForm.get('currency')?.errors?.['required']
+                    "
                     >العملة مطلوبة</ng-container
                   >
                 </div>
@@ -294,7 +300,11 @@
                   class="text-danger"
                 >
                   <ng-container
-                    *ngIf="addTreasuryForm.get('openingBalance')?.errors?.['required']"
+                    *ngIf="
+                      addTreasuryForm.get('openingBalance')?.errors?.[
+                        'required'
+                      ]
+                    "
                     >الرصيد الافتتاحي مطلوب</ng-container
                   >
                 </div>

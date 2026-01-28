@@ -55,6 +55,8 @@ export class ProductionOrderComponent {
   searchTerm: string = '';
   //
   addProductOrderForm!: FormGroup;
+  //
+  userRole: string | null = null;
   constructor(
     private fb: FormBuilder,
     private manufacturingService: ManufacturingService,
@@ -172,6 +174,7 @@ export class ProductionOrderComponent {
     this.loadProductOrders();
     this.getItems();
     this.getUnits();
+    this.userRole = sessionStorage.getItem('role');
     this.sysSettingsService.getAllStores('').subscribe((res) => {
       const stores = res.result || [];
 
@@ -421,7 +424,7 @@ export class ProductionOrderComponent {
       },
     });
   }
-  deleteProductOrder(id: number) {}
+  deleteProductOrder(id: number) { }
   changeToNextStatus(order: any) {
     const nextStatus = this.getNextStatus(order.orderStatus);
 
@@ -469,7 +472,7 @@ export class ProductionOrderComponent {
     }
   }
 
-  generateProductPDFById(id: number) {}
+  generateProductPDFById(id: number) { }
   // Helpers
   get math() {
     return Math;

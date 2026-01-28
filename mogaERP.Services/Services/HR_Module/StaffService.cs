@@ -2,6 +2,7 @@
 using Microsoft.Extensions.Logging;
 using mogaERP.Domain.Common;
 using mogaERP.Domain.Contracts.HR.Staff;
+using mogaERP.Domain.Enums.Permissions;
 using mogaERP.Domain.Interfaces.HR_Module;
 
 namespace mogaERP.Services.Services.HR_Module;
@@ -30,6 +31,9 @@ public class StaffService(
                 return ApiResponse<string>.Failure(new ErrorModel("النوع غير صحيح", AppStatusCode.Failed));
             if (!Enum.TryParse<MaritalStatus>(request.MaritalStatus, true, out var maritalStatus))
                 return ApiResponse<string>.Failure(new ErrorModel("الحالة الاجتماعية غير صحيحة", AppStatusCode.Failed));
+
+            if (!Enum.TryParse(request.Role, true, out UserRole userRole))
+                return ApiResponse<string>.Failure(new ErrorModel("الدور الوظيفي غير صحيح", AppStatusCode.Failed));
 
             var exists = await _unitOfWork.Repository<Staff>()
                         .AnyAsync(s => s.Email == request.Email , cancellationToken);
@@ -64,7 +68,7 @@ public class StaffService(
                 IsAuthorized = request.IsAuthorized,
                 JobTitleId = request.JobTitleId,
                 JobTypeId = request.JobTypeId,
-                JobLevelId = request.JobLevelId,
+                //JobLevelId = request.JobLevelId,
                 JobDepartmentId = request.JobDepartmentId,
                 BranchId = request.BranchId,
                 BasicSalary = request.BasicSalary,
@@ -159,7 +163,7 @@ public class StaffService(
 
                     user = newUser;
                 }
-
+                user.Role = userRole;
                 staff.UserLoginId = user?.Id;
                 _unitOfWork.Repository<Staff>().Update(staff);
                 await _unitOfWork.CompleteAsync(cancellationToken);
@@ -543,7 +547,7 @@ public class StaffService(
             staff.IsAuthorized = request.IsAuthorized;
             staff.JobTitleId = request.JobTitleId;
             staff.JobTypeId = request.JobTypeId;
-            staff.JobLevelId = request.JobLevelId;
+            //staff.JobLevelId = request.JobLevelId;
             staff.JobDepartmentId = request.JobDepartmentId;
             staff.BranchId = request.BranchId;
             staff.BasicSalary = request.BasicSalary;

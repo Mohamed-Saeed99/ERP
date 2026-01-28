@@ -44,6 +44,7 @@ export class EntriesTypesComponent {
   //
   addEntriesTypeForm!: FormGroup;
   //
+  userRole: string | null = null;
   constructor(
     private fb: FormBuilder,
     private service: SysSettingsService,
@@ -56,6 +57,7 @@ export class EntriesTypesComponent {
   }
   ngOnInit(): void {
     this.loadAccounts();
+    this.userRole = sessionStorage.getItem('role');
   }
   // CRUD
   loadAccounts() {

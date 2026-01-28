@@ -22,7 +22,7 @@ public class StaffRequest
 
     public int? JobTitleId { get; set; }
     public int? JobTypeId { get; set; }
-    public int? JobLevelId { get; set; }
+    //public int? JobLevelId { get; set; }
     public int? JobDepartmentId { get; set; }
 
     public int? BranchId { get; set; }
@@ -38,6 +38,8 @@ public class StaffRequest
 
     public string? VisaCode { get; set; }
     public decimal Allowances { get; set; } // البدلات
-    //public decimal Rewards { get; set; } // المكافأت
+                                            //public decimal Rewards { get; set; } // المكافأت
+
+    public string Role { get; set; } // Manager | Employee
 
 }

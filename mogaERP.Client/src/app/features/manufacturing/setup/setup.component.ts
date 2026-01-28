@@ -49,6 +49,8 @@ export class SetupComponent {
   searchTerm: string = '';
   //
   addProductForm!: FormGroup;
+  //
+  userRole: string | null = null;
   constructor(
     private fb: FormBuilder,
     private sysSettingsService: SysSettingsService,
@@ -178,6 +180,7 @@ export class SetupComponent {
     this.loadItems();
     this.loadUnits();
     this.loadGroups();
+    this.userRole = sessionStorage.getItem('role');
   }
   // CRUD
   loadProducts() {

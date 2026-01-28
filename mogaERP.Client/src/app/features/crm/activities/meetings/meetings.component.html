@@ -89,7 +89,7 @@
             >
               <td class="id">{{ meeting.id }}</td>
               <td>{{ meeting.subject }}</td>
-              <td>{{ meeting.scheduledDate | date : "medium" }}</td>
+              <td>{{ meeting.scheduledDate | date: "medium" }}</td>
               <td>{{ meeting.location }}</td>
 
               <td class="d-flex align-items-center">
@@ -149,6 +149,7 @@
                     <li>
                       <button
                         class="dropdown-item custom-success"
+                        [disabled]="userRole === 'Employee'"
                         (click)="editMeeting(meeting.id)"
                       >
                         تعديل
@@ -159,6 +160,7 @@
                     <li *ngIf="!meeting.isDeleted">
                       <button
                         class="dropdown-item custom-danger"
+                        [disabled]="userRole === 'Employee'"
                         (click)="deleteMeeting(meeting.id)"
                       >
                         حذف
@@ -167,6 +169,7 @@
                     <li *ngIf="meeting.isDeleted">
                       <button
                         class="dropdown-item custom-warning"
+                        [disabled]="userRole === 'Employee'"
                         (click)="restoreMeeting(meeting.id)"
                       >
                         إلغاء الحذف

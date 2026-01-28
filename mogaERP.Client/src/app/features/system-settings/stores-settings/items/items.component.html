@@ -88,10 +88,10 @@
                   item.type === "Raw"
                     ? "خامات"
                     : item.type === "Service"
-                    ? "خدمات"
-                    : item.type === "Product"
-                    ? "منتج تام"
-                    : "غير محدد"
+                      ? "خدمات"
+                      : item.type === "Product"
+                        ? "منتج تام"
+                        : "غير محدد"
                 }}
               </td>
               <td
@@ -135,7 +135,11 @@
                     </li>
                     <hr class="m-0" />
                     <li *ngIf="!item.isDeleted">
-                      <button class="dropdown-item" (click)="editItem(item.id)">
+                      <button
+                        class="dropdown-item"
+                        [disabled]="userRole === 'Employee'"
+                        (click)="editItem(item.id)"
+                      >
                         تعديل
                       </button>
                     </li>
@@ -143,6 +147,7 @@
                     <li *ngIf="!item.isDeleted">
                       <button
                         class="dropdown-item custom-danger"
+                        [disabled]="userRole === 'Employee'"
                         (click)="deleteItem(item.id)"
                       >
                         حذف

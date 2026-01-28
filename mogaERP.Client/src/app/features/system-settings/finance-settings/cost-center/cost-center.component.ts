@@ -39,6 +39,8 @@ export class CostCenterComponent implements OnInit {
   currentCostCenterId: number | null = null;
   costCenterData: any;
   selectedParent: any;
+  //
+  userRole: string | null = null;
   constructor(
     private financeService: FinanceService,
     private messageService: MessageService,
@@ -59,6 +61,7 @@ export class CostCenterComponent implements OnInit {
 
   ngOnInit(): void {
     this.loadCostCenters();
+    this.userRole = sessionStorage.getItem('role');
   }
 
   loadCostCenters() {
@@ -281,5 +284,5 @@ export class CostCenterComponent implements OnInit {
       );
     }
   }
-  resetForm() {}
+  resetForm() { }
 }

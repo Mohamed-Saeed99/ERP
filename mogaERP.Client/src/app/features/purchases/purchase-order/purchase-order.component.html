@@ -91,7 +91,7 @@
               <td class="id">{{ order.orderNumber }}</td>
               <td>{{ order.purchaseRequestNumber || "-" }}</td>
               <td>
-                {{ order.orderDate | date : "dd/MM/yyyy, hh:mm a" }}
+                {{ order.orderDate | date: "dd/MM/yyyy, hh:mm a" }}
               </td>
               <td>{{ order.supplierName || "-" }}</td>
               <td class="text-center">
@@ -123,6 +123,7 @@
                     <li *ngIf="!order.isDeleted">
                       <button
                         class="dropdown-item"
+                        [disabled]="userRole === 'Employee'"
                         (click)="editPurchaseOrder(order.id)"
                       >
                         تعديل
@@ -132,6 +133,7 @@
                     <li *ngIf="!order.isDeleted">
                       <button
                         class="dropdown-item custom-danger"
+                        [disabled]="userRole === 'Employee'"
                         (click)="deletePurchaseOrder(order.id)"
                       >
                         حذف
@@ -140,6 +142,7 @@
                     <li *ngIf="order.isDeleted">
                       <button
                         class="dropdown-item custom-danger"
+                        [disabled]="userRole === 'Employee'"
                         (click)="restorePurchaseOrder(order.id)"
                       >
                         الغاء الحذف
@@ -241,13 +244,19 @@
                 />
                 <div
                   class="text-danger"
-                  *ngIf="purchaseOrderForm.get('orderDate')?.errors?.['required'] && purchaseOrderForm.get('orderDate')?.touched"
+                  *ngIf="
+                    purchaseOrderForm.get('orderDate')?.errors?.['required'] &&
+                    purchaseOrderForm.get('orderDate')?.touched
+                  "
                 >
                   الرجاء اختيار تاريخ أمر التوريد
                 </div>
                 <div
                   class="text-danger"
-                  *ngIf="purchaseOrderForm.get('orderDate')?.errors?.['todayDate'] && purchaseOrderForm.get('orderDate')?.touched"
+                  *ngIf="
+                    purchaseOrderForm.get('orderDate')?.errors?.['todayDate'] &&
+                    purchaseOrderForm.get('orderDate')?.touched
+                  "
                 >
                   لا يمكن اختيار تاريخ سابق
                 </div>
@@ -272,7 +281,11 @@
                 </ng-select>
                 <div
                   class="text-danger"
-                  *ngIf="purchaseOrderForm.get('purchaseRequestId')?.errors?.['required'] && purchaseOrderForm.get('purchaseRequestId')?.touched"
+                  *ngIf="
+                    purchaseOrderForm.get('purchaseRequestId')?.errors?.[
+                      'required'
+                    ] && purchaseOrderForm.get('purchaseRequestId')?.touched
+                  "
                 >
                   الرجاء اختيار رقم طلب الشراء
                 </div>
@@ -297,7 +310,10 @@
                 </ng-select>
                 <div
                   class="text-danger"
-                  *ngIf="purchaseOrderForm.get('supplierId')?.errors?.['required'] && purchaseOrderForm.get('supplierId')?.touched"
+                  *ngIf="
+                    purchaseOrderForm.get('supplierId')?.errors?.['required'] &&
+                    purchaseOrderForm.get('supplierId')?.touched
+                  "
                 >
                   الرجاء اختيار اسم المورد
                 </div>
@@ -337,7 +353,10 @@
                   </ng-select>
                   <div
                     class="text-danger"
-                    *ngIf="purchaseOrderForm.get('itemId')?.errors?.['required'] && purchaseOrderForm.get('itemId')?.touched"
+                    *ngIf="
+                      purchaseOrderForm.get('itemId')?.errors?.['required'] &&
+                      purchaseOrderForm.get('itemId')?.touched
+                    "
                   >
                     الرجاء اختيار اسم الصنف
                   </div>
@@ -365,13 +384,21 @@
                   />
                   <div
                     class="text-danger"
-                    *ngIf="purchaseOrderForm.get('requestedQuantity')?.errors?.['required'] && purchaseOrderForm.get('requestedQuantity')?.touched"
+                    *ngIf="
+                      purchaseOrderForm.get('requestedQuantity')?.errors?.[
+                        'required'
+                      ] && purchaseOrderForm.get('requestedQuantity')?.touched
+                    "
                   >
                     الرجاء اختيار الكمية
                   </div>
                   <div
                     class="text-danger"
-                    *ngIf="purchaseOrderForm.get('requestedQuantity')?.errors?.['min'] && purchaseOrderForm.get('requestedQuantity')?.touched"
+                    *ngIf="
+                      purchaseOrderForm.get('requestedQuantity')?.errors?.[
+                        'min'
+                      ] && purchaseOrderForm.get('requestedQuantity')?.touched
+                    "
                   >
                     الرجاء اختيار كمية أكبر من 0
                   </div>
@@ -390,13 +417,20 @@
                   />
                   <div
                     class="text-danger"
-                    *ngIf="purchaseOrderForm.get('unitPrice')?.errors?.['required'] && purchaseOrderForm.get('unitPrice')?.touched"
+                    *ngIf="
+                      purchaseOrderForm.get('unitPrice')?.errors?.[
+                        'required'
+                      ] && purchaseOrderForm.get('unitPrice')?.touched
+                    "
                   >
                     الرجاء اختيار السعر
                   </div>
                   <div
                     class="text-danger"
-                    *ngIf="purchaseOrderForm.get('unitPrice')?.errors?.['min'] && purchaseOrderForm.get('unitPrice')?.touched"
+                    *ngIf="
+                      purchaseOrderForm.get('unitPrice')?.errors?.['min'] &&
+                      purchaseOrderForm.get('unitPrice')?.touched
+                    "
                   >
                     الرجاء اختيار سعر أكبر من 0
                   </div>
@@ -486,11 +520,11 @@
         <div class="row mb-2">
           <div class="mt-1 col-md-6">
             <strong>التاريخ: </strong>
-            {{ purchaseDataForPrint?.orderDate | date : "yyyy-MM-dd" }}
+            {{ purchaseDataForPrint?.orderDate | date: "yyyy-MM-dd" }}
           </div>
           <div class="col-md-6 mb-2">
             <strong>الوقت:</strong>
-            {{ purchaseDataForPrint?.orderDate | date : "HH:mm" }}
+            {{ purchaseDataForPrint?.orderDate | date: "HH:mm" }}
           </div>
           <div class="mt-1 col-md-6">
             <strong>اسم المورد:</strong>
@@ -527,7 +561,7 @@
               <td>
                 {{
                   row.totalPrice || row.requestedQuantity * row.unitPrice
-                    | number : "1.2-2"
+                    | number: "1.2-2"
                 }}
                 ج.م
               </td>
@@ -536,7 +570,7 @@
           <tfoot>
             <tr class="fw-bold table-light">
               <td colspan="4" class="text-center">الإجمالي الكلي</td>
-              <td>{{ getTotalOrderPrice() | number : "1.2-2" }} ج.م</td>
+              <td>{{ getTotalOrderPrice() | number: "1.2-2" }} ج.م</td>
             </tr>
           </tfoot>
         </table>
@@ -601,7 +635,7 @@
           <div class="col-lg-6 mt-2">
             <strong>تاريخ أمر التوريد : </strong>
             <span>{{
-              selectedOrder?.orderDate | date : "dd/MM/yyyy, hh:mm a"
+              selectedOrder?.orderDate | date: "dd/MM/yyyy, hh:mm a"
             }}</span>
           </div>
           <div class="col-lg-6 mt-2">
@@ -632,7 +666,7 @@
                 <td>
                   {{
                     item.totalPrice || item.unitPrice * item.requestedQuantity
-                      | number : "1.2-2"
+                      | number: "1.2-2"
                   }}
                   ج.م
                 </td>

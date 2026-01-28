@@ -96,7 +96,7 @@
                 {{ call.subject }}
               </td>
               <td>{{ callTypeMap[call.callType] || "غير معروف" }}</td>
-              <td>{{ call.scheduledDate | date : "dd/MM/yyyy" }}</td>
+              <td>{{ call.scheduledDate | date: "dd/MM/yyyy" }}</td>
               <td>{{ call.durationInSeconds | number }} ثانية</td>
               <!-- <td>{{ call.outcome }}</td>
               <td>
@@ -123,6 +123,7 @@
                     <li>
                       <button
                         class="dropdown-item custom-success"
+                        [disabled]="userRole === 'Employee'"
                         (click)="editCall(call.id)"
                       >
                         تعديل
@@ -133,6 +134,7 @@
                     <li *ngIf="!call.isDeleted">
                       <button
                         class="dropdown-item custom-danger"
+                        [disabled]="userRole === 'Employee'"
                         (click)="deleteCall(call.id)"
                       >
                         حذف
@@ -141,6 +143,7 @@
                     <li *ngIf="call.isDeleted">
                       <button
                         class="dropdown-item custom-warning"
+                        [disabled]="userRole === 'Employee'"
                         (click)="restoreCall(call.id)"
                       >
                         إلغاء الحذف

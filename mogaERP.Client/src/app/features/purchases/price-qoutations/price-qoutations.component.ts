@@ -78,6 +78,8 @@ export class PriceQoutationsComponent implements OnInit {
   @Output() filtersChanged = new EventEmitter<any>();
   isFilterOpen: boolean = false;
   private filtersInitialized = false;
+  //
+  userRole: string | null = null;
 
   constructor(
     private fb: FormBuilder,
@@ -111,6 +113,7 @@ export class PriceQoutationsComponent implements OnInit {
   ngOnInit(): void {
     this.loadPriceQuotations();
     this.loadFormData();
+    this.userRole = sessionStorage.getItem('role');
 
     this.priceQuotationForm
       .get('purchaseRequestId')

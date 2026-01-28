@@ -40,15 +40,18 @@ export class ManufacturingOperationsComponent {
   lastOperation: boolean = false;
   currentOrderId!: number;
   currentOperationId!: number;
+  //
+  userRole: string | null = null;
   constructor(
     private manufacturingService: ManufacturingService,
     private sysSettingsService: SysSettingsService,
     private toastService: MessageService,
     private fb: FormBuilder
-  ) {}
+  ) { }
   ngOnInit(): void {
     this.loadOperations();
     this.loadStores();
+    this.userRole = sessionStorage.getItem('role');
     this.completeOperationForm = this.fb.group({
       finalStoreId: [0],
       actualQuantity: [0],
@@ -170,8 +173,8 @@ export class ManufacturingOperationsComponent {
           o.status === 'Completed'
             ? 'step-completed'
             : o.status === 'InProgress'
-            ? 'step-active'
-            : '',
+              ? 'step-active'
+              : '',
       };
     });
 

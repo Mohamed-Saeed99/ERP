@@ -48,6 +48,8 @@ export class JobCategoriesComponent {
   @Output() filtersChanged = new EventEmitter<any>();
   isFilterOpen: boolean = false;
   private filtersInitialized = false;
+  //
+  userRole: string | null = null;
 
   constructor(private fb: FormBuilder, private hrService: HrService, private messageService: MessageService) {
     this.addCategoryForm = this.fb.group({
@@ -58,6 +60,7 @@ export class JobCategoriesComponent {
   }
   ngOnInit() {
     this.loadJobCategories();
+    this.userRole = sessionStorage.getItem('role');
     this.filterForm = this.fb.group({});
     this.filterForm.valueChanges.subscribe(values => {
       this.filtersChanged.emit(values);

@@ -64,6 +64,8 @@ export class ReturnsComponent {
   @Output() filtersChanged = new EventEmitter<any>();
   isFilterOpen: boolean = false;
   private filtersInitialized = false;
+  //
+  userRole: string | null = null;
 
   constructor(
     private fb: FormBuilder,
@@ -126,6 +128,7 @@ export class ReturnsComponent {
   ngOnInit(): void {
     this.loadReturns();
     this.loadInitialData();
+    this.userRole = sessionStorage.getItem('role');
     this.filterForm = this.fb.group({});
     this.filterForm.valueChanges.subscribe((values) => {
       this.filtersChanged.emit(values);

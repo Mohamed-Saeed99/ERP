@@ -66,6 +66,8 @@ export class DmProjectsComponent {
   @Output() filtersChanged = new EventEmitter<any>();
   isFilterOpen: boolean = false;
   private filtersInitialized = false;
+  //
+  userRole: string | null = null;
 
   constructor(private fb: FormBuilder, private projectService: ProjectsService, private sysSettingsService: SysSettingsService, private messageService: MessageService, private hrService: HrService) {
     this.contractForm = this.fb.group({
@@ -130,6 +132,7 @@ export class DmProjectsComponent {
   ngOnInit(): void {
     this.loadProjects();
     this.loadFormData();
+    this.userRole = sessionStorage.getItem('role');
     this.filterForm = this.fb.group({});
     this.filterForm.valueChanges.subscribe(values => {
       this.filtersChanged.emit(values);

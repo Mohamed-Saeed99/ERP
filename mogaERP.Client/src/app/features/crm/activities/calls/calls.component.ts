@@ -55,6 +55,8 @@ export class CallsComponent {
   @Output() filtersChanged = new EventEmitter<any>();
   isFilterOpen: boolean = false;
   private filtersInitialized = false;
+  //
+  userRole: string | null = null;
 
 
 
@@ -86,6 +88,7 @@ export class CallsComponent {
     this.loadCalls();
     this.loadUsers();
     this.loadCallTypes();
+    this.userRole = sessionStorage.getItem('role');
     this.filterForm = this.fb.group({});
     this.filterForm.valueChanges.subscribe(values => {
       this.filtersChanged.emit(values);

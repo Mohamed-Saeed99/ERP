@@ -89,7 +89,7 @@
               style="cursor: pointer"
             >
               <td class="id">{{ order.number }}</td>
-              <td>{{ order.date | date : "dd/MM/yyyy, hh:mm a" }}</td>
+              <td>{{ order.date | date: "dd/MM/yyyy, hh:mm a" }}</td>
               <td>{{ order.targetName }}</td>
               <td>
                 <span
@@ -138,6 +138,7 @@
                     <li *ngIf="!order.isDeleted">
                       <button
                         class="dropdown-item"
+                        [disabled]="userRole === 'Employee'"
                         (click)="editExchangePermission(order.id)"
                       >
                         تعديل
@@ -147,6 +148,7 @@
                     <li *ngIf="!order.isDeleted">
                       <button
                         class="dropdown-item custom-danger"
+                        [disabled]="userRole === 'Employee'"
                         (click)="deleteExchangePermission(order.id)"
                       >
                         حذف
@@ -156,6 +158,7 @@
                     <li *ngIf="order.isDeleted">
                       <button
                         class="dropdown-item custom-danger"
+                        [disabled]="userRole === 'Employee'"
                         (click)="restoreExchangePermission(order.id)"
                       >
                         إلغاء الحذف
@@ -258,13 +261,19 @@
                 />
                 <div
                   class="text-danger"
-                  *ngIf="exchangePermissionForm.get('date')?.errors?.['notToday'] && exchangePermissionForm.get('date')?.touched"
+                  *ngIf="
+                    exchangePermissionForm.get('date')?.errors?.['notToday'] &&
+                    exchangePermissionForm.get('date')?.touched
+                  "
                 >
                   لا يمكن اختيار تاريخ سابق
                 </div>
                 <div
                   class="text-danger"
-                  *ngIf="exchangePermissionForm.get('date')?.errors?.['required'] && exchangePermissionForm.get('date')?.touched"
+                  *ngIf="
+                    exchangePermissionForm.get('date')?.errors?.['required'] &&
+                    exchangePermissionForm.get('date')?.touched
+                  "
                 >
                   الرجاء اختيار تاريخ
                 </div>
@@ -284,7 +293,10 @@
                 </select>
                 <div
                   class="text-danger"
-                  *ngIf="exchangePermissionForm.get('type')?.errors?.['required'] && exchangePermissionForm.get('type')?.touched"
+                  *ngIf="
+                    exchangePermissionForm.get('type')?.errors?.['required'] &&
+                    exchangePermissionForm.get('type')?.touched
+                  "
                 >
                   الرجاء اختيار نوع الطلب
                 </div>
@@ -309,7 +321,11 @@
                 </ng-select>
                 <div
                   class="text-danger"
-                  *ngIf="exchangePermissionForm.get('targetId')?.errors?.['required'] && exchangePermissionForm.get('targetId')?.touched"
+                  *ngIf="
+                    exchangePermissionForm.get('targetId')?.errors?.[
+                      'required'
+                    ] && exchangePermissionForm.get('targetId')?.touched
+                  "
                 >
                   الرجاء اختيار جهة الطلب
                 </div>
@@ -338,7 +354,10 @@
                     </ng-select>
                     <div
                       class="text-danger"
-                      *ngIf="item.get('itemId')?.errors?.['required'] && item.get('itemId')?.touched"
+                      *ngIf="
+                        item.get('itemId')?.errors?.['required'] &&
+                        item.get('itemId')?.touched
+                      "
                     >
                       الصنف مطلوب
                     </div>
@@ -357,13 +376,19 @@
                     />
                     <div
                       class="text-danger"
-                      *ngIf="item.get('quantity')?.errors?.['required'] && item.get('quantity')?.touched"
+                      *ngIf="
+                        item.get('quantity')?.errors?.['required'] &&
+                        item.get('quantity')?.touched
+                      "
                     >
                       الكمية مطلوبة
                     </div>
                     <div
                       class="text-danger"
-                      *ngIf="item.get('quantity')?.errors?.['min'] && item.get('quantity')?.touched"
+                      *ngIf="
+                        item.get('quantity')?.errors?.['min'] &&
+                        item.get('quantity')?.touched
+                      "
                     >
                       الكمية يجب أن تكون أكبر من 0
                     </div>
@@ -449,13 +474,13 @@
         <div class="col-lg-4">
           <div class="mb-6">
             <strong>التاريخ:</strong>
-            {{ savedExchangeRequest?.date | date : "yyyy-MM-dd" }}
+            {{ savedExchangeRequest?.date | date: "yyyy-MM-dd" }}
           </div>
         </div>
         <div class="col-lg-4">
           <div class="mb-6">
             <strong>الوقت:</strong>
-            {{ savedExchangeRequest?.date | date : "HH:mm" }}
+            {{ savedExchangeRequest?.date | date: "HH:mm" }}
           </div>
         </div>
 
@@ -541,7 +566,7 @@
           </div>
           <div class="col-lg-6">
             <strong>التاريخ:</strong>
-            {{ selectedExchangeRequest?.date | date : "dd/MM/yyyy, hh:mm a" }}
+            {{ selectedExchangeRequest?.date | date: "dd/MM/yyyy, hh:mm a" }}
           </div>
         </div>
         <div class="row mb-3">

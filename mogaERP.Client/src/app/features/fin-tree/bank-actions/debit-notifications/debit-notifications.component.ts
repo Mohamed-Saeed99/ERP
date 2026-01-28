@@ -54,6 +54,8 @@ export class DebitNotificationsComponent {
   @Output() filtersChanged = new EventEmitter<any>();
   isFilterOpen: boolean = false;
   private filtersInitialized = false;
+  //
+  userRole: string | null = null;
   constructor(
     private fb: FormBuilder,
     private finTreeService: FinanceService,
@@ -82,6 +84,7 @@ export class DebitNotificationsComponent {
     this.loadDebitNotifications();
     this.loadFormData();
     this.getAccounts();
+    this.userRole = sessionStorage.getItem('role');
     this.filterForm = this.fb.group({});
     this.filterForm.valueChanges.subscribe((values) => {
       this.filtersChanged.emit(values);

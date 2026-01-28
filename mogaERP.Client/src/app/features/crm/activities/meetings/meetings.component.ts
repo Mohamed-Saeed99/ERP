@@ -57,6 +57,8 @@ export class MeetingsComponent {
   @Output() filtersChanged = new EventEmitter<any>();
   isFilterOpen: boolean = false;
   private filtersInitialized = false;
+  //
+  userRole: string | null = null;
   constructor(private fb: FormBuilder, private crmService: CrmService, private messageService: MessageService, private hrService: HrService) {
     this.meetingForm = this.fb.group({
       subject: ['', Validators.required],
@@ -83,6 +85,7 @@ export class MeetingsComponent {
   ngOnInit(): void {
     this.loadMeetings();
     this.loadUsers();
+    this.userRole = sessionStorage.getItem('role');
     this.filterForm = this.fb.group({});
     this.filterForm.valueChanges.subscribe(values => {
       this.filtersChanged.emit(values);

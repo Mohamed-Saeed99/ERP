@@ -91,6 +91,7 @@
                     <li>
                       <button
                         class="dropdown-item"
+                        [disabled]="userRole === 'Employee'"
                         (click)="editAccountType(accountType.id)"
                       >
                         تعديل
@@ -100,6 +101,7 @@
                     <li>
                       <button
                         class="dropdown-item custom-danger"
+                        [disabled]="userRole === 'Employee'"
                         (click)="deleteAccountType(accountType.id)"
                       >
                         حذف
@@ -208,11 +210,15 @@
                   class="text-danger"
                 >
                   <ng-container
-                    *ngIf="addAccountTypeForm.get('nameAR')?.errors?.['required']"
+                    *ngIf="
+                      addAccountTypeForm.get('nameAR')?.errors?.['required']
+                    "
                     >اسم نوع الحساب مطلوب</ng-container
                   >
                   <ng-container
-                    *ngIf="addAccountTypeForm.get('nameAR')?.errors?.['minlength']"
+                    *ngIf="
+                      addAccountTypeForm.get('nameAR')?.errors?.['minlength']
+                    "
                     >اسم نوع الحساب يجب أن يكون أكثر من 3 حروف</ng-container
                   >
                 </div>
@@ -238,11 +244,15 @@
                   class="text-danger"
                 >
                   <ng-container
-                    *ngIf="addAccountTypeForm.get('nameEN')?.errors?.['required']"
+                    *ngIf="
+                      addAccountTypeForm.get('nameEN')?.errors?.['required']
+                    "
                     >اسم نوع الحساب مطلوب</ng-container
                   >
                   <ng-container
-                    *ngIf="addAccountTypeForm.get('nameEN')?.errors?.['minlength']"
+                    *ngIf="
+                      addAccountTypeForm.get('nameEN')?.errors?.['minlength']
+                    "
                     >اسم نوع الحساب يجب أن يكون أكثر من 3 حروف</ng-container
                   >
                 </div>

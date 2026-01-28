@@ -88,6 +88,7 @@
                     <li *ngIf="!storeType.isDeleted">
                       <button
                         class="dropdown-item"
+                        [disabled]="userRole === 'Employee'"
                         (click)="editStoreType(storeType.id)"
                       >
                         تعديل
@@ -97,6 +98,7 @@
                     <li *ngIf="!storeType.isDeleted">
                       <button
                         class="dropdown-item custom-danger"
+                        [disabled]="userRole === 'Employee'"
                         (click)="deleteStoreType(storeType.id)"
                       >
                         حذف
@@ -106,6 +108,7 @@
                     <li *ngIf="storeType.isDeleted">
                       <button
                         class="dropdown-item custom-warning"
+                        [disabled]="userRole === 'Employee'"
                         (click)="restoreStoreType(storeType.id)"
                       >
                         إلغاء الحذف

@@ -45,6 +45,7 @@ export class TreasuriesComponent {
   //
   addTreasuryForm: FormGroup;
   //
+  userRole: string | null = null;
   constructor(
     private fb: FormBuilder,
     private service: SysSettingsService,
@@ -61,6 +62,7 @@ export class TreasuriesComponent {
   ngOnInit(): void {
     this.loadTreasuries();
     this.loadAccounts();
+    this.userRole = sessionStorage.getItem('role');
   }
   // CRUD
   loadTreasuries() {

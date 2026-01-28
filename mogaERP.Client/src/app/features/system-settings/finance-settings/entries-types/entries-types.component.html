@@ -91,6 +91,7 @@
                     <li>
                       <button
                         class="dropdown-item"
+                        [disabled]="userRole === 'Employee'"
                         (click)="editEntriesType(entriesType.id)"
                       >
                         تعديل
@@ -100,6 +101,7 @@
                     <li>
                       <button
                         class="dropdown-item custom-danger"
+                        [disabled]="userRole === 'Employee'"
                         (click)="deleteEntriesType(entriesType.id)"
                       >
                         حذف
@@ -212,7 +214,9 @@
                     >اسم نوع القيد مطلوب</ng-container
                   >
                   <ng-container
-                    *ngIf="addEntriesTypeForm.get('name')?.errors?.['minlength']"
+                    *ngIf="
+                      addEntriesTypeForm.get('name')?.errors?.['minlength']
+                    "
                     >اسم نوع القيد يجب أن يكون أكثر من 3 حروف</ng-container
                   >
                 </div>

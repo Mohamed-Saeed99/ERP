@@ -15,6 +15,8 @@ export class FinYearComponent {
   midOfYear: string;
   endOfYear: string;
   midOfNextYear: string;
+  //
+  userRole: string | null = null;
 
   constructor(private fb: FormBuilder, private financialService: FinanceService) {
 
@@ -28,6 +30,7 @@ export class FinYearComponent {
 
   }
   ngOnInit() {
+    this.userRole = sessionStorage.getItem('role');
     this.financialYearForm = this.fb.group({
       startDate: [null, Validators.required],
       endDate: [null, Validators.required]
@@ -79,7 +82,7 @@ export class FinYearComponent {
   }
 
 
-  data!:any;
+  data!: any;
   closeFinancialYear() {
     Swal.fire({
       title: 'هل تريد إغلاق السنة المالية؟',

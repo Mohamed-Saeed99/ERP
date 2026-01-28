@@ -259,6 +259,7 @@
                   <li *ngIf="!attendance.isDeleted">
                     <button
                       class="dropdown-item custom-danger"
+                      [disabled]="userRole === 'Employee'"
                       (click)="deleteAttendance(attendance.id)"
                     >
                       حذف
@@ -267,6 +268,7 @@
                   <li *ngIf="attendance.isDeleted">
                     <button
                       class="dropdown-item custom-warning"
+                      [disabled]="userRole === 'Employee'"
                       (click)="restoreAttendance(attendance.id)"
                     >
                       إلغاء الحذف

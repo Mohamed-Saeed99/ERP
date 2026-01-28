@@ -92,8 +92,8 @@
               <td class="id">{{ i + 1 }}</td>
               <td>{{ followUp.customerName }}</td>
               <td>{{ followUp.customerPhone }}</td>
-              <td>{{ followUp.scheduledDate | date : "dd/MM/yyyy" }}</td>
-              <td>{{ followUp.followUpDate | date : "dd/MM/yyyy" }}</td>
+              <td>{{ followUp.scheduledDate | date: "dd/MM/yyyy" }}</td>
+              <td>{{ followUp.followUpDate | date: "dd/MM/yyyy" }}</td>
               <td>{{ followUp.nextAction }}</td>
               <td>{{ outcomeMap[followUp.outcome] || "غير معروف" }}</td>
               <td class="text-center">
@@ -116,6 +116,7 @@
                     <li>
                       <button
                         class="dropdown-item custom-success"
+                        [disabled]="userRole === 'Employee'"
                         (click)="editFollowUp(followUp.id)"
                       >
                         تعديل
@@ -126,6 +127,7 @@
                     <li *ngIf="!followUp.isDeleted">
                       <button
                         class="dropdown-item custom-danger"
+                        [disabled]="userRole === 'Employee'"
                         (click)="deleteFollowUp(followUp.id)"
                       >
                         حذف
@@ -134,6 +136,7 @@
                     <li *ngIf="followUp.isDeleted">
                       <button
                         class="dropdown-item custom-warning"
+                        [disabled]="userRole === 'Employee'"
                         (click)="restoreFollowUp(followUp.id)"
                       >
                         إلغاء الحذف
@@ -283,7 +286,9 @@
                 class="text-danger"
               >
                 <ng-container
-                  *ngIf="followUpForm.get('customerPhone')?.errors?.['required']"
+                  *ngIf="
+                    followUpForm.get('customerPhone')?.errors?.['required']
+                  "
                   >رقم الهاتف مطلوب</ng-container
                 >
                 <ng-container
@@ -331,7 +336,9 @@
                 class="text-danger"
               >
                 <ng-container
-                  *ngIf="followUpForm.get('scheduledDate')?.errors?.['required']"
+                  *ngIf="
+                    followUpForm.get('scheduledDate')?.errors?.['required']
+                  "
                   >تاريخ البداية مطلوب</ng-container
                 >
               </div>
@@ -391,7 +398,9 @@
                 class="text-danger"
               >
                 <ng-container
-                  *ngIf="followUpForm.get('relatedToType')?.errors?.['required']"
+                  *ngIf="
+                    followUpForm.get('relatedToType')?.errors?.['required']
+                  "
                   >مرتبط بـ مطلوب</ng-container
                 >
               </div>

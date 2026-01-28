@@ -673,6 +673,9 @@ namespace mogaERP.Infrastructure.Migrations
                     b.Property<string>("ProfilePictureUrl")
                         .HasColumnType("nvarchar(max)");
 
+                    b.Property<int>("Role")
+                        .HasColumnType("int");
+
                     b.Property<string>("SecurityStamp")
                         .HasColumnType("nvarchar(max)");
 
@@ -1448,7 +1451,7 @@ namespace mogaERP.Infrastructure.Migrations
 
                     b.HasIndex("UpdatedById");
 
-                    b.ToTable("ContractAttachment", (string)null);
+                    b.ToTable("ContractAttachment");
                 });
 
             modelBuilder.Entity("mogaERP.Domain.Entities.CostCenterTree", b =>
@@ -3662,7 +3665,7 @@ namespace mogaERP.Infrastructure.Migrations
 
                     b.HasIndex("UpdatedById");
 
-                    b.ToTable("ProductionOperationTemplate", (string)null);
+                    b.ToTable("ProductionOperationTemplate");
                 });
 
             modelBuilder.Entity("mogaERP.Domain.Entities.Project", b =>

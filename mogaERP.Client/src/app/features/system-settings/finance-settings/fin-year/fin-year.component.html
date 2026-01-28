@@ -72,10 +72,10 @@
               formControlName="startDate"
             >
               <option [value]="startOfYear">
-                {{ startOfYear | date : "yyyy-MM-dd" }}
+                {{ startOfYear | date: "yyyy-MM-dd" }}
               </option>
               <option [value]="midOfYear">
-                {{ midOfYear | date : "yyyy-MM-dd" }}
+                {{ midOfYear | date: "yyyy-MM-dd" }}
               </option>
             </select>
           </div>
@@ -84,10 +84,10 @@
             <label class="form-label">تاريخ النهاية</label>
             <select class="form-control shadow-none" formControlName="endDate">
               <option [value]="endOfYear">
-                {{ endOfYear | date : "yyyy-MM-dd" }}
+                {{ endOfYear | date: "yyyy-MM-dd" }}
               </option>
               <option [value]="midOfNextYear">
-                {{ midOfNextYear | date : "yyyy-MM-dd" }}
+                {{ midOfNextYear | date: "yyyy-MM-dd" }}
               </option>
             </select>
           </div>
@@ -96,7 +96,7 @@
             <button
               type="submit"
               class="btn-blue px-5"
-              [disabled]="financialYearForm.invalid"
+              [disabled]="financialYearForm.invalid || userRole === 'Employee'"
             >
               إنشاء السنة المالية
             </button>
@@ -113,7 +113,7 @@
     </div>
   </div>
 </div>
-<!-- 
+<!--
 <div
   class="modal fade"
   id="closeFinYear"
@@ -160,7 +160,7 @@
             <button
               type="submit"
               class="btn-blue px-5"
-              [disabled]="financialYearForm.invalid"
+              [disabled]="financialYearForm.invalid || userRole === 'Employee'"
             >
               إغلاق السنة المالية
             </button>

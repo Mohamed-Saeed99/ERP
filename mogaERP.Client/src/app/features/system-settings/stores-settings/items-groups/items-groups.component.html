@@ -103,6 +103,7 @@
                     <li *ngIf="!itemsGroup.isDeleted">
                       <button
                         class="dropdown-item"
+                        [disabled]="userRole === 'Employee'"
                         (click)="editItemGroupForm(itemsGroup.id)"
                       >
                         تعديل
@@ -112,6 +113,7 @@
                     <li *ngIf="!itemsGroup.isDeleted">
                       <button
                         class="dropdown-item custom-danger"
+                        [disabled]="userRole === 'Employee'"
                         (click)="deleteItemGroup(itemsGroup.id)"
                       >
                         حذف
@@ -120,6 +122,7 @@
                     <li *ngIf="itemsGroup.isDeleted">
                       <button
                         class="dropdown-item custom-danger"
+                        [disabled]="userRole === 'Employee'"
                         (click)="restoreItemGroup(itemsGroup.id)"
                       >
                         إلغاء الحذف
@@ -216,7 +219,9 @@
                   class="text-danger"
                 >
                   <ng-container
-                    *ngIf="itemGroupForm.get('mainGroupId')?.errors?.['required']"
+                    *ngIf="
+                      itemGroupForm.get('mainGroupId')?.errors?.['required']
+                    "
                     >المجموعة الرئيسية مطلوبة</ng-container
                   >
                 </div>
@@ -239,7 +244,9 @@
                   class="text-danger"
                 >
                   <ng-container
-                    *ngIf="itemGroupForm.get('description')?.errors?.['required']"
+                    *ngIf="
+                      itemGroupForm.get('description')?.errors?.['required']
+                    "
                     >الوصف مطلوب</ng-container
                   >
                 </div>

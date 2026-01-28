@@ -86,6 +86,7 @@
                     <li>
                       <button
                         class="dropdown-item"
+                        [disabled]="userRole === 'Employee'"
                         (click)="editAccountGuidance(account.id)"
                       >
                         تعديل
@@ -95,6 +96,7 @@
                     <li>
                       <button
                         class="dropdown-item custom-danger"
+                        [disabled]="userRole === 'Employee'"
                         (click)="deleteAccountGuidance(account.id)"
                       >
                         حذف

@@ -55,6 +55,8 @@ export class FollowUpComponent {
   @Output() filtersChanged = new EventEmitter<any>();
   isFilterOpen: boolean = false;
   private filtersInitialized = false;
+  //
+  userRole: string | null = null;
   constructor(private fb: FormBuilder, private crmService: CrmService, private messageService: MessageService, private hrService: HrService) {
 
     this.followUpForm = this.fb.group({
@@ -88,6 +90,7 @@ export class FollowUpComponent {
     this.loadFollowUps();
     this.loadUsers();
     this.loadOutcomes();
+    this.userRole = sessionStorage.getItem('role');
     this.filterForm = this.fb.group({});
     this.filterForm.valueChanges.subscribe(values => {
       this.filtersChanged.emit(values);

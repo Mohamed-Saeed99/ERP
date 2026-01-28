@@ -75,6 +75,8 @@ export class ReciptPermissionsComponent {
   isFilterOpen: boolean = false;
   private filtersInitialized = false;
   selectedReciptPermission: any = null;
+  //
+  userRole: string | null = null;
 
   constructor(
     private fb: FormBuilder,
@@ -112,6 +114,7 @@ export class ReciptPermissionsComponent {
     this.loadReciptPermissions();
     this.loadFormData();
     this.setupQuotationSelectionListener();
+    this.userRole = sessionStorage.getItem('role');
     this.filterForm = this.fb.group({});
     this.filterForm.valueChanges.subscribe((values) => {
       this.filtersChanged.emit(values);

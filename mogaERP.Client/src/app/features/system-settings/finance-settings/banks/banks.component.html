@@ -86,7 +86,11 @@
                     dir="rtl"
                   >
                     <li>
-                      <button class="dropdown-item" (click)="editBank(bank.id)">
+                      <button
+                        class="dropdown-item"
+                        [disabled]="userRole === 'Employee'"
+                        (click)="editBank(bank.id)"
+                      >
                         تعديل
                       </button>
                     </li>
@@ -94,6 +98,7 @@
                     <li>
                       <button
                         class="dropdown-item custom-danger"
+                        [disabled]="userRole === 'Employee'"
                         (click)="deleteBank(bank.id)"
                       >
                         حذف
@@ -252,7 +257,9 @@
                   class="text-danger"
                 >
                   <ng-container
-                    *ngIf="addBankForm.get('accountNumber')?.errors?.['required']"
+                    *ngIf="
+                      addBankForm.get('accountNumber')?.errors?.['required']
+                    "
                     >رقم الحساب مطلوب</ng-container
                   >
                 </div>
@@ -311,7 +318,9 @@
                   class="text-danger"
                 >
                   <ng-container
-                    *ngIf="addBankForm.get('initialBalance')?.errors?.['required']"
+                    *ngIf="
+                      addBankForm.get('initialBalance')?.errors?.['required']
+                    "
                     >الرصيد الافتتاحي مطلوب</ng-container
                   >
                   <ng-container
@@ -324,7 +333,9 @@
                     1000000000</ng-container
                   >
                   <ng-container
-                    *ngIf="addBankForm.get('initialBalance')?.errors?.['pattern']"
+                    *ngIf="
+                      addBankForm.get('initialBalance')?.errors?.['pattern']
+                    "
                     >الرصيد الافتتاحي يجب أن يكون رقمًا صحيحًا</ng-container
                   >
                 </div>

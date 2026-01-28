@@ -85,6 +85,7 @@
                     <li *ngIf="!customer.isDeleted">
                       <button
                         class="dropdown-item"
+                        [disabled]="userRole === 'Employee'"
                         (click)="editCustomer(customer.id)"
                       >
                         تعديل
@@ -94,6 +95,7 @@
                     <li *ngIf="!customer.isDeleted">
                       <button
                         class="dropdown-item custom-danger"
+                        [disabled]="userRole === 'Employee'"
                         (click)="deleteCustomer(customer.id)"
                       >
                         حذف
@@ -103,6 +105,7 @@
                     <li *ngIf="customer.isDeleted">
                       <button
                         class="dropdown-item custom-danger"
+                        [disabled]="userRole === 'Employee'"
                         (click)="restoreCustomer(customer.id)"
                       >
                         إلغاء الحذف

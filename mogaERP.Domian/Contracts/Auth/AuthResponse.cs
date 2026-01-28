@@ -6,4 +6,6 @@ public class AuthResponse
     public string Token { get; set; }
     public int ExpiresIn { get; set; }
     public string FullName { get; set; }
+
+    public string Role { get; set; }
 }

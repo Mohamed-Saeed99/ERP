@@ -94,16 +94,16 @@
                 'return-row':
                   reciptPermission.type == 'SalesReturn' ||
                   reciptPermission.type == 'Manufacturing' ||
-                  reciptPermission.type == 'StoreTransfer'
+                  reciptPermission.type == 'StoreTransfer',
               }"
               [attr.title]="
                 reciptPermission.type == 'SalesReturn'
                   ? 'إذن استلام ناتج عن مرتجع'
                   : reciptPermission.type == 'Manufacturing'
-                  ? 'إذن استلام ناتج عن عملية تصنيع'
-                  : reciptPermission.type == 'StoreTransfer'
-                  ? 'إذن استلام ناتج عن عملية تحويل'
-                  : null
+                    ? 'إذن استلام ناتج عن عملية تصنيع'
+                    : reciptPermission.type == 'StoreTransfer'
+                      ? 'إذن استلام ناتج عن عملية تحويل'
+                      : null
               "
             >
               <td class="id">
@@ -111,7 +111,7 @@
               </td>
               <td class="text-secondary">
                 {{
-                  reciptPermission.permissionDate | date : "dd/MM/yyyy, hh:mm a"
+                  reciptPermission.permissionDate | date: "dd/MM/yyyy, hh:mm a"
                 }}
               </td>
               <td>{{ reciptPermission.targetName }}</td>
@@ -123,21 +123,19 @@
             </td> -->
               <td>{{ reciptPermission.documentNumber }}</td>
               <!-- <td>{{ getAdditionType(reciptPermission.type) }}</td> -->
-              <td>
-                {{ reciptPermission.totalAmount | number : "1.2-2" }} جنيه
-              </td>
+              <td>{{ reciptPermission.totalAmount | number: "1.2-2" }} جنيه</td>
               <td
                 style="cursor: pointer"
                 [attr.title]="
                   reciptPermission.type === 'SalesReturn'
                     ? 'هذا إذن استلام ناتج عن مرتجع مبيعات'
                     : reciptPermission.type === 'Manufacturing'
-                    ? 'هذا إذن استلام ناتج عن عملية تصنيع'
-                    : reciptPermission.remainingAmount
-                    ? 'المبلغ المتبقي: ' +
-                      (reciptPermission.remainingAmount | number : '1.2-2') +
-                      ' جنيه'
-                    : null
+                      ? 'هذا إذن استلام ناتج عن عملية تصنيع'
+                      : reciptPermission.remainingAmount
+                        ? 'المبلغ المتبقي: ' +
+                          (reciptPermission.remainingAmount | number: '1.2-2') +
+                          ' جنيه'
+                        : null
                 "
               >
                 <span
@@ -154,8 +152,8 @@
                       reciptPermission.isPaid
                         ? "مدفوع"
                         : reciptPermission.paidAmount > 0
-                        ? "مدفوعة جزئيًا"
-                        : "غير مدفوع"
+                          ? "مدفوعة جزئيًا"
+                          : "غير مدفوع"
                     }}
                   </span>
                 </ng-container>
@@ -192,6 +190,7 @@
                     <li *ngIf="!reciptPermission.isDeleted">
                       <button
                         class="dropdown-item"
+                        [disabled]="userRole === 'Employee'"
                         (click)="editReciptPermission(reciptPermission.id)"
                       >
                         تعديل
@@ -201,6 +200,7 @@
                     <li *ngIf="!reciptPermission.isDeleted">
                       <button
                         class="dropdown-item custom-danger"
+                        [disabled]="userRole === 'Employee'"
                         (click)="deleteReciptPermission(reciptPermission.id)"
                       >
                         حذف
@@ -209,6 +209,7 @@
                     <li *ngIf="reciptPermission.isDeleted">
                       <button
                         class="dropdown-item custom-danger"
+                        [disabled]="userRole === 'Employee'"
                         (click)="restoreReciptPermission(reciptPermission.id)"
                       >
                         الغاء الحذف
@@ -310,13 +311,21 @@
                 />
                 <div
                   class="text-danger"
-                  *ngIf="addPermissionForm.get('permissionDate')?.errors?.['required'] && addPermissionForm.get('permissionDate')?.touched"
+                  *ngIf="
+                    addPermissionForm.get('permissionDate')?.errors?.[
+                      'required'
+                    ] && addPermissionForm.get('permissionDate')?.touched
+                  "
                 >
                   يرجى اختيار تاريخ
                 </div>
                 <div
                   class="text-danger"
-                  *ngIf="addPermissionForm.get('permissionDate')?.errors?.['notToday'] && addPermissionForm.get('permissionDate')?.touched"
+                  *ngIf="
+                    addPermissionForm.get('permissionDate')?.errors?.[
+                      'notToday'
+                    ] && addPermissionForm.get('permissionDate')?.touched
+                  "
                 >
                   لا يمكن اختيار تاريخ سابق
                 </div>
@@ -335,7 +344,11 @@
                 />
                 <div
                   class="text-danger"
-                  *ngIf="addPermissionForm.get('documentNumber')?.errors?.['required'] && addPermissionForm.get('documentNumber')?.touched"
+                  *ngIf="
+                    addPermissionForm.get('documentNumber')?.errors?.[
+                      'required'
+                    ] && addPermissionForm.get('documentNumber')?.touched
+                  "
                 >
                   يرجى إدخال رقم المستند
                 </div>
@@ -399,7 +412,10 @@
                 </ng-select>
                 <div
                   class="text-danger"
-                  *ngIf="addPermissionForm.get('storeId')?.errors?.['required'] && addPermissionForm.get('storeId')?.touched"
+                  *ngIf="
+                    addPermissionForm.get('storeId')?.errors?.['required'] &&
+                    addPermissionForm.get('storeId')?.touched
+                  "
                 >
                   يرجى اختيار اسم المخزن
                 </div>
@@ -422,7 +438,10 @@
                 </ng-select>
                 <div
                   class="text-danger"
-                  *ngIf="addPermissionForm.get('targetId')?.errors?.['required'] && addPermissionForm.get('targetId')?.touched"
+                  *ngIf="
+                    addPermissionForm.get('targetId')?.errors?.['required'] &&
+                    addPermissionForm.get('targetId')?.touched
+                  "
                 >
                   يرجى اختيار اسم المورد
                 </div>
@@ -451,7 +470,10 @@
                     </ng-select>
                     <div
                       class="text-danger"
-                      *ngIf="item.get('itemId')?.errors?.['required'] && item.get('itemId')?.touched"
+                      *ngIf="
+                        item.get('itemId')?.errors?.['required'] &&
+                        item.get('itemId')?.touched
+                      "
                     >
                       يرجى اختيار صنف
                     </div>
@@ -469,13 +491,19 @@
                     />
                     <div
                       class="text-danger"
-                      *ngIf="item.get('quantity')?.errors?.['required'] && item.get('quantity')?.touched"
+                      *ngIf="
+                        item.get('quantity')?.errors?.['required'] &&
+                        item.get('quantity')?.touched
+                      "
                     >
                       يرجى إدخال الكمية
                     </div>
                     <div
                       class="text-danger"
-                      *ngIf="item.get('quantity')?.errors?.['min'] && item.get('quantity')?.touched"
+                      *ngIf="
+                        item.get('quantity')?.errors?.['min'] &&
+                        item.get('quantity')?.touched
+                      "
                     >
                       يرجى إدخال كمية أكبر من 0
                     </div>
@@ -493,13 +521,19 @@
                     />
                     <div
                       class="text-danger"
-                      *ngIf="item.get('unitPrice')?.errors?.['required'] && item.get('unitPrice')?.touched"
+                      *ngIf="
+                        item.get('unitPrice')?.errors?.['required'] &&
+                        item.get('unitPrice')?.touched
+                      "
                     >
                       يرجى إدخال السعر
                     </div>
                     <div
                       class="text-danger"
-                      *ngIf="item.get('unitPrice')?.errors?.['min'] && item.get('unitPrice')?.touched"
+                      *ngIf="
+                        item.get('unitPrice')?.errors?.['min'] &&
+                        item.get('unitPrice')?.touched
+                      "
                     >
                       يرجى إدخال سعر أكبر من 0
                     </div>
@@ -611,12 +645,12 @@
                       <p>
                         <strong>التاريخ:</strong>
                         {{
-                          savedOrderData?.permissionDate | date : "yyyy-MM-dd"
+                          savedOrderData?.permissionDate | date: "yyyy-MM-dd"
                         }}
                       </p>
                       <p>
                         <strong>الوقت:</strong>
-                        {{ savedOrderData?.permissionDate | date : "HH:mm" }}
+                        {{ savedOrderData?.permissionDate | date: "HH:mm" }}
                       </p>
                       <p>
                         <strong>اسم المورد:</strong>
@@ -677,11 +711,11 @@
                           <td>{{ i + 1 }}</td>
                           <td>{{ item.itemName }}</td>
                           <td>{{ item.quantity }}</td>
-                          <td>{{ item.unitPrice | number : "1.2-2" }} ج.م</td>
+                          <td>{{ item.unitPrice | number: "1.2-2" }} ج.م</td>
                           <td>
                             {{
                               item.totalPrice || item.quantity * item.unitPrice
-                                | number : "1.2-2"
+                                | number: "1.2-2"
                             }}
                             ج.م
                           </td>
@@ -691,7 +725,7 @@
                         <tr class="fw-bold table-light">
                           <td colspan="4">الإجمالي الكلي</td>
                           <td colspan="1">
-                            {{ savedOrderData?.totalAmount | number : "1.2-2" }}
+                            {{ savedOrderData?.totalAmount | number: "1.2-2" }}
                             ج.م
                           </td>
                         </tr>
@@ -778,7 +812,7 @@
                         <td>
                           {{
                             savedOrderData?.dailyRestriction?.amount
-                              | number : "1.2-2"
+                              | number: "1.2-2"
                           }}
                           ج.م
                         </td>
@@ -792,7 +826,7 @@
                         <td>
                           {{
                             savedOrderData?.dailyRestriction?.amount
-                              | number : "1.2-2"
+                              | number: "1.2-2"
                           }}
                           ج.م
                         </td>
@@ -856,7 +890,7 @@
             <strong>التاريخ:</strong>
             {{
               selectedReciptPermission?.permissionDate
-                | date : "dd/MM/yyyy, hh:mm a"
+                | date: "dd/MM/yyyy, hh:mm a"
             }}
           </div>
         </div>
@@ -893,8 +927,8 @@
                 <td>{{ i + 1 }}</td>
                 <td>{{ item.itemName }}</td>
                 <td>{{ item.quantity }}</td>
-                <td>{{ item.unitPrice | number : "1.2-2" }}</td>
-                <td>{{ item.totalPrice | number : "1.2-2" }}</td>
+                <td>{{ item.unitPrice | number: "1.2-2" }}</td>
+                <td>{{ item.totalPrice | number: "1.2-2" }}</td>
               </tr>
               <tr *ngIf="!selectedReciptPermission?.items?.length">
                 <td colspan="5" class="text-muted">لا توجد أصناف</td>

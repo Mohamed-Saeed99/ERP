@@ -44,6 +44,7 @@ export class AccountingGuideComponent {
   //
   addAccountForm: FormGroup;
   //
+  userRole: string | null = null;
   constructor(
     private fb: FormBuilder,
     private service: SysSettingsService,
@@ -55,6 +56,7 @@ export class AccountingGuideComponent {
   }
   ngOnInit(): void {
     this.loadAccounts();
+    this.userRole = sessionStorage.getItem('role');
   }
   // CRUD
   loadAccounts() {

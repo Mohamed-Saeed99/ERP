@@ -96,7 +96,7 @@
               <td class="id">{{ quotation.quotationNumber }}</td>
               <td>{{ quotation.purchaseRequestNumber }}</td>
               <td>
-                {{ quotation.quotationDate | date : "dd/MM/yyyy, hh:mm a" }}
+                {{ quotation.quotationDate | date: "dd/MM/yyyy, hh:mm a" }}
               </td>
               <td>{{ quotation.supplierName || "-" }}</td>
               <td>
@@ -135,6 +135,7 @@
                     <li *ngIf="!quotation.isDeleted">
                       <button
                         class="dropdown-item"
+                        [disabled]="userRole === 'Employee'"
                         (click)="editPriceQoutation(quotation.id)"
                       >
                         تعديل
@@ -144,6 +145,7 @@
                     <li *ngIf="!quotation.isDeleted">
                       <button
                         class="dropdown-item custom-danger"
+                        [disabled]="userRole === 'Employee'"
                         (click)="deletePriceQoutation(quotation.id)"
                       >
                         حذف
@@ -152,6 +154,7 @@
                     <li *ngIf="quotation.isDeleted">
                       <button
                         class="dropdown-item custom-danger"
+                        [disabled]="userRole === 'Employee'"
                         (click)="restorePriceQoutation(quotation.id)"
                       >
                         الغاء الحذف
@@ -255,13 +258,21 @@
                 />
                 <div
                   class="text-danger"
-                  *ngIf="priceQuotationForm.get('quotationDate')?.errors?.['required'] && priceQuotationForm.get('quotationDate')?.touched"
+                  *ngIf="
+                    priceQuotationForm.get('quotationDate')?.errors?.[
+                      'required'
+                    ] && priceQuotationForm.get('quotationDate')?.touched
+                  "
                 >
                   تاريخ الطلب مطلوب
                 </div>
                 <div
                   class="text-danger"
-                  *ngIf="priceQuotationForm.get('quotationDate')?.errors?.['notToday'] && priceQuotationForm.get('quotationDate')?.touched"
+                  *ngIf="
+                    priceQuotationForm.get('quotationDate')?.errors?.[
+                      'notToday'
+                    ] && priceQuotationForm.get('quotationDate')?.touched
+                  "
                 >
                   لا يمكن اختيار تاريخ سابق
                 </div>
@@ -285,7 +296,11 @@
                 </ng-select>
                 <div
                   class="text-danger"
-                  *ngIf="priceQuotationForm.get('purchaseRequestId')?.errors?.['required'] && priceQuotationForm.get('purchaseRequestId')?.touched"
+                  *ngIf="
+                    priceQuotationForm.get('purchaseRequestId')?.errors?.[
+                      'required'
+                    ] && priceQuotationForm.get('purchaseRequestId')?.touched
+                  "
                 >
                   الرجاء اختيار رقم طلب الشراء
                 </div>
@@ -310,7 +325,11 @@
                 </ng-select>
                 <div
                   class="text-danger"
-                  *ngIf="priceQuotationForm.get('supplierId')?.errors?.['required'] && priceQuotationForm.get('supplierId')?.touched"
+                  *ngIf="
+                    priceQuotationForm.get('supplierId')?.errors?.[
+                      'required'
+                    ] && priceQuotationForm.get('supplierId')?.touched
+                  "
                 >
                   الرجاء اختيار اسم المورد
                 </div>
@@ -352,7 +371,10 @@
                   </ng-select>
                   <div
                     class="text-danger"
-                    *ngIf="item.get('itemId')?.errors?.['required'] && item.get('itemId')?.touched"
+                    *ngIf="
+                      item.get('itemId')?.errors?.['required'] &&
+                      item.get('itemId')?.touched
+                    "
                   >
                     الصنف مطلوب
                   </div>
@@ -370,13 +392,19 @@
                   />
                   <div
                     class="text-danger"
-                    *ngIf="item.get('quantity')?.errors?.['required'] && item.get('quantity')?.touched"
+                    *ngIf="
+                      item.get('quantity')?.errors?.['required'] &&
+                      item.get('quantity')?.touched
+                    "
                   >
                     الكمية مطلوبة
                   </div>
                   <div
                     class="text-danger"
-                    *ngIf="item.get('quantity')?.errors?.['min'] && item.get('quantity')?.touched"
+                    *ngIf="
+                      item.get('quantity')?.errors?.['min'] &&
+                      item.get('quantity')?.touched
+                    "
                   >
                     الكمية يجب أن تكون أكبر من 0
                   </div>
@@ -394,13 +422,19 @@
                   />
                   <div
                     class="text-danger"
-                    *ngIf="item.get('unitPrice')?.errors?.['required'] && item.get('unitPrice')?.touched"
+                    *ngIf="
+                      item.get('unitPrice')?.errors?.['required'] &&
+                      item.get('unitPrice')?.touched
+                    "
                   >
                     السعر مطلوب
                   </div>
                   <div
                     class="text-danger"
-                    *ngIf="item.get('unitPrice')?.errors?.['min'] && item.get('unitPrice')?.touched"
+                    *ngIf="
+                      item.get('unitPrice')?.errors?.['min'] &&
+                      item.get('unitPrice')?.touched
+                    "
                   >
                     السعر يجب أن يكون أكبر من 0
                   </div>
@@ -600,9 +634,9 @@
           <span class="text-primary"> {{ purNumber }}</span> عن توريدات
         </h5>
         <div>
-          <strong>التاريخ:</strong> {{ quotationDate | date : "yyyy-MM-dd" }}
+          <strong>التاريخ:</strong> {{ quotationDate | date: "yyyy-MM-dd" }}
         </div>
-        <div><strong>الوقت:</strong> {{ quotationDate | date : "HH:mm" }}</div>
+        <div><strong>الوقت:</strong> {{ quotationDate | date: "HH:mm" }}</div>
       </div>
     </div>
 

@@ -84,7 +84,7 @@
               "
               [ngClass]="{
                 'deleted-row': entry.isDeleted,
-                'from-transaction-row': entry.isFromTransaction
+                'from-transaction-row': entry.isFromTransaction,
               }"
               [attr.title]="
                 entry.isFromTransaction ? 'هذا القيد ناتج عن قيد حركة' : null
@@ -94,9 +94,9 @@
             >
               <td class="id">{{ entry.restrictionNumber }}</td>
               <td>
-                {{ entry.restrictionDate | date : "dd/MM/yyyy, hh:mm a" }}
+                {{ entry.restrictionDate | date: "dd/MM/yyyy, hh:mm a" }}
               </td>
-              <td>{{ getTotalDebitForShow(entry) | number : "1.2-2" }} جنيه</td>
+              <td>{{ getTotalDebitForShow(entry) | number: "1.2-2" }} جنيه</td>
               <td>{{ getArabicName(entry.restrictionType) }}</td>
               <td>{{ getArabicName(entry.accountingGuidance) }}</td>
               <td class="text-center">
@@ -138,6 +138,7 @@
                     >
                       <button
                         class="dropdown-item"
+                        [disabled]="userRole === 'Employee'"
                         (click)="editEntry(entry.id); $event.stopPropagation()"
                       >
                         تعديل
@@ -147,6 +148,7 @@
                     <li *ngIf="!entry.isDeleted && !entry.isFromTransaction">
                       <button
                         class="dropdown-item custom-danger"
+                        [disabled]="userRole === 'Employee'"
                         (click)="
                           deleteEntry(entry.id); $event.stopPropagation()
                         "
@@ -248,13 +250,19 @@
               />
               <div
                 class="text-danger"
-                *ngIf="addEntryForm.get('restrictionDate')?.errors?.['notToday'] && addEntryForm.get('restrictionDate')?.touched"
+                *ngIf="
+                  addEntryForm.get('restrictionDate')?.errors?.['notToday'] &&
+                  addEntryForm.get('restrictionDate')?.touched
+                "
               >
                 لا يمكن اختيار تاريخ سابق
               </div>
               <div
                 class="text-danger"
-                *ngIf="addEntryForm.get('restrictionDate')?.errors?.['required'] && addEntryForm.get('restrictionDate')?.touched"
+                *ngIf="
+                  addEntryForm.get('restrictionDate')?.errors?.['required'] &&
+                  addEntryForm.get('restrictionDate')?.touched
+                "
               >
                 الرجاء اختيار تاريخ
               </div>
@@ -275,7 +283,10 @@
               </select>
               <div
                 class="text-danger"
-                *ngIf="addEntryForm.get('restrictionType')?.errors?.['required'] && addEntryForm.get('restrictionType')?.touched"
+                *ngIf="
+                  addEntryForm.get('restrictionType')?.errors?.['required'] &&
+                  addEntryForm.get('restrictionType')?.touched
+                "
               >
                 الرجاء اختيار نوع القيد
               </div>
@@ -304,7 +315,11 @@
               </select>
               <div
                 class="text-danger"
-                *ngIf="addEntryForm.get('accountingGuidance')?.errors?.['required'] && addEntryForm.get('accountingGuidance')?.touched"
+                *ngIf="
+                  addEntryForm.get('accountingGuidance')?.errors?.[
+                    'required'
+                  ] && addEntryForm.get('accountingGuidance')?.touched
+                "
               >
                 الرجاء اختيار التوجيه المحاسبي
               </div>
@@ -323,7 +338,10 @@
               ></textarea>
               <div
                 class="text-danger"
-                *ngIf="addEntryForm.get('description')?.errors?.['required'] && addEntryForm.get('description')?.touched"
+                *ngIf="
+                  addEntryForm.get('description')?.errors?.['required'] &&
+                  addEntryForm.get('description')?.touched
+                "
               >
                 الرجاء إدخال شرح القيد
               </div>
@@ -353,7 +371,10 @@
                 </ng-select>
                 <div
                   class="text-danger"
-                  *ngIf="item.get('accountId')?.errors?.['required'] && item.get('accountId')?.touched"
+                  *ngIf="
+                    item.get('accountId')?.errors?.['required'] &&
+                    item.get('accountId')?.touched
+                  "
                 >
                   الرجاء اختيار الحساب
                 </div>
@@ -370,13 +391,19 @@
                 />
                 <div
                   class="text-danger"
-                  *ngIf="item.get('debit')?.errors?.['required'] && item.get('debit')?.touched"
+                  *ngIf="
+                    item.get('debit')?.errors?.['required'] &&
+                    item.get('debit')?.touched
+                  "
                 >
                   الرجاء إدخال المدين
                 </div>
                 <div
                   class="text-danger"
-                  *ngIf="item.get('debit')?.errors?.['min'] && item.get('debit')?.touched"
+                  *ngIf="
+                    item.get('debit')?.errors?.['min'] &&
+                    item.get('debit')?.touched
+                  "
                 >
                   الرجاء إدخال رقم أكبر من 0
                 </div>
@@ -393,13 +420,19 @@
                 />
                 <div
                   class="text-danger"
-                  *ngIf="item.get('credit')?.errors?.['required'] && item.get('credit')?.touched"
+                  *ngIf="
+                    item.get('credit')?.errors?.['required'] &&
+                    item.get('credit')?.touched
+                  "
                 >
                   الرجاء إدخال الدائن
                 </div>
                 <div
                   class="text-danger"
-                  *ngIf="item.get('credit')?.errors?.['min'] && item.get('credit')?.touched"
+                  *ngIf="
+                    item.get('credit')?.errors?.['min'] &&
+                    item.get('credit')?.touched
+                  "
                 >
                   الرجاء إدخال رقم أكبر من 0
                 </div>
@@ -422,7 +455,10 @@
                 </ng-select>
                 <div
                   class="text-danger"
-                  *ngIf="item.get('costCenterId')?.errors?.['required'] && item.get('costCenterId')?.touched"
+                  *ngIf="
+                    item.get('costCenterId')?.errors?.['required'] &&
+                    item.get('costCenterId')?.touched
+                  "
                 >
                   الرجاء اختيار المركز
                 </div>
@@ -504,13 +540,13 @@
           <div class="col-lg-4">
             <strong>تاريخ القيد : </strong>
             <span>{{
-              selectedRestriction?.restrictionDate | date : "yyyy-MM-dd"
+              selectedRestriction?.restrictionDate | date: "yyyy-MM-dd"
             }}</span>
           </div>
           <div class="col-lg-4">
             <strong>وقت القيد : </strong>
             <span>{{
-              selectedRestriction?.restrictionDate | date : "HH:mm"
+              selectedRestriction?.restrictionDate | date: "HH:mm"
             }}</span>
           </div>
           <div class="col-lg-4">
@@ -551,8 +587,8 @@
                   {{ detail.debit > 0 ? "من" : detail.credit > 0 ? "إلى" : "" }}
                   حـ / {{ detail.accountName }}
                 </td>
-                <td>{{ detail.debit | number : "1.2-2" }}</td>
-                <td>{{ detail.credit | number : "1.2-2" }}</td>
+                <td>{{ detail.debit | number: "1.2-2" }}</td>
+                <td>{{ detail.credit | number: "1.2-2" }}</td>
                 <!-- <td>
                     {{
                       detail.costCenterName ||
@@ -565,8 +601,8 @@
             <tfoot class="table-light">
               <tr>
                 <th>الإجمالي</th>
-                <th>{{ getTotalDebit() | number : "1.2-2" }}</th>
-                <th>{{ getTotalCredit() | number : "1.2-2" }}</th>
+                <th>{{ getTotalDebit() | number: "1.2-2" }}</th>
+                <th>{{ getTotalCredit() | number: "1.2-2" }}</th>
                 <th colspan="2"></th>
               </tr>
             </tfoot>

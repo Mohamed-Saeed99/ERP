@@ -73,7 +73,7 @@
               <td class="id">{{ product.orderNumber }}</td>
               <td>{{ product.productName }}</td>
               <td>{{ product.requiredQuantity }}</td>
-              <td>{{ product.plannedEndDate | date : "dd/MM/yyyy" }}</td>
+              <td>{{ product.plannedEndDate | date: "dd/MM/yyyy" }}</td>
               <td>
                 <span
                   class="status-dot me-2"
@@ -104,7 +104,7 @@
                         class="btn btn-sm btn-primary w-100"
                         [disabled]="
                           getNextStatus(product.orderStatus) ===
-                          product.orderStatus
+                            product.orderStatus || userRole === 'Employee'
                         "
                         (click)="changeToNextStatus(product)"
                       >

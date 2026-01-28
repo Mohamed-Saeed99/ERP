@@ -104,6 +104,7 @@
                     <li>
                       <button
                         class="dropdown-item"
+                        [disabled]="userRole === 'Employee'"
                         (click)="editProvider(provider.id)"
                       >
                         تعديل
@@ -113,6 +114,7 @@
                     <li *ngIf="!provider.isDeleted">
                       <button
                         class="dropdown-item custom-danger"
+                        [disabled]="userRole === 'Employee'"
                         (click)="deleteProvider(provider.id)"
                       >
                         حذف
@@ -122,6 +124,7 @@
                     <li *ngIf="provider.isDeleted">
                       <button
                         class="dropdown-item custom-warning"
+                        [disabled]="userRole === 'Employee'"
                         (click)="restoreProvider(provider.id)"
                       >
                         إلغاء الحذف

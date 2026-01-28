@@ -88,11 +88,11 @@
             >
               <td class="id">{{ order.debitNoticeNumber }}</td>
               <td>
-                {{ order.date | date : "dd/MM/yyyy, hh:mm a" }}
+                {{ order.date | date: "dd/MM/yyyy, hh:mm a" }}
               </td>
               <td>{{ order.bankName }}</td>
               <td>{{ order.accountName }}</td>
-              <td>{{ order.amount | number : "1.2-2" }} جنيه</td>
+              <td>{{ order.amount | number: "1.2-2" }} جنيه</td>
               <td class="text-center">
                 <div class="dropdown">
                   <button
@@ -113,6 +113,7 @@
                     <li *ngIf="!order.isDeleted">
                       <button
                         class="dropdown-item"
+                        [disabled]="userRole === 'Employee'"
                         (click)="editDebitNotification(order.id)"
                       >
                         تعديل
@@ -122,6 +123,7 @@
                     <li *ngIf="!order.isDeleted">
                       <button
                         class="dropdown-item custom-danger"
+                        [disabled]="userRole === 'Employee'"
                         (click)="deleteDebitNotification(order.id)"
                       >
                         حذف
@@ -130,6 +132,7 @@
                     <li *ngIf="order.isDeleted">
                       <button
                         class="dropdown-item custom-danger"
+                        [disabled]="userRole === 'Employee'"
                         (click)="restoreDebitNotification(order.id)"
                       >
                         الغاء الحذف
@@ -231,7 +234,11 @@
                 />
                 <div
                   class="text-danger"
-                  *ngIf="addDebitNotificationForm.get('date')?.errors?.['notToday'] && addDebitNotificationForm.get('date')?.touched"
+                  *ngIf="
+                    addDebitNotificationForm.get('date')?.errors?.[
+                      'notToday'
+                    ] && addDebitNotificationForm.get('date')?.touched
+                  "
                 >
                   لا يمكن اختيار تاريخ سابق
                 </div>

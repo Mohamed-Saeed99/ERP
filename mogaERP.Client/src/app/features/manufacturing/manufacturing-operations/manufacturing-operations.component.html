@@ -71,8 +71,7 @@
               <td>{{ operation.currentOperationName || "منتهية" }}</td>
               <td>
                 {{
-                  operation.currentOperationStartTime
-                    | date : "yyyy-MM-dd HH:mm"
+                  operation.currentOperationStartTime | date: "yyyy-MM-dd HH:mm"
                 }}
               </td>
               <td>{{ operation.nextOperationName || "لا يوجد" }}</td>
@@ -100,6 +99,7 @@
                     <li>
                       <button
                         class="dropdown-item"
+                        [disabled]="userRole === 'Employee'"
                         (click)="
                           openCompleteOperation(
                             operation.orderId,
@@ -233,6 +233,7 @@
           type="submit"
           class="btn-blue px-4"
           [disabled]="completeOperationForm.invalid"
+          [disabled]="userRole === 'Employee'"
           (click)="submitCompleteOperation()"
         >
           اكمال العملية الحالية
@@ -324,19 +325,19 @@
                 <td>
                   {{
                     op.startedAt
-                      ? (op.startedAt | date : "dd/MM/yyyy - HH:mm")
+                      ? (op.startedAt | date: "dd/MM/yyyy - HH:mm")
                       : "---"
                   }}
                 </td>
                 <td>
                   {{
                     op.endedAt
-                      ? (op.endedAt | date : "dd/MM/yyyy - HH:mm")
+                      ? (op.endedAt | date: "dd/MM/yyyy - HH:mm")
                       : "---"
                   }}
                 </td>
 
-                <td>{{ getActualHours(op) | number : "1.2-2" }}</td>
+                <td>{{ getActualHours(op) | number: "1.2-2" }}</td>
                 <td>{{ op.expectedHours }}</td>
               </tr>
             </tbody>

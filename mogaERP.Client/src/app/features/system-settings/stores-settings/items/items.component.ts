@@ -55,6 +55,8 @@ export class ItemsComponent {
   private filtersInitialized = false;
   itemForm!: FormGroup;
   openingBalanceForm!: FormGroup;
+  //
+  userRole: string | null = null;
   constructor(
     private service: SysSettingsService,
     private messageService: MessageService,
@@ -82,6 +84,7 @@ export class ItemsComponent {
   ngOnInit(): void {
     this.loadItems();
     this.loadAnotherData();
+    this.userRole = sessionStorage.getItem('role');
     this.filterForm = this.fb.group({});
     this.filterForm.valueChanges.subscribe((values) => {
       this.filtersChanged.emit(values);

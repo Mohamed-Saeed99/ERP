@@ -72,7 +72,7 @@
             >
               <td class="id">{{ order.requestNumber }}</td>
               <td>
-                {{ order.requestDate | date : "dd/MM/yyyy, hh:mm a" }}
+                {{ order.requestDate | date: "dd/MM/yyyy, hh:mm a" }}
               </td>
               <td>{{ order.storeName }}</td>
               <td>{{ order.purpose || "-" }}</td>
@@ -104,6 +104,7 @@
                       <li>
                         <button
                           class="dropdown-item"
+                          [disabled]="userRole === 'Employee'"
                           (click)="approvePurchaseRequest(order.id)"
                         >
                           موافقة
@@ -123,6 +124,7 @@
                     <li *ngIf="!order.isDeleted">
                       <button
                         class="dropdown-item"
+                        [disabled]="userRole === 'Employee'"
                         (click)="editPurchaseRequest(order.id)"
                       >
                         تعديل
@@ -132,6 +134,7 @@
                     <li *ngIf="!order.isDeleted">
                       <button
                         class="dropdown-item custom-danger"
+                        [disabled]="userRole === 'Employee'"
                         (click)="deletePurchaseRequest(order.id)"
                       >
                         حذف
@@ -140,6 +143,7 @@
                     <li *ngIf="order.isDeleted">
                       <button
                         class="dropdown-item custom-danger"
+                        [disabled]="userRole === 'Employee'"
                         (click)="restorePurchaseRequest(order.id)"
                       >
                         إلغاء الحذف
@@ -245,13 +249,21 @@
                 />
                 <div
                   class="text-danger"
-                  *ngIf="purchaseRequestForm.get('requestDate')?.errors?.['required'] && purchaseRequestForm.get('requestDate')?.touched"
+                  *ngIf="
+                    purchaseRequestForm.get('requestDate')?.errors?.[
+                      'required'
+                    ] && purchaseRequestForm.get('requestDate')?.touched
+                  "
                 >
                   تاريخ الطلب مطلوب
                 </div>
                 <div
                   class="text-danger"
-                  *ngIf="purchaseRequestForm.get('requestDate')?.errors?.['notToday'] && purchaseRequestForm.get('requestDate')?.touched"
+                  *ngIf="
+                    purchaseRequestForm.get('requestDate')?.errors?.[
+                      'notToday'
+                    ] && purchaseRequestForm.get('requestDate')?.touched
+                  "
                 >
                   لا يمكن اختيار تاريخ سابق
                 </div>
@@ -285,7 +297,10 @@
                 </ng-select>
                 <div
                   class="text-danger"
-                  *ngIf="purchaseRequestForm.get('storeId')?.errors?.['required'] && purchaseRequestForm.get('storeId')?.touched"
+                  *ngIf="
+                    purchaseRequestForm.get('storeId')?.errors?.['required'] &&
+                    purchaseRequestForm.get('storeId')?.touched
+                  "
                 >
                   المخزن مطلوب
                 </div>
@@ -351,7 +366,10 @@
                   </ng-select>
                   <div
                     class="text-danger"
-                    *ngIf="item.get('itemId')?.errors?.['required'] && item.get('itemId')?.touched"
+                    *ngIf="
+                      item.get('itemId')?.errors?.['required'] &&
+                      item.get('itemId')?.touched
+                    "
                   >
                     الصنف مطلوب
                   </div>
@@ -368,13 +386,19 @@
                   />
                   <div
                     class="text-danger"
-                    *ngIf="item.get('quantity')?.errors?.['required'] && item.get('quantity')?.touched"
+                    *ngIf="
+                      item.get('quantity')?.errors?.['required'] &&
+                      item.get('quantity')?.touched
+                    "
                   >
                     الكمية مطلوبة
                   </div>
                   <div
                     class="text-danger"
-                    *ngIf="item.get('quantity')?.errors?.['min'] && item.get('quantity')?.touched"
+                    *ngIf="
+                      item.get('quantity')?.errors?.['min'] &&
+                      item.get('quantity')?.touched
+                    "
                   >
                     الكمية يجب أن تكون أكبر من 0
                   </div>
@@ -458,7 +482,7 @@
     <div class="row">
       <div class="col-md-6 mb-2">
         <strong>تاريخ الطلب:</strong>
-        {{ purchaseRequestForm.value.requestDate | date : "yyyy-MM-dd" }}
+        {{ purchaseRequestForm.value.requestDate | date: "yyyy-MM-dd" }}
       </div>
       <div class="col-md-6 mb-2">
         <strong>المخزن:</strong>
@@ -723,11 +747,11 @@
     <div class="row">
       <div class="col-md-6 mb-2">
         <strong>تاريخ الطلب:</strong>
-        {{ requestData?.requestDate | date : "yyyy-MM-dd" }}
+        {{ requestData?.requestDate | date: "yyyy-MM-dd" }}
       </div>
       <div class="col-md-6 mb-2">
         <strong>الوقت:</strong>
-        {{ requestData?.requestDate | date : "HH:mm" }}
+        {{ requestData?.requestDate | date: "HH:mm" }}
       </div>
       <div class="col-md-6 mb-2">
         <strong>المخزن:</strong> {{ getStoreName(requestData?.storeId) }}
@@ -806,7 +830,7 @@
           <div class="col-lg-6">
             <strong>تاريخ الطلب: </strong>
             <span>{{
-              selectedRequest?.requestDate | date : "dd/MM/yyyy, hh:mm a"
+              selectedRequest?.requestDate | date: "dd/MM/yyyy, hh:mm a"
             }}</span>
           </div>
         </div>

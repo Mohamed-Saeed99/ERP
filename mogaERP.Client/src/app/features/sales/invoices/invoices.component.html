@@ -87,7 +87,7 @@
               "
               [ngClass]="{
                 'deleted-row': invoice.isDeleted,
-                'has-return': invoice.hasReturns
+                'has-return': invoice.hasReturns,
               }"
               [attr.title]="
                 invoice.hasReturns ? 'هذه الفاتورة بها مرتجع' : null
@@ -95,17 +95,17 @@
             >
               <td class="id">{{ invoice.invoiceNumber }}</td>
               <td>
-                {{ invoice.invoiceDate | date : "dd/MM/yyyy, hh:mm a" }}
+                {{ invoice.invoiceDate | date: "dd/MM/yyyy, hh:mm a" }}
               </td>
               <td>{{ invoice.customerName }}</td>
               <td>{{ invoice.quotationNumber || "ليس له عرض سعر" }}</td>
-              <td>{{ invoice.totalWithTax | number : "1.2-2" }} جنيه</td>
+              <td>{{ invoice.totalWithTax | number: "1.2-2" }} جنيه</td>
               <td
                 style="cursor: pointer"
                 [attr.title]="
                   invoice.remainingAmount
                     ? 'المبلغ المتبقي: ' +
-                      (invoice.remainingAmount | number : '1.2-2') +
+                      (invoice.remainingAmount | number: '1.2-2') +
                       ' جنيه'
                     : null
                 "
@@ -145,6 +145,7 @@
                     <li *ngIf="!invoice.isDeleted">
                       <button
                         class="dropdown-item"
+                        [disabled]="userRole === 'Employee'"
                         (click)="editInvoice(invoice.id)"
                       >
                         تعديل
@@ -154,6 +155,7 @@
                     <li *ngIf="!invoice.isDeleted">
                       <button
                         class="dropdown-item custom-danger"
+                        [disabled]="userRole === 'Employee'"
                         (click)="deleteInvoice(invoice.id)"
                       >
                         حذف
@@ -162,6 +164,7 @@
                     <li *ngIf="invoice.isDeleted">
                       <button
                         class="dropdown-item custom-danger"
+                        [disabled]="userRole === 'Employee'"
                         (click)="restoreInvocie(invoice.id)"
                       >
                         الغاء الحذف
@@ -308,13 +311,19 @@
 
                 <div
                   class="text-danger"
-                  *ngIf="invoiceForm.get('invoiceDate')?.errors?.['notToday'] && invoiceForm.get('invoiceDate')?.touched"
+                  *ngIf="
+                    invoiceForm.get('invoiceDate')?.errors?.['notToday'] &&
+                    invoiceForm.get('invoiceDate')?.touched
+                  "
                 >
                   لا يمكن اختيار تاريخ سابق
                 </div>
                 <div
                   class="text-danger"
-                  *ngIf="invoiceForm.get('invoiceDate')?.errors?.['required'] && invoiceForm.get('invoiceDate')?.touched"
+                  *ngIf="
+                    invoiceForm.get('invoiceDate')?.errors?.['required'] &&
+                    invoiceForm.get('invoiceDate')?.touched
+                  "
                 >
                   الرجاء اختيار تاريخ الفاتورة
                 </div>
@@ -355,7 +364,10 @@
               </ng-select>
               <div
                 class="text-danger"
-                *ngIf="invoiceForm.get('storeId')?.errors?.['required'] && invoiceForm.get('storeId')?.touched"
+                *ngIf="
+                  invoiceForm.get('storeId')?.errors?.['required'] &&
+                  invoiceForm.get('storeId')?.touched
+                "
               >
                 الرجاء اختيار المخزن
               </div>
@@ -379,7 +391,10 @@
                 </ng-select>
                 <div
                   class="text-danger"
-                  *ngIf="invoiceForm.get('customerId')?.errors?.['required'] && invoiceForm.get('customerId')?.touched"
+                  *ngIf="
+                    invoiceForm.get('customerId')?.errors?.['required'] &&
+                    invoiceForm.get('customerId')?.touched
+                  "
                 >
                   الرجاء اختيار العميل
                 </div>
@@ -404,7 +419,10 @@
                 </ng-select>
                 <div
                   class="text-danger"
-                  *ngIf="invoiceForm.get('revenueTypeId')?.errors?.['required'] && invoiceForm.get('revenueTypeId')?.touched"
+                  *ngIf="
+                    invoiceForm.get('revenueTypeId')?.errors?.['required'] &&
+                    invoiceForm.get('revenueTypeId')?.touched
+                  "
                 >
                   الرجاء اختيار نوع الإيراد
                 </div>
@@ -455,7 +473,10 @@
                   </ng-select>
                   <div
                     class="text-danger"
-                    *ngIf="invoiceForm.get('itemId')?.errors?.['required'] && invoiceForm.get('itemId')?.touched"
+                    *ngIf="
+                      invoiceForm.get('itemId')?.errors?.['required'] &&
+                      invoiceForm.get('itemId')?.touched
+                    "
                   >
                     الرجاء اختيار الصنف
                   </div>
@@ -473,13 +494,19 @@
                   />
                   <div
                     class="text-danger"
-                    *ngIf="invoiceForm.get('quantity')?.errors?.['required'] && invoiceForm.get('quantity')?.touched"
+                    *ngIf="
+                      invoiceForm.get('quantity')?.errors?.['required'] &&
+                      invoiceForm.get('quantity')?.touched
+                    "
                   >
                     الرجاء ادخال الكمية
                   </div>
                   <div
                     class="text-danger"
-                    *ngIf="invoiceForm.get('quantity')?.errors?.['min'] && invoiceForm.get('quantity')?.touched"
+                    *ngIf="
+                      invoiceForm.get('quantity')?.errors?.['min'] &&
+                      invoiceForm.get('quantity')?.touched
+                    "
                   >
                     الرجاء ادخال كمية اكبر من 0
                   </div>
@@ -497,13 +524,19 @@
                   />
                   <div
                     class="text-danger"
-                    *ngIf="invoiceForm.get('unitPrice')?.errors?.['required'] && invoiceForm.get('unitPrice')?.touched"
+                    *ngIf="
+                      invoiceForm.get('unitPrice')?.errors?.['required'] &&
+                      invoiceForm.get('unitPrice')?.touched
+                    "
                   >
                     الرجاء ادخال السعر
                   </div>
                   <div
                     class="text-danger"
-                    *ngIf="invoiceForm.get('unitPrice')?.errors?.['min'] && invoiceForm.get('unitPrice')?.touched"
+                    *ngIf="
+                      invoiceForm.get('unitPrice')?.errors?.['min'] &&
+                      invoiceForm.get('unitPrice')?.touched
+                    "
                   >
                     الرجاء ادخال سعر اكبر من 0
                   </div>
@@ -536,7 +569,11 @@
                     </select>
                     <div
                       class="text-danger"
-                      *ngIf="invoiceForm.get('withholdingTaxId')?.errors?.['required'] && invoiceForm.get('withholdingTaxId')?.touched"
+                      *ngIf="
+                        invoiceForm.get('withholdingTaxId')?.errors?.[
+                          'required'
+                        ] && invoiceForm.get('withholdingTaxId')?.touched
+                      "
                     >
                       الرجاء اختيار الضريبة
                     </div>
@@ -598,12 +635,12 @@
         <br />
         <small class="t-b">
           <span class="fw-bold">تاريخ الفاتورة</span> :
-          {{ invoiceData?.invoiceDate | date : "dd/MM/yyyy" }}
+          {{ invoiceData?.invoiceDate | date: "dd/MM/yyyy" }}
         </small>
         <br />
         <small class="t-b">
           <span class="fw-bold">وقت الفاتورة</span> :
-          {{ invoiceData?.invoiceDate | date : "HH:mm" }}
+          {{ invoiceData?.invoiceDate | date: "HH:mm" }}
         </small>
       </div>
 
@@ -649,12 +686,12 @@
         </thead>
         <tbody>
           <tr *ngFor="let item of invoiceData?.items; let i = index">
-            <td class="text-center id-table">{{ i + 1 | number : "2.0" }}</td>
+            <td class="text-center id-table">{{ i + 1 | number: "2.0" }}</td>
             <td>{{ item.itemName }}</td>
-            <td class="text-center">{{ item.unitPrice | number : "1.2-2" }}</td>
+            <td class="text-center">{{ item.unitPrice | number: "1.2-2" }}</td>
             <td class="text-center">{{ item.quantity }}</td>
             <td class="text-center">
-              {{ item?.lineTotal | number : "1.2-2" }}
+              {{ item?.lineTotal | number: "1.2-2" }}
             </td>
           </tr>
         </tbody>
@@ -662,7 +699,7 @@
           <tr>
             <th colspan="4" class="text-center">الإجمالي</th>
             <th class="text-center">
-              {{ invoiceData?.total | number : "1.2-2" }}
+              {{ invoiceData?.total | number: "1.2-2" }}
             </th>
           </tr>
         </tfoot>
@@ -681,25 +718,25 @@
         <p *ngIf="invoiceData?.discount">
           الخصم:
           <span class="fw-bold">{{
-            invoiceData?.discount | number : "1.2-2"
+            invoiceData?.discount | number: "1.2-2"
           }}</span>
         </p>
         <p *ngIf="invoiceData?.totalWithholdingTax">
           ضرائب الخصم:
           <span class="fw-bold">{{
-            invoiceData?.totalWithholdingTax | number : "1.2-2"
+            invoiceData?.totalWithholdingTax | number: "1.2-2"
           }}</span>
         </p>
         <p *ngIf="invoiceData?.taxAmount">
           الضريبة (14%):
           <span class="fw-bold">{{
-            invoiceData?.taxAmount | number : "1.2-2"
+            invoiceData?.taxAmount | number: "1.2-2"
           }}</span>
         </p>
         <h5 *ngIf="invoiceData?.totalWithTax != invoiceData?.total" class="m-0">
           الإجمالي بعد الضريبة :
           <span class="fw-bold">{{
-            invoiceData?.totalWithTax | number : "1.2-2"
+            invoiceData?.totalWithTax | number: "1.2-2"
           }}</span>
         </h5>
       </div>

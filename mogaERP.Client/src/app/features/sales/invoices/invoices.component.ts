@@ -68,6 +68,8 @@ export class InvoicesComponent {
   isFilterOpen: boolean = false;
   private filtersInitialized = false;
   vatTaxId: number | null = null;
+  //
+  userRole: string | null = null;
   constructor(
     private fb: FormBuilder,
     private systemSettingsService: SysSettingsService,
@@ -170,6 +172,7 @@ export class InvoicesComponent {
     this.loadVatTax();
     this.loadInvoices();
     this.loadFormData();
+    this.userRole = sessionStorage.getItem('role');
     this.filterForm = this.fb.group({});
     this.filterForm.valueChanges.subscribe((values) => {
       this.filtersChanged.emit(values);

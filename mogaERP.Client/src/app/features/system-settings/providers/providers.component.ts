@@ -52,6 +52,8 @@ export class ProvidersComponent implements OnInit {
   @Output() filtersChanged = new EventEmitter<any>();
   isFilterOpen: boolean = false;
   private filtersInitialized = false;
+  //
+  userRole: string | null = null;
   constructor(
     private fb: FormBuilder,
     private service: SysSettingsService,
@@ -86,6 +88,7 @@ export class ProvidersComponent implements OnInit {
   ngOnInit(): void {
     this.loadProviders();
     this.loadAccounts();
+    this.userRole = sessionStorage.getItem('role');
     this.filterForm = this.fb.group({});
     this.filterForm.valueChanges.subscribe((values) => {
       this.filtersChanged.emit(values);

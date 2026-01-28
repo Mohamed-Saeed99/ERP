@@ -52,6 +52,8 @@ export class EmployeesComponent {
   @Output() filtersChanged = new EventEmitter<any>();
   isFilterOpen: boolean = false;
   private filtersInitialized = false;
+  //
+  userRole: string | null = null;
 
   constructor(private fb: FormBuilder, private hrService: HrService, private messageService: MessageService, private router: Router) {
     this.addJobForm = this.fb.group({
@@ -63,6 +65,7 @@ export class EmployeesComponent {
   }
   ngOnInit() {
     this.loadEmployees();
+    this.userRole = sessionStorage.getItem('role');
     this.filterForm = this.fb.group({});
     this.filterForm.valueChanges.subscribe(values => {
       this.filtersChanged.emit(values);

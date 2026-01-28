@@ -59,6 +59,8 @@ export class PurchaseRequestComponent {
   //
   purNumber: string = '';
   selectedRequest: any = null;
+  //
+  userRole: string | null = null;
   constructor(
     private fb: FormBuilder,
     private purchaseService: PurchaseService,
@@ -106,6 +108,7 @@ export class PurchaseRequestComponent {
   ngOnInit(): void {
     this.loadPurchaseRequests();
     this.loadInitialData();
+    this.userRole = sessionStorage.getItem('role');
   }
   //
   createItemGroup(): FormGroup {

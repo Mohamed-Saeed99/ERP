@@ -74,6 +74,8 @@ export class EntriesComponent {
   @Output() filtersChanged = new EventEmitter<any>();
   isFilterOpen: boolean = false;
   private filtersInitialized = false;
+  //
+  userRole: string | null = null;
 
   constructor(
     private fb: FormBuilder,
@@ -162,6 +164,7 @@ export class EntriesComponent {
     this.loadEntries();
     this.getAccounts();
     this.getCostCenters();
+    this.userRole = sessionStorage.getItem('role');
     // this.getEntryTypes();
     // this.getAccountingGuidance();
     this.filterForm = this.fb.group({});

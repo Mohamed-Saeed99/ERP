@@ -111,6 +111,7 @@
                     <li>
                       <button
                         class="dropdown-item"
+                        [disabled]="userRole === 'Employee'"
                         (click)="editDepartment(department.id)"
                       >
                         تعديل
@@ -120,6 +121,7 @@
                     <li *ngIf="!department.isDeleted">
                       <button
                         class="dropdown-item custom-danger"
+                        [disabled]="userRole === 'Employee'"
                         (click)="deleteDepartment(department.id)"
                       >
                         حذف
@@ -128,6 +130,7 @@
                     <li *ngIf="department.isDeleted">
                       <button
                         class="dropdown-item custom-warning"
+                        [disabled]="userRole === 'Employee'"
                         (click)="restoreDepartment(department.id)"
                       >
                         إلغاء الحذف
@@ -220,7 +223,9 @@
                   class="text-danger"
                 >
                   <ng-container
-                    *ngIf="addDepartmentForm.get('status')?.errors?.['required']"
+                    *ngIf="
+                      addDepartmentForm.get('status')?.errors?.['required']
+                    "
                     >الحالة مطلوبة</ng-container
                   >
                 </div>
@@ -244,7 +249,9 @@
                   class="text-danger"
                 >
                   <ng-container
-                    *ngIf="addDepartmentForm.get('description')?.errors?.['required']"
+                    *ngIf="
+                      addDepartmentForm.get('description')?.errors?.['required']
+                    "
                     >الوصف مطلوب</ng-container
                   >
                 </div>

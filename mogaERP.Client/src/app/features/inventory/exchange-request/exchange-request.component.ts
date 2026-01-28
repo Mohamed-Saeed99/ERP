@@ -60,6 +60,8 @@ export class ExchangeRequestComponent {
   isFilterOpen: boolean = false;
   private filtersInitialized = false;
   selectedExchangeRequest: any = null;
+  //
+  userRole: string | null = null;
 
 
   constructor(
@@ -93,6 +95,7 @@ export class ExchangeRequestComponent {
     this.loadExchangeRequests();
     this.loadAllItems();
     this.loadTargetList();
+    this.userRole = sessionStorage.getItem('role');
     this.filterForm = this.fb.group({});
     this.filterForm.valueChanges.subscribe((values) => {
       this.filtersChanged.emit(values);

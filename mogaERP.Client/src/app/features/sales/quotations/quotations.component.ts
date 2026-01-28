@@ -70,6 +70,8 @@ export class QuotationsComponent {
   @Output() filtersChanged = new EventEmitter<any>();
   isFilterOpen: boolean = false;
   private filtersInitialized = false;
+  //
+  userRole: string | null = null;
   constructor(
     private fb: FormBuilder,
     private systemSettingsService: SysSettingsService,
@@ -189,6 +191,7 @@ export class QuotationsComponent {
   ngOnInit(): void {
     this.loadQuotations();
     this.loadInitialData();
+    this.userRole = sessionStorage.getItem('role');
     this.filterForm = this.fb.group({});
     this.filterForm.valueChanges.subscribe((values) => {
       this.filtersChanged.emit(values);

@@ -42,6 +42,7 @@ export class StoresTypesComponent {
   //
   storeTypesForm!: FormGroup;
   //
+  userRole: string | null = null;
   constructor(
     private fb: FormBuilder,
     private service: SysSettingsService,
@@ -53,6 +54,7 @@ export class StoresTypesComponent {
   }
   ngOnInit(): void {
     this.loadStoreTypes();
+    this.userRole = sessionStorage.getItem('role');
   }
   trackByStoreType(index: number, storeType: any): number {
     return storeType.id;

@@ -53,6 +53,8 @@ export class VacationComponent implements OnInit {
   totalCount!: number;
   currentPage: number = 1;
   pageSize: number = 16;
+  //
+  userRole: string | null = null;
 
   constructor(
     private fb: FormBuilder,
@@ -72,7 +74,7 @@ export class VacationComponent implements OnInit {
     this.loadVacations();
     this.loadVacationTypes();
     this.loadEmployees();
-
+    this.userRole = sessionStorage.getItem('role');
     this.filterForm = this.fb.group({});
     this.filterForm.valueChanges.subscribe((values) => {
       this.filtersChanged.emit(values);

@@ -32,6 +32,8 @@ export class PunishmentComponent implements OnInit {
   isFilterOpen: boolean = false;
   private filtersInitialized = false;
   employees: any[] = [];
+  //
+  userRole: string | null = null;
 
   constructor(
     private fb: FormBuilder,
@@ -60,6 +62,7 @@ export class PunishmentComponent implements OnInit {
   ngOnInit(): void {
     this.loadPunishments();
     this.loadEmployees();
+    this.userRole = sessionStorage.getItem('role');
     this.addPunishmentForm
       .get('punishmentType')
       ?.valueChanges.subscribe((value) => {

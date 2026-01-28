@@ -112,6 +112,7 @@
                     <li>
                       <button
                         class="dropdown-item"
+                        [disabled]="userRole === 'Employee'"
                         (click)="editJobLevel(level.id)"
                       >
                         تعديل
@@ -121,6 +122,7 @@
                     <li *ngIf="!level.isDeleted">
                       <button
                         class="dropdown-item custom-danger"
+                        [disabled]="userRole === 'Employee'"
                         (click)="deleteJobLevel(level.id)"
                       >
                         حذف
@@ -129,6 +131,7 @@
                     <li *ngIf="level.isDeleted">
                       <button
                         class="dropdown-item custom-warning"
+                        [disabled]="userRole === 'Employee'"
                         (click)="restoreJobLevel(level.id)"
                       >
                         إلغاء الحذف

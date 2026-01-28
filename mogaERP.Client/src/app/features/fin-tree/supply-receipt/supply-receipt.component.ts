@@ -53,6 +53,8 @@ export class SupplyReceiptComponent {
   //
   addSupplyReceiptForm!: FormGroup;
   printedSupplyReceipt!: any;
+  //
+  userRole: string | null = null;
   constructor(
     private fb: FormBuilder,
     private finTreeService: FinanceService,
@@ -95,6 +97,7 @@ export class SupplyReceiptComponent {
     this.getInvoices();
     this.getCostCenters();
     this.getAccounts();
+    this.userRole = sessionStorage.getItem('role');
     this.addSupplyReceiptForm
       .get('hasInvoice')
       ?.valueChanges.subscribe((checked) => {

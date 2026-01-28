@@ -64,7 +64,7 @@
         [ngStyle]="{
           color: center.highlight
             ? 'var(--second-color)'
-            : 'var(--text-color-2)'
+            : 'var(--text-color-2)',
         }"
       >
         <div
@@ -96,6 +96,7 @@
           <button
             (click)="editCostCenter(center.id); $event.stopPropagation()"
             class="btn btn-warning mx-2 res-space"
+            [disabled]="userRole === 'Employee'"
           >
             تعديل
           </button>
@@ -103,6 +104,7 @@
             *ngIf="!center.isParent"
             (click)="deleteCostCenter(center.id); $event.stopPropagation()"
             class="btn btn-danger mx-2"
+            [disabled]="userRole === 'Employee'"
           >
             حذف
           </button>

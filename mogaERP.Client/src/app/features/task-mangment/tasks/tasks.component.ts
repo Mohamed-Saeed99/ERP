@@ -49,7 +49,8 @@ export class TasksComponent {
   selectedFile: File | null = null;
   showResultFields = false;
   taskForm!: FormGroup;
-
+  //
+  userRole: string | null = null;
   constructor(
     private fb: FormBuilder,
     private messageService: MessageService,
@@ -60,7 +61,7 @@ export class TasksComponent {
     this.loadTasks();
     this.loadStaff();
     this.getCurrentUserJobLevel();
-
+    this.userRole = sessionStorage.getItem('role');
     this.addTaskForm = this.fb.group({
       title: ['', Validators.required],
       description: ['', Validators.required],

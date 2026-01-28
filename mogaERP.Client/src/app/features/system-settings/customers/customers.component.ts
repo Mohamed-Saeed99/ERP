@@ -45,6 +45,7 @@ export class CustomersComponent {
   //
   addCustomerForm: FormGroup;
   //
+  userRole: string | null = null;
   constructor(
     private fb: FormBuilder,
     private service: SysSettingsService,
@@ -74,6 +75,7 @@ export class CustomersComponent {
   ngOnInit(): void {
     this.loadCustomers();
     this.getCustomersAccs();
+    this.userRole = sessionStorage.getItem('role');
   }
   // CRUD
   loadCustomers() {

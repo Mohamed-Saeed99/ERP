@@ -81,16 +81,16 @@
                 trackBy: trackByReturn
               "
               [ngClass]="{
-                'deleted-row': return.isDeleted
+                'deleted-row': return.isDeleted,
               }"
             >
               <td class="id">{{ return.returnNumber }}</td>
               <td>
-                {{ return.returnDate | date : "dd/MM/yyyy, hh:mm a" }}
+                {{ return.returnDate | date: "dd/MM/yyyy, hh:mm a" }}
               </td>
               <td>{{ return.customerName }}</td>
               <td>{{ return.invoiceNumber }}</td>
-              <td>{{ return.totalAmount | number : "1.2-2" }} جنيه</td>
+              <td>{{ return.totalAmount | number: "1.2-2" }} جنيه</td>
               <td class="text-center">
                 <div class="dropdown">
                   <button
@@ -120,6 +120,7 @@
                     <li *ngIf="!return.isDeleted">
                       <button
                         class="dropdown-item"
+                        [disabled]="userRole === 'Employee'"
                         (click)="editReturn(return.id)"
                       >
                         تعديل
@@ -129,6 +130,7 @@
                     <li *ngIf="!return.isDeleted">
                       <button
                         class="dropdown-item custom-danger"
+                        [disabled]="userRole === 'Employee'"
                         (click)="deleteReturn(return.id)"
                       >
                         حذف
@@ -137,6 +139,7 @@
                     <li *ngIf="return.isDeleted">
                       <button
                         class="dropdown-item custom-danger"
+                        [disabled]="userRole === 'Employee'"
                         (click)="restoreReturn(return.id)"
                       >
                         الغاء الحذف
@@ -236,7 +239,10 @@
 
                 <div
                   class="text-danger"
-                  *ngIf="returnForm.get('returnDate')?.errors?.['notToday'] && returnForm.get('returnDate')?.touched"
+                  *ngIf="
+                    returnForm.get('returnDate')?.errors?.['notToday'] &&
+                    returnForm.get('returnDate')?.touched
+                  "
                 >
                   لا يمكن اختيار تاريخ سابق
                 </div>
@@ -409,12 +415,12 @@
         <br />
         <small class="t-b">
           <span class="fw-bold">تاريخ المرتجع</span> :
-          {{ returnData?.returnDate | date : "dd/MM/yyyy" }}
+          {{ returnData?.returnDate | date: "dd/MM/yyyy" }}
         </small>
         <br />
         <small class="t-b">
           <span class="fw-bold">وقت المرتجع</span> :
-          {{ returnData?.returnDate | date : "HH:mm" }}
+          {{ returnData?.returnDate | date: "HH:mm" }}
         </small>
       </div>
 
@@ -439,12 +445,12 @@
         </thead>
         <tbody>
           <tr *ngFor="let item of returnData?.items; let i = index">
-            <td class="text-center id-table">{{ i + 1 | number : "2.0" }}</td>
+            <td class="text-center id-table">{{ i + 1 | number: "2.0" }}</td>
             <td>{{ item.itemName }}</td>
-            <td class="text-center">{{ item.unitPrice | number : "1.2-2" }}</td>
+            <td class="text-center">{{ item.unitPrice | number: "1.2-2" }}</td>
             <td class="text-center">{{ item.quantity }}</td>
             <td class="text-center">
-              {{ item.totalBeforeTax | number : "1.2-2" }}
+              {{ item.totalBeforeTax | number: "1.2-2" }}
             </td>
           </tr>
         </tbody>
@@ -452,7 +458,7 @@
           <tr>
             <th colspan="4" class="text-center">الإجمالي قبل الضريبة</th>
             <th class="text-center">
-              {{ returnData?.totalBeforeTax | number : "1.2-2" }}
+              {{ returnData?.totalBeforeTax | number: "1.2-2" }}
             </th>
           </tr>
         </tfoot>
@@ -471,19 +477,19 @@
         <p *ngIf="returnData?.totalWithholdingTaxAmount">
           ضرائب الخصم:
           <span class="fw-bold">{{
-            returnData?.totalWithholdingTaxAmount | number : "1.2-2"
+            returnData?.totalWithholdingTaxAmount | number: "1.2-2"
           }}</span>
         </p>
         <p *ngIf="returnData?.totalTaxAmount">
           الضريبة (14%):
           <span class="fw-bold">{{
-            returnData?.totalTaxAmount | number : "1.2-2"
+            returnData?.totalTaxAmount | number: "1.2-2"
           }}</span>
         </p>
         <h5 class="m-0">
           الإجمالي بعد الضريبة :
           <span class="fw-bold">{{
-            returnData?.totalAmount | number : "1.2-2"
+            returnData?.totalAmount | number: "1.2-2"
           }}</span>
         </h5>
       </div>

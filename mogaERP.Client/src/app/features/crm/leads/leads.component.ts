@@ -1,6 +1,6 @@
 import { Component, EventEmitter, Output } from '@angular/core';
 import { Lead } from '../../../core/models/crm/laed';
-import { FormBuilder, FormGroup , Validators } from '@angular/forms';
+import { FormBuilder, FormGroup, Validators } from '@angular/forms';
 import { CrmService } from '../../../core/services/crm.service';
 import { MessageService } from 'primeng/api';
 import { SettingsService } from '../../../core/services/settings.service';
@@ -56,12 +56,14 @@ export class LeadsComponent {
   @Output() filtersChanged = new EventEmitter<any>();
   isFilterOpen: boolean = false;
   private filtersInitialized = false;
-  constructor(private fb: FormBuilder , private crmService : CrmService , private messageService : MessageService , private hrService : HrService){
+  //
+  userRole: string | null = null;
+  constructor(private fb: FormBuilder, private crmService: CrmService, private messageService: MessageService, private hrService: HrService) {
     this.leadForm = this.fb.group({
       businessDomain: ['', Validators.required], // التخصص بتاعه في شغله
-      nationalId: ['' , Validators.pattern(/^[0-9]{14}$/)],
-      phoneNumber: ['', [Validators.required , Validators.pattern(/^[0-9]{10}$/)]],
-      email: ['', [Validators.required , Validators.email]],
+      nationalId: ['', Validators.pattern(/^[0-9]{14}$/)],
+      phoneNumber: ['', [Validators.required, Validators.pattern(/^[0-9]{10}$/)]],
+      email: ['', [Validators.required, Validators.email]],
       companyName: ['', Validators.required],
       ownerId: ['', Validators.required], // المسؤول بتاعه في شغله
       source: ['', Validators.required],
@@ -78,16 +80,17 @@ export class LeadsComponent {
   ngOnInit(): void {
     this.loadLeads();
     this.loadUsers();
+    this.userRole = sessionStorage.getItem('role');
     this.filterForm = this.fb.group({});
     this.filterForm.valueChanges.subscribe(values => {
-    this.filtersChanged.emit(values);
-});
+      this.filtersChanged.emit(values);
+    });
   }
-  loadUsers(){
-    this.hrService.getEmployees(1 , 100 , '').subscribe({
-      next: (res : any) => {
+  loadUsers() {
+    this.hrService.getEmployees(1, 100, '').subscribe({
+      next: (res: any) => {
         this.users = res.result.data;
-        console.log('users',this.users);
+        console.log('users', this.users);
 
       },
       error: (err) => {
@@ -95,33 +98,33 @@ export class LeadsComponent {
       }
     })
   }
-  loadLeads(){
-    this.crmService.getAllLeads(this.currentPage , this.pageSize , this.searchTerm).subscribe({
+  loadLeads() {
+    this.crmService.getAllLeads(this.currentPage, this.pageSize, this.searchTerm).subscribe({
       next: (res) => {
         this.leads = res.result;
         this.totalCount = res.result.length;
         console.log(this.leads);
-            if (!this.filtersInitialized) {
+        if (!this.filtersInitialized) {
           const sources = Array.from(new Set(this.leads.map((t: { source: any; }) => t?.source).filter(Boolean)));
           const leadStatuses = Array.from(new Set(this.leads.map((t: { leadStatus: any; }) => t?.leadStatus).filter(Boolean)));
 
-              this.filtersConfig = [
-                {
-                  key: 'source',
-                  type: 'select',
-                  label: 'المصدر',
-                  options: sources.map(s => ({ name: s, value: s }))
-                },
-                {
-                  key: 'leadStatus',
-                  type: 'select',
-                  label: 'الحالة',
-                  options: leadStatuses.map(p => ({
-                    name: p === 'Rejected' ? 'تم رفضه' : p === 'Approved' ? 'تم قبوله' : p,
-                    value: p
-                  }))
-                }
-              ];
+          this.filtersConfig = [
+            {
+              key: 'source',
+              type: 'select',
+              label: 'المصدر',
+              options: sources.map(s => ({ name: s, value: s }))
+            },
+            {
+              key: 'leadStatus',
+              type: 'select',
+              label: 'الحالة',
+              options: leadStatuses.map(p => ({
+                name: p === 'Rejected' ? 'تم رفضه' : p === 'Approved' ? 'تم قبوله' : p,
+                value: p
+              }))
+            }
+          ];
 
 
           this.filtersConfig.forEach(f => {
@@ -138,11 +141,11 @@ export class LeadsComponent {
       }
     })
   }
-  trackByLead(index : number , lead : Lead){
+  trackByLead(index: number, lead: Lead) {
     return lead.id;
   }
-  acceptLead(id : number){
-    this.crmService.updateLead(id , 'Approved').subscribe({
+  acceptLead(id: number) {
+    this.crmService.updateLead(id, 'Approved').subscribe({
       next: (res) => {
         this.messageService.add({ severity: 'success', summary: 'تم', detail: 'تم قبول العميل المحتمل بنجاح' });
         this.loadLeads();
@@ -152,8 +155,8 @@ export class LeadsComponent {
       }
     })
   }
-  rejectLead(id : number){
-    this.crmService.updateLead(id , 'Rejected').subscribe({
+  rejectLead(id: number) {
+    this.crmService.updateLead(id, 'Rejected').subscribe({
       next: (res) => {
         this.messageService.add({ severity: 'success', summary: 'تم', detail: 'تم رفض العميل المحتمل بنجاح' });
         this.loadLeads();
@@ -163,7 +166,7 @@ export class LeadsComponent {
       }
     })
   }
-  deleteLead(id : number){
+  deleteLead(id: number) {
     this.crmService.deleteLead(id).subscribe({
       next: (res) => {
         this.messageService.add({ severity: 'success', summary: 'تم', detail: 'تم حذف العميل المحتمل بنجاح' });
@@ -175,12 +178,12 @@ export class LeadsComponent {
     })
   }
   onFileSelected(event: any) {
-  const file = event.target.files[0];
-  if (file) {
-    this.importForm.get('File')?.setValue(file);
+    const file = event.target.files[0];
+    if (file) {
+      this.importForm.get('File')?.setValue(file);
     }
   }
-  addLead(){
+  addLead() {
     this.crmService.addLead(this.leadForm.value).subscribe({
       next: (res) => {
         // this.messageService.add({ severity: 'success', summary: 'تم', detail: 'تم إضافة العميل المحتمل بنجاح' });
@@ -270,28 +273,28 @@ export class LeadsComponent {
         return 'غير معروف';
     }
   }
-  resetForm(){
+  resetForm() {
     this.leadForm.reset();
     this.isEditMode = false;
     this.currentLeadId = null;
   }
-   //filter
+  //filter
 
-applyLocalFilters(filters: { [key: string]: any }) {
-  this.filterleads = this.leads.filter((lead: any) => {
-    let matches = true;
+  applyLocalFilters(filters: { [key: string]: any }) {
+    this.filterleads = this.leads.filter((lead: any) => {
+      let matches = true;
 
-    if (filters['source']) {
-      matches = matches && lead.source === filters['source'];
-    }
-    if (filters['leadStatus']) {
-      matches = matches && lead.leadStatus === filters['leadStatus'];
-    }
+      if (filters['source']) {
+        matches = matches && lead.source === filters['source'];
+      }
+      if (filters['leadStatus']) {
+        matches = matches && lead.leadStatus === filters['leadStatus'];
+      }
 
-    return matches;
-  });
-}
-toggleFilter() {
-  this.isFilterOpen = !this.isFilterOpen;
-}
+      return matches;
+    });
+  }
+  toggleFilter() {
+    this.isFilterOpen = !this.isFilterOpen;
+  }
 }

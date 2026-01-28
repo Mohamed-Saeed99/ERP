@@ -23,6 +23,7 @@ export class TreasuryComponent {
   accounts: any[] = [];
   treasuryReportData: any = null;
   userName = sessionStorage.getItem('fullName');
+  userRole: string | null = null;
   get today(): string {
     const date = new Date();
     const dateStr = date.toLocaleDateString('ar-EG', {
@@ -70,6 +71,7 @@ export class TreasuryComponent {
     this.getEnabledTreasuries();
     this.getDisabledTreasuries();
     this.getAccounts();
+    this.userRole = sessionStorage.getItem('role');
   }
   submitCloseTreasury() {
     this.financialService

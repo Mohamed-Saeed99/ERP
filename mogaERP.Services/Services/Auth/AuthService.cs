@@ -55,7 +55,8 @@ public class AuthService : IAuthService
                 UserName = user.UserName,
                 ExpiresIn = expiresIn,
                 FullName = user.Name,
-                Token = token
+                Token = token,
+                Role = user.Role.ToString(),
             };
 
             return ApiResponse<AuthResponse>.Success(AppErrors.SuccessLogin, response);

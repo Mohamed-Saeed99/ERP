@@ -111,6 +111,7 @@
                     <li>
                       <button
                         class="dropdown-item"
+                        [disabled]="userRole === 'Employee'"
                         (click)="editJobTitle(job.id)"
                       >
                         تعديل
@@ -120,6 +121,7 @@
                     <li *ngIf="!job.isDeleted">
                       <button
                         class="dropdown-item custom-danger"
+                        [disabled]="userRole === 'Employee'"
                         (click)="deleteJobTitle(job.id)"
                       >
                         حذف
@@ -128,6 +130,7 @@
                     <li *ngIf="job.isDeleted">
                       <button
                         class="dropdown-item custom-warning"
+                        [disabled]="userRole === 'Employee'"
                         (click)="restoreJobTitle(job.id)"
                       >
                         إلغاء الحذف
@@ -221,7 +224,9 @@
                   class="text-danger"
                 >
                   <ng-container
-                    *ngIf="addJobForm.get('jobDepartmentId')?.errors?.['required']"
+                    *ngIf="
+                      addJobForm.get('jobDepartmentId')?.errors?.['required']
+                    "
                     >القسم مطلوب</ng-container
                   >
                 </div>

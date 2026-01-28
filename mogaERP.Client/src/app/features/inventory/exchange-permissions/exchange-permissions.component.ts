@@ -66,6 +66,8 @@ export class ExchangePermissionsComponent implements OnInit {
   isFilterOpen: boolean = false;
   private filtersInitialized = false;
   selectedExchangePermission: any = null;
+  //
+  userRole: string | null = null;
 
   constructor(
     private inventoryService: InventoryService,
@@ -132,6 +134,7 @@ export class ExchangePermissionsComponent implements OnInit {
   ngOnInit() {
     this.loadExchangePermissions();
     this.loadFormData();
+    this.userRole = sessionStorage.getItem('role');
     this.filterForm = this.fb.group({});
     this.filterForm.valueChanges.subscribe((values) => {
       this.filtersChanged.emit(values);

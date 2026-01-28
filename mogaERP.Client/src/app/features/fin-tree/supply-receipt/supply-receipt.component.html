@@ -73,14 +73,14 @@
               <td>
                 {{
                   receipt.dailyRestriction.restrictionDate
-                    | date : "yyyy-MM-dd hh:mm a"
+                    | date: "yyyy-MM-dd hh:mm a"
                 }}
               </td>
 
               <td>{{ receipt.treasuryName }}</td>
               <td>{{ receipt.costCenterName }}</td>
               <td>{{ getAccountNameById(receipt.accountId) }}</td>
-              <td>{{ receipt.amount | number : "1.2-2" }} جنيه</td>
+              <td>{{ receipt.amount | number: "1.2-2" }} جنيه</td>
               <td class="text-center">
                 <div class="dropdown">
                   <button
@@ -110,6 +110,7 @@
                     <li *ngIf="!receipt.isDeleted">
                       <button
                         class="dropdown-item"
+                        [disabled]="userRole === 'Employee'"
                         (click)="editSupplyReceipt(receipt.id)"
                       >
                         تعديل
@@ -119,6 +120,7 @@
                     <li *ngIf="!receipt.isDeleted">
                       <button
                         class="dropdown-item custom-danger"
+                        [disabled]="userRole === 'Employee'"
                         (click)="deleteSupplyReceipt(receipt.id)"
                       >
                         حذف
@@ -127,6 +129,7 @@
                     <li *ngIf="receipt.isDeleted">
                       <button
                         class="dropdown-item custom-danger"
+                        [disabled]="userRole === 'Employee'"
                         (click)="restoreSupplyReceipt(receipt.id)"
                       >
                         الغاء الحذف
@@ -229,13 +232,19 @@
                 />
                 <div
                   class="text-danger"
-                  *ngIf="addSupplyReceiptForm.get('date')?.errors?.['notToday'] && addSupplyReceiptForm.get('date')?.touched"
+                  *ngIf="
+                    addSupplyReceiptForm.get('date')?.errors?.['notToday'] &&
+                    addSupplyReceiptForm.get('date')?.touched
+                  "
                 >
                   لا يمكن اختيار تاريخ سابق
                 </div>
                 <div
                   class="text-danger"
-                  *ngIf="addSupplyReceiptForm.get('date')?.errors?.['required'] && addSupplyReceiptForm.get('date')?.touched"
+                  *ngIf="
+                    addSupplyReceiptForm.get('date')?.errors?.['required'] &&
+                    addSupplyReceiptForm.get('date')?.touched
+                  "
                 >
                   الرجاء اختيار تاريخ
                 </div>
@@ -258,7 +267,11 @@
                 </ng-select>
                 <div
                   class="text-danger"
-                  *ngIf="addSupplyReceiptForm.get('treasuryId')?.errors?.['required'] && addSupplyReceiptForm.get('treasuryId')?.touched"
+                  *ngIf="
+                    addSupplyReceiptForm.get('treasuryId')?.errors?.[
+                      'required'
+                    ] && addSupplyReceiptForm.get('treasuryId')?.touched
+                  "
                 >
                   الرجاء اختيار خزينة
                 </div>
@@ -277,7 +290,11 @@
                 />
                 <div
                   class="text-danger"
-                  *ngIf="addSupplyReceiptForm.get('receivedFrom')?.errors?.['required'] && addSupplyReceiptForm.get('receivedFrom')?.touched"
+                  *ngIf="
+                    addSupplyReceiptForm.get('receivedFrom')?.errors?.[
+                      'required'
+                    ] && addSupplyReceiptForm.get('receivedFrom')?.touched
+                  "
                 >
                   الرجاء ادخال اسم الشخص
                 </div>
@@ -300,7 +317,11 @@
                 </ng-select>
                 <div
                   class="text-danger"
-                  *ngIf="addSupplyReceiptForm.get('accountId')?.errors?.['required'] && addSupplyReceiptForm.get('accountId')?.touched"
+                  *ngIf="
+                    addSupplyReceiptForm.get('accountId')?.errors?.[
+                      'required'
+                    ] && addSupplyReceiptForm.get('accountId')?.touched
+                  "
                 >
                   الرجاء اختيار حساب
                 </div>
@@ -323,7 +344,11 @@
                 </ng-select>
                 <div
                   class="text-danger"
-                  *ngIf="addSupplyReceiptForm.get('costCenterId')?.errors?.['required'] && addSupplyReceiptForm.get('costCenterId')?.touched"
+                  *ngIf="
+                    addSupplyReceiptForm.get('costCenterId')?.errors?.[
+                      'required'
+                    ] && addSupplyReceiptForm.get('costCenterId')?.touched
+                  "
                 >
                   الرجاء اختيار مركز التكلفة
                 </div>
@@ -342,25 +367,37 @@
                 />
                 <div
                   class="text-danger"
-                  *ngIf="addSupplyReceiptForm.get('amount')?.errors?.['required'] && addSupplyReceiptForm.get('amount')?.touched"
+                  *ngIf="
+                    addSupplyReceiptForm.get('amount')?.errors?.['required'] &&
+                    addSupplyReceiptForm.get('amount')?.touched
+                  "
                 >
                   الرجاء ادخال المبلغ
                 </div>
                 <div
                   class="text-danger"
-                  *ngIf="addSupplyReceiptForm.get('amount')?.errors?.['pattern'] && addSupplyReceiptForm.get('amount')?.touched"
+                  *ngIf="
+                    addSupplyReceiptForm.get('amount')?.errors?.['pattern'] &&
+                    addSupplyReceiptForm.get('amount')?.touched
+                  "
                 >
                   الرجاء ادخال رقم صحيح
                 </div>
                 <div
                   class="text-danger"
-                  *ngIf="addSupplyReceiptForm.get('amount')?.errors?.['min'] && addSupplyReceiptForm.get('amount')?.touched"
+                  *ngIf="
+                    addSupplyReceiptForm.get('amount')?.errors?.['min'] &&
+                    addSupplyReceiptForm.get('amount')?.touched
+                  "
                 >
                   الرجاء ادخال رقم أكبر من 1
                 </div>
                 <div
                   class="text-danger"
-                  *ngIf="addSupplyReceiptForm.get('amount')?.errors?.['max'] && addSupplyReceiptForm.get('amount')?.touched"
+                  *ngIf="
+                    addSupplyReceiptForm.get('amount')?.errors?.['max'] &&
+                    addSupplyReceiptForm.get('amount')?.touched
+                  "
                 >
                   الرجاء ادخال رقم أقل من المبلغ المتبقي للفاتورة
                 </div>
@@ -397,7 +434,7 @@
                 *ngIf="addSupplyReceiptForm.get('invoiceId')?.value"
               >
                 <label class="form-label">إجمالي قيمة الفاتورة</label>
-                <h6>{{ invoiceData?.totalWithTax | number : "1.2-2" }} جنيه</h6>
+                <h6>{{ invoiceData?.totalWithTax | number: "1.2-2" }} جنيه</h6>
               </div>
 
               <div
@@ -405,7 +442,7 @@
                 *ngIf="addSupplyReceiptForm.get('invoiceId')?.value"
               >
                 <label class="form-label">إجمالي المدفوع من الفاتورة</label>
-                <h6>{{ invoiceData?.paidAmount | number : "1.2-2" }} جنيه</h6>
+                <h6>{{ invoiceData?.paidAmount | number: "1.2-2" }} جنيه</h6>
               </div>
 
               <div
@@ -414,7 +451,7 @@
               >
                 <label class="form-label">إجمالي المتبقي من الفاتورة</label>
                 <h6>
-                  {{ invoiceData?.remainingAmount | number : "1.2-2" }} جنيه
+                  {{ invoiceData?.remainingAmount | number: "1.2-2" }} جنيه
                 </h6>
               </div>
               <hr *ngIf="addSupplyReceiptForm.get('invoiceId')?.value" />
@@ -472,13 +509,13 @@
 
       <div class="mb-2">
         <strong>تحريرًا في:</strong>
-        {{ printedSupplyReceipt?.date | date : "yyyy-MM-dd" }}
+        {{ printedSupplyReceipt?.date | date: "yyyy-MM-dd" }}
       </div>
       <div class="mb-2">
         <strong>الوقت:</strong>
         {{
           printedSupplyReceipt?.dailyRestriction?.restrictionDate
-            | date : "HH:mm"
+            | date: "HH:mm"
         }}
       </div>
 

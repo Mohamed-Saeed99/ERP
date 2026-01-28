@@ -44,6 +44,7 @@ export class BanksComponent {
   //
   addBankForm: FormGroup;
   //
+  userRole: string | null = null;
   constructor(
     private fb: FormBuilder,
     private service: FinanceService,
@@ -68,6 +69,7 @@ export class BanksComponent {
   ngOnInit(): void {
     this.loadBanks();
     this.loadAccounts();
+    this.userRole = sessionStorage.getItem('role');
   }
   // CRUD
   loadBanks() {

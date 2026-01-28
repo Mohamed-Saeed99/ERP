@@ -85,10 +85,10 @@
               <td>{{ punishment.id }}</td>
               <td>{{ punishment.staffName }}</td>
               <td>{{ getpunishmentType(punishment.punishmentType) }}</td>
-              <td>{{ punishment.deductionAmount | number : "1.2-2" }} جنيه</td>
+              <td>{{ punishment.deductionAmount | number: "1.2-2" }} جنيه</td>
               <td>{{ punishment.deductionReason }}</td>
               <td>
-                {{ punishment.punishmentDate | date : "dd/MM/yyyy, hh:mm a" }}
+                {{ punishment.punishmentDate | date: "dd/MM/yyyy, hh:mm a" }}
               </td>
               <td class="text-center">
                 <div class="dropdown">
@@ -110,6 +110,7 @@
                     <li>
                       <button
                         class="dropdown-item"
+                        [disabled]="userRole === 'Employee'"
                         (click)="editPunishment(punishment.id)"
                       >
                         تعديل
@@ -119,6 +120,7 @@
                     <li *ngIf="!punishment.isDeleted">
                       <button
                         class="dropdown-item custom-danger"
+                        [disabled]="userRole === 'Employee'"
                         (click)="deletePunishment(punishment.id)"
                       >
                         حذف
@@ -127,6 +129,7 @@
                     <li *ngIf="punishment.isDeleted">
                       <button
                         class="dropdown-item custom-success"
+                        [disabled]="userRole === 'Employee'"
                         (click)="restorePunishment(punishment.id)"
                       >
                         استعادة

@@ -87,10 +87,10 @@
             >
               <td class="id">{{ order.additionNoticeNumber }}</td>
               <td>
-                {{ order.date | date : "dd/MM/yyyy, hh:mm a" }}
+                {{ order.date | date: "dd/MM/yyyy, hh:mm a" }}
               </td>
               <td>{{ order.bankName }}</td>
-              <td>{{ order.amount | number : "1.2-2" }} جنيه</td>
+              <td>{{ order.amount | number: "1.2-2" }} جنيه</td>
               <td class="text-center">
                 <div class="dropdown">
                   <button
@@ -111,6 +111,7 @@
                     <li *ngIf="!order.isDeleted">
                       <button
                         class="dropdown-item"
+                        [disabled]="userRole === 'Employee'"
                         (click)="editAdditionNotification(order.id)"
                       >
                         تعديل
@@ -120,6 +121,7 @@
                     <li *ngIf="!order.isDeleted">
                       <button
                         class="dropdown-item custom-danger"
+                        [disabled]="userRole === 'Employee'"
                         (click)="deleteAdditionNotification(order.id)"
                       >
                         حذف
@@ -128,6 +130,7 @@
                     <li *ngIf="order.isDeleted">
                       <button
                         class="dropdown-item custom-danger"
+                        [disabled]="userRole === 'Employee'"
                         (click)="restoreAdditionNotification(order.id)"
                       >
                         الغاء الحذف
@@ -181,7 +184,11 @@
                 />
                 <div
                   class="text-danger"
-                  *ngIf="addDebitNotificationForm.get('date')?.errors?.['notToday'] && addDebitNotificationForm.get('date')?.touched"
+                  *ngIf="
+                    addDebitNotificationForm.get('date')?.errors?.[
+                      'notToday'
+                    ] && addDebitNotificationForm.get('date')?.touched
+                  "
                 >
                   لا يمكن اختيار تاريخ سابق
                 </div>

@@ -43,6 +43,8 @@ export class ItemUnitsComponent {
   searchTerm: string = '';
   //
   unitForm!: FormGroup;
+  //
+  userRole: string | null = null;
   constructor(
     private fb: FormBuilder,
     private service: SysSettingsService,
@@ -54,6 +56,7 @@ export class ItemUnitsComponent {
   }
   ngOnInit(): void {
     this.loadItemsUnits();
+    this.userRole = sessionStorage.getItem('role');
   }
   // CRUD
   loadItemsUnits() {

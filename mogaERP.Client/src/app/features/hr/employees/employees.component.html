@@ -263,7 +263,7 @@
               <strong>المرتب الأساسي:</strong>
               <span
                 >{{
-                  selectedEmployee?.basicSalary | number : "1.2-2"
+                  selectedEmployee?.basicSalary | number: "1.2-2"
                 }}
                 جنيه</span
               >
@@ -271,25 +271,19 @@
             <div class="col-lg-3">
               <strong>البدلات:</strong>
               <span
-                >{{
-                  selectedEmployee?.allowances | number : "1.2-2"
-                }}
-                جنيه</span
+                >{{ selectedEmployee?.allowances | number: "1.2-2" }} جنيه</span
               >
             </div>
             <div class="col-lg-3">
               <strong>الخصومات:</strong>
               <span
-                >{{
-                  selectedEmployee?.deductions | number : "1.2-2"
-                }}
-                جنيه</span
+                >{{ selectedEmployee?.deductions | number: "1.2-2" }} جنيه</span
               >
             </div>
             <div class="col-lg-3">
               <strong>صافي المرتب:</strong>
               <span
-                >{{ selectedEmployee?.netSalary | number : "1.2-2" }} جنيه</span
+                >{{ selectedEmployee?.netSalary | number: "1.2-2" }} جنيه</span
               >
             </div>
           </div>
@@ -306,6 +300,7 @@
       <div class="modal-footer d-flex flex-wrap justify-content-between gap-2">
         <button
           class="btn btn-outline-warning flex-fill"
+          [disabled]="userRole === 'Employee'"
           (click)="editEmployee(selectedEmployee.id)"
         >
           تعديل البيانات
@@ -321,6 +316,7 @@
         <button
           class="btn btn-danger flex-fill"
           *ngIf="selectedEmployee?.status === 'Active'"
+          [disabled]="userRole === 'Employee'"
           (click)="suspendEmployee()"
         >
           تعليق مؤقت
@@ -333,6 +329,7 @@
             selectedEmployee?.status === 'Suspended' ||
             selectedEmployee?.status === 'OnLeave'
           "
+          [disabled]="userRole === 'Employee'"
           (click)="activeEmployee()"
         >
           تفعيل
@@ -344,6 +341,7 @@
             selectedEmployee?.status === 'Active' ||
             selectedEmployee?.status === 'Inactive'
           "
+          [disabled]="userRole === 'Employee'"
           (click)="onLeaveEmployee()"
         >
           إقالة
@@ -355,6 +353,7 @@
             selectedEmployee?.status === 'Active' ||
             selectedEmployee?.status === 'Inactive'
           "
+          [disabled]="userRole === 'Employee'"
           (click)="suspendedEmployee()"
         >
           فصل

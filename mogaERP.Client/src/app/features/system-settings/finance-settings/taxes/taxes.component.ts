@@ -45,6 +45,7 @@ export class TaxesComponent {
   //
   addTaxForm!: FormGroup;
   //
+  userRole: string | null = null;
   constructor(
     private fb: FormBuilder,
     private service: SysSettingsService,
@@ -60,6 +61,7 @@ export class TaxesComponent {
   ngOnInit(): void {
     this.loadTaxes();
     this.loadAccounts();
+    this.userRole = sessionStorage.getItem('role');
   }
   // CRUD
   loadTaxes() {

@@ -96,8 +96,8 @@
             >
               <td class="id">{{ campaign.id }}</td>
               <td>{{ campaign.customerName }}</td>
-              <td>{{ campaign.firstContractDate | date : "yyyy-MM-dd" }}</td>
-              <td>{{ campaign.contractValue | number : "1.2-2" }} جنيه</td>
+              <td>{{ campaign.firstContractDate | date: "yyyy-MM-dd" }}</td>
+              <td>{{ campaign.contractValue | number: "1.2-2" }} جنيه</td>
               <td>{{ campaign.responsibleName }}</td>
               <td class="text-center">
                 <div class="dropdown">
@@ -128,6 +128,7 @@
                     <li>
                       <button
                         class="dropdown-item"
+                        [disabled]="userRole === 'Employee'"
                         (click)="editProject(campaign.id)"
                       >
                         تعديل
@@ -137,6 +138,7 @@
                     <li>
                       <button
                         class="dropdown-item custom-danger"
+                        [disabled]="userRole === 'Employee'"
                         (click)="deleteProject(campaign.id)"
                       >
                         حذف
@@ -516,23 +518,20 @@
           <div class="col-lg-4">
             <strong>تاريخ أول تعاقد:</strong>
             <span>{{
-              selectedContract?.firstContractDate | date : "yyyy-MM-dd"
+              selectedContract?.firstContractDate | date: "yyyy-MM-dd"
             }}</span>
           </div>
           <div class="col-lg-4">
             <strong>فترة التعاقد:</strong>
             <span
-              >{{ selectedContract?.contractFrom | date : "yyyy-MM-dd" }} -
-              {{ selectedContract?.contractTo | date : "yyyy-MM-dd" }}</span
+              >{{ selectedContract?.contractFrom | date: "yyyy-MM-dd" }} -
+              {{ selectedContract?.contractTo | date: "yyyy-MM-dd" }}</span
             >
           </div>
           <div class="col-lg-4">
             <strong>قيمة التعاقد:</strong>
             <span
-              >{{
-                selectedContract?.contractValue | number : "1.0-0"
-              }}
-              ج.م</span
+              >{{ selectedContract?.contractValue | number: "1.0-0" }} ج.م</span
             >
           </div>
           <div class="col-lg-4">
@@ -572,23 +571,23 @@
                 <td>{{ c.id || "---" }}</td>
                 <td>{{ c.name }}</td>
                 <td>{{ c.type }}</td>
-                <td>{{ c.startDate | date : "yyyy-MM-dd" }}</td>
-                <td>{{ c.endDate | date : "yyyy-MM-dd" }}</td>
-                <td>{{ c.campaignBudgetBeforeTax | number : "1.2-2" }}</td>
-                <td>{{ c.spentAmount | number : "1.2-2" }}</td>
-                <td>{{ c.paidAmount | number : "1.2-2" }}</td>
-                <td>{{ c.remainingAmount | number : "1.2-2" }}</td>
+                <td>{{ c.startDate | date: "yyyy-MM-dd" }}</td>
+                <td>{{ c.endDate | date: "yyyy-MM-dd" }}</td>
+                <td>{{ c.campaignBudgetBeforeTax | number: "1.2-2" }}</td>
+                <td>{{ c.spentAmount | number: "1.2-2" }}</td>
+                <td>{{ c.paidAmount | number: "1.2-2" }}</td>
+                <td>{{ c.remainingAmount | number: "1.2-2" }}</td>
               </tr>
             </tbody>
             <tfoot class="table-light" *ngIf="contractCampaigns.length">
               <tr>
                 <th colspan="5">الإجمالي</th>
                 <th>
-                  {{ getTotal("campaignBudgetBeforeTax") | number : "1.2-2" }}
+                  {{ getTotal("campaignBudgetBeforeTax") | number: "1.2-2" }}
                 </th>
-                <th>{{ getTotal("spentAmount") | number : "1.2-2" }}</th>
-                <th>{{ getTotal("paidAmount") | number : "1.2-2" }}</th>
-                <th>{{ getTotal("remainingAmount") | number : "1.2-2" }}</th>
+                <th>{{ getTotal("spentAmount") | number: "1.2-2" }}</th>
+                <th>{{ getTotal("paidAmount") | number: "1.2-2" }}</th>
+                <th>{{ getTotal("remainingAmount") | number: "1.2-2" }}</th>
               </tr>
             </tfoot>
           </table>

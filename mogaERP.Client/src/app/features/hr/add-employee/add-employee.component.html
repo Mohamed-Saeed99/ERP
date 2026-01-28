@@ -239,25 +239,25 @@
         </div>
         <div class="col-lg-4 mb-3">
           <label class="form-label">المستوى الوظيفي</label>
-          <span class="text-danger fw-bold fs-5">*</span>
-          <select class="form-select shadow-none" formControlName="JobLevelId">
+          <select class="form-select shadow-none" formControlName="Role">
             <option selected disabled value="">اختر المستوى</option>
-            <option *ngFor="let level of jobLevels" [value]="level.id">
+            <!-- <option *ngFor="let level of jobLevels" [value]="level.id">
               {{ level.name }}
             </option>
             <option disabled *ngIf="jobLevels?.length === 0">
               لا يوجد مستويات متاحة
-            </option>
+            </option> -->
+            <option value="Manager">مدير</option>
+            <option value="Employee">موظف</option>
           </select>
           <div
             *ngIf="
-              employeeForm.get('JobLevelId')?.invalid &&
-              employeeForm.get('JobLevelId')?.touched
+              employeeForm.get('Role')?.invalid &&
+              employeeForm.get('Role')?.touched
             "
             class="text-danger"
           >
-            <ng-container
-              *ngIf="employeeForm.get('JobLevelId')?.errors?.['required']"
+            <ng-container *ngIf="employeeForm.get('Role')?.errors?.['required']"
               >المستوى الوظيفي مطلوب</ng-container
             >
           </div>
@@ -491,11 +491,11 @@
           <div
             [ngClass]="{
               'text-success': netSalary > 0,
-              'text-danger': netSalary <= 0
+              'text-danger': netSalary <= 0,
             }"
             class="fw-bold"
           >
-            صافي الراتب: {{ netSalary | number : "1.2-2" }} جنيه
+            صافي الراتب: {{ netSalary | number: "1.2-2" }} جنيه
             <span *ngIf="netSalary <= 0" class="ms-2"
               >لا يمكن أن يكون صافي الراتب صفرًا أو سالبًا</span
             >
@@ -587,7 +587,9 @@
                 يجب أن تكون كلمة المرور 8 أحرف على الأقل
               </li>
               <li
-                *ngIf="employeeForm.get('password')?.errors?.['missingUpperCase']"
+                *ngIf="
+                  employeeForm.get('password')?.errors?.['missingUpperCase']
+                "
               >
                 يجب أن تحتوي كلمة المرور على حرف كبير واحد على الأقل
               </li>
@@ -597,7 +599,9 @@
                 يجب أن تحتوي كلمة المرور على رقم واحد على الأقل
               </li>
               <li
-                *ngIf="employeeForm.get('password')?.errors?.['missingSpecialChar']"
+                *ngIf="
+                  employeeForm.get('password')?.errors?.['missingSpecialChar']
+                "
               >
                 يجب أن تحتوي كلمة المرور على رمز خاص واحد على الأقل
               </li>

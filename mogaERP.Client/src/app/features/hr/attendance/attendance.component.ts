@@ -40,6 +40,8 @@ export class AttendanceComponent {
   excelPreviewList!: any;
   previewDialogOpen: boolean = false;
   selectedExcelFile!: File;
+  //
+  userRole: string | null = null;
 
 
   constructor(
@@ -66,6 +68,7 @@ export class AttendanceComponent {
   ngOnInit() {
     this.loadEmployees();
     this.loadAttendance();
+    this.userRole = sessionStorage.getItem('role');
     this.filterForm = this.fb.group({});
     this.filterForm.valueChanges.subscribe((values) => {
       this.filtersChanged.emit(values);

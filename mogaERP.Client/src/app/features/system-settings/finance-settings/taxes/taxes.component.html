@@ -86,7 +86,11 @@
                     dir="rtl"
                   >
                     <li>
-                      <button class="dropdown-item" (click)="editTax(tax.id)">
+                      <button
+                        class="dropdown-item"
+                        [disabled]="userRole === 'Employee'"
+                        (click)="editTax(tax.id)"
+                      >
                         تعديل
                       </button>
                     </li>
@@ -94,6 +98,7 @@
                     <li>
                       <button
                         class="dropdown-item custom-danger"
+                        [disabled]="userRole === 'Employee'"
                         (click)="deleteTax(tax.id)"
                       >
                         حذف

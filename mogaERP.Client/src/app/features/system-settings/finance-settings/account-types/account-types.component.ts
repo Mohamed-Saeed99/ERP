@@ -43,6 +43,7 @@ export class AccountTypesComponent {
   //
   addAccountTypeForm!: FormGroup;
   //
+  userRole: string | null = null;
   constructor(
     private fb: FormBuilder,
     private service: FinanceService,
@@ -57,6 +58,7 @@ export class AccountTypesComponent {
   }
   ngOnInit(): void {
     this.loadAccounts();
+    this.userRole = sessionStorage.getItem('role');
   }
   // CRUD
   loadAccounts() {

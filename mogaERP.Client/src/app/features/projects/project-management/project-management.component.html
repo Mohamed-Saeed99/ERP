@@ -73,9 +73,9 @@
               <td class="id">{{ project.id }}</td>
               <td>{{ project.name }}</td>
               <td>{{ project.customerName || "-" }}</td>
-              <td>{{ project.startDate | date : "dd/MM/yyyy" }}</td>
-              <td>{{ project.endDate | date : "dd/MM/yyyy" }}</td>
-              <td>{{ project.budget | number : "1.2-2" }} جنيه</td>
+              <td>{{ project.startDate | date: "dd/MM/yyyy" }}</td>
+              <td>{{ project.endDate | date: "dd/MM/yyyy" }}</td>
+              <td>{{ project.budget | number: "1.2-2" }} جنيه</td>
 
               <td
                 class="text-center"
@@ -100,6 +100,7 @@
                     <li>
                       <button
                         class="dropdown-item"
+                        [disabled]="userRole === 'Employee'"
                         (click)="editProject(project.id)"
                       >
                         تعديل
@@ -109,6 +110,7 @@
                     <li>
                       <button
                         class="dropdown-item custom-danger"
+                        [disabled]="userRole === 'Employee'"
                         (click)="deleteProject(project.id)"
                       >
                         حذف
@@ -241,7 +243,9 @@
                   class="text-danger"
                 >
                   <ng-container
-                    *ngIf="addProjectForm.get('startDate')?.errors?.['required']"
+                    *ngIf="
+                      addProjectForm.get('startDate')?.errors?.['required']
+                    "
                     >تاريخ البداية مطلوب</ng-container
                   >
                 </div>
@@ -509,7 +513,7 @@
         <div class="row mb-3">
           <div class="col-lg-4">
             <strong>الميزانية:</strong>
-            <span>{{ selectedProject?.budget | number : "1.2-2" }} جنيه</span>
+            <span>{{ selectedProject?.budget | number: "1.2-2" }} جنيه</span>
           </div>
           <div class="col-lg-4">
             <strong>تاريخ البداية:</strong>

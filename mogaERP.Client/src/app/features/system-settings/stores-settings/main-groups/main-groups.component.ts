@@ -41,6 +41,8 @@ export class MainGroupsComponent implements OnInit {
   mainGroupsForm!: FormGroup;
   //
   searchTerm: string = '';
+  //
+  userRole: string | null = null;
 
   constructor(
     private service: SysSettingsService,
@@ -54,6 +56,7 @@ export class MainGroupsComponent implements OnInit {
   }
   ngOnInit(): void {
     this.loadMainGroups();
+    this.userRole = sessionStorage.getItem('role');
   }
   trackByMainGroup(index: number, mainGroup: any): number {
     return mainGroup.id;

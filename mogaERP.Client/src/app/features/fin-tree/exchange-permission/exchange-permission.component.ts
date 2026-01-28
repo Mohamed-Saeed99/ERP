@@ -53,6 +53,8 @@ export class ExchangePermissionComponent {
   addExchangePermissionForm!: FormGroup;
   //
   printedPermission!: any;
+  //
+  userRole: string | null = null;
   constructor(
     private fb: FormBuilder,
     private finTreeService: FinanceService,
@@ -87,6 +89,7 @@ export class ExchangePermissionComponent {
     this.getCostCenters();
     this.getAccounts();
     this.getReceipts();
+    this.userRole = sessionStorage.getItem('role');
     this.addExchangePermissionForm
       .get('hasReceiptPermission')
       ?.valueChanges.subscribe((checked) => {
