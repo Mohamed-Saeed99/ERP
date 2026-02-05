@@ -107,8 +107,8 @@ public class PurchaseRequestService(
             email.Subject = $"طلب شراء رقم {request.RequestNumber}";
 
             email.Body = new TextPart(MimeKit.Text.TextFormat.Html)
-            {
-                Text = $@"
+        {
+            Text = $@"
                 <!DOCTYPE html>
                 <html lang='ar'>
                 <head>
@@ -187,7 +187,7 @@ public class PurchaseRequestService(
 
                     <div class='info'>
                         <p><b>📅 تاريخ الطلب:</b> {formattedDate}</p>
-                        <p><b>🏪 المخزن:</b> {request.Store?.Name ?? $"#{request.StoreId}"}</p>
+                        <p><b>🏪 المخزن:</b> {request.Store?.Name}</p>
                         <p><b>🎯 الغرض:</b> {request.Purpose}</p>
                         <p><b>📝 ملاحظات:</b> {request.Notes ?? "—"}</p>
                     </div>
@@ -207,7 +207,7 @@ public class PurchaseRequestService(
                             {string.Join("", request.Items.Select((i, index) => $@"
                             <tr>
                                 <td>{index + 1}</td>
-                                <td>{i.Item?.Name ?? $"#{i.ItemId}"}</td>
+                                <td>{i.Item?.Name}</td>
                                 <td>{i.Quantity}</td>
                                 <td>{i.Notes ?? "—"}</td>
                             </tr>
@@ -221,14 +221,14 @@ public class PurchaseRequestService(
                     </div>
 
                     <div class='footer'>
-                        <p>تم الإرسال عبر نظام Infinity ERP</p>
-                        <p>© 2025 جميع الحقوق محفوظة</p>
+                        <p>تم الإرسال عبر نظام Infinity HMS</p>
+                        <p>© 2026 جميع الحقوق محفوظة</p>
                     </div>
                 </div>
                 </body>
                 </html>",
-                ContentTransferEncoding = ContentEncoding.Base64
-            };
+            ContentTransferEncoding = ContentEncoding.Base64
+        };
 
             using var smtp = new MailKit.Net.Smtp.SmtpClient();
             await smtp.ConnectAsync(

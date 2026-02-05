@@ -79,29 +79,64 @@ namespace mogaERP.Services.Services.Dashboard
 
         public async Task<MonthlyCashFlowDto> GetMonthlyCashFlowAsync(CancellationToken cancellationToken = default)
         {
-            var currentYear = DateTime.Now.Year;
-            var months = Enumerable.Range(1, 12)
-                .Select(m => new DateTime(currentYear, m, 1))
-                .ToList();
+            var year = DateTime.Now.Year;
+            var months = Enumerable.Range(1, 12).ToList();
 
-            var incomes = new List<decimal>();
-            var expenses = new List<decimal>();
+            var inflows = new List<decimal>();
+            var outflows = new List<decimal>();
+            var netFlows = new List<decimal>();
 
             foreach (var month in months)
             {
-                var monthRevenues = await GetTotalRevenuesByMonthAsync(month.Month, currentYear, cancellationToken);
-                var monthExpenses = await GetTotalExpensesByMonthAsync(month.Month, currentYear, cancellationToken);
-                incomes.Add(monthRevenues);
-                expenses.Add(monthExpenses);
+                var inflow = await GetCashInflowAsync(month, year, cancellationToken);
+                var outflow = await GetCashOutflowAsync(month, year, cancellationToken);
+
+                inflows.Add(inflow);
+                outflows.Add(outflow);
+                netFlows.Add(inflow - outflow);
             }
 
             return new MonthlyCashFlowDto
             {
-                Months = months.Select(m => m.ToString("MMMM", new CultureInfo("ar"))).ToList(),
-                Incomes = incomes,
-                Expenses = expenses
+                Months = months
+                    .Select(m => new DateTime(year, m, 1)
+                    .ToString("MMMM", new CultureInfo("ar")))
+                    .ToList(),
+
+                Incomes = inflows,      // Cash In
+                Expenses = outflows,    // Cash Out
             };
         }
+
+
+        public async Task<decimal> GetCashInflowAsync( int month, int year, CancellationToken cancellationToken = default)
+        {
+            return await _unitOfWork.Repository<DailyRestrictionDetail>()
+                .Query(d =>
+                    !d.DailyRestriction.IsDeleted &&
+                    d.Account.AccountNumber == "1020101" &&  // حساب النقدية
+                    (d.Debit ?? 0) > 0 &&
+                    d.DailyRestriction.RestrictionDate.HasValue &&
+                    d.DailyRestriction.RestrictionDate.Value.Month == month &&
+                    d.DailyRestriction.RestrictionDate.Value.Year == year
+                )
+                .SumAsync(d => d.Debit ?? 0, cancellationToken);
+        }
+
+        public async Task<decimal> GetCashOutflowAsync(int month,int year, CancellationToken cancellationToken = default)
+        {
+            return await _unitOfWork.Repository<DailyRestrictionDetail>()
+                .Query(d =>
+                    !d.DailyRestriction.IsDeleted &&
+                    d.Account.AccountNumber == "1020101" &&   // حساب النقدية
+                    (d.Credit ?? 0) > 0 &&
+                    d.DailyRestriction.RestrictionDate.HasValue &&
+                    d.DailyRestriction.RestrictionDate.Value.Month == month &&
+                    d.DailyRestriction.RestrictionDate.Value.Year == year
+                )
+                .SumAsync(d => d.Credit ?? 0, cancellationToken);
+        }
+
 
         public async Task<decimal> GetTotalRevenuesByMonthAsync(int month, int year, CancellationToken cancellationToken = default)
         {
@@ -169,27 +204,14 @@ namespace mogaERP.Services.Services.Dashboard
         {
             try
             {
-                var details = await _unitOfWork.Repository<DailyRestrictionDetail>()
-                    .Query(x => !x.DailyRestriction.IsDeleted &&
-                                (x.Account.AccountNumber.StartsWith("3") || x.Account.AccountNumber.StartsWith("4")))
-                    .Include(x => x.Account)
-                    .Include(x => x.DailyRestriction)
-                    .ToListAsync(cancellationToken);
+                var totalRevenue = await GetTotalRevenuesAsync(cancellationToken);
+                var totalExpenses = await GetTotalExpensesAsync(cancellationToken);
 
-               
-                var totalRevenue = details
-                    .Where(d => d.Account.AccountNumber.StartsWith("3"))
-                    .Sum(d => (d.Credit ?? 0) - (d.Debit ?? 0));
+                if (totalRevenue <= 0)
+                    return 0m;
 
-               
-                var totalExpenses = details
-                    .Where(d => d.Account.AccountNumber.StartsWith("4"))
-                    .Sum(d => Math.Abs((d.Debit ?? 0) - (d.Credit ?? 0)));
-
-                if (totalRevenue == 0) return 0m; 
-
-                
-                var profitMargin = (totalRevenue - totalExpenses) / totalRevenue * 100;
+                var profit = totalRevenue - totalExpenses;
+                var profitMargin = (profit / totalRevenue) * 100;
 
                 return Math.Round(profitMargin, 2);
             }
@@ -197,8 +219,8 @@ namespace mogaERP.Services.Services.Dashboard
             {
                 return 0m;
             }
-        }
 
+        }
         // تفاصيل الربح 
         private async Task<decimal> GetExpenseValueByNameAsync(string accountName, CancellationToken cancellationToken)
         {
@@ -438,9 +460,6 @@ namespace mogaERP.Services.Services.Dashboard
             decimal totalExpectedExpenses = await GetTotalExpensesAsync(cancellationToken);
 
 
-            decimal expectedSalaries = await GetAccountBalanceByNumberAsync("4010101", cancellationToken);
-
-
             if (cashBalance < 1)
             {
                 decimal expectedBalance = 0;
@@ -452,8 +471,7 @@ namespace mogaERP.Services.Services.Dashboard
                 cashBalance
                 + expectedClientPayments
                 - expectedSupplierPayments
-                - totalExpectedExpenses
-                - expectedSalaries;
+                - totalExpectedExpenses;
                 return expectedBalance;
             }
 

@@ -1,0 +1,504 @@
+<main id="stock-count">
+  <div class="container-fluid">
+    <div class="top">
+      <div class="d-flex justify-content-between align-items-center">
+        <nav aria-label="breadcrumb">
+          <ol
+            class="breadcrumb mb-0 justify-content-center flex-row-reverse"
+            dir="rtl"
+          >
+            <li class="breadcrumb-item active" aria-current="page">
+              جرد المخازن
+            </li>
+            <li class="breadcrumb-item">
+              <a routerLink="/dashboard">إدارة الشركة</a>
+            </li>
+          </ol>
+        </nav>
+        <div class="mb-2 d-flex flex-wrap align-items-end gap-2">
+          <button
+            class="btn-blue d-flex align-items-center gap-2 border px-3"
+            data-bs-toggle="modal"
+            data-bs-target="#addStockCountModal"
+          >
+            <i class="fas fa-plus-circle"></i>
+            <span>إنشاء عملية جرد</span>
+          </button>
+          <button
+            class="btn-orange d-flex align-items-center gap-2"
+            data-bs-toggle="modal"
+            data-bs-target="#printStockSheetModal"
+          >
+            <i class="fa-solid fa-print"></i>
+            طباعة كشف الجرد
+          </button>
+        </div>
+      </div>
+    </div>
+    <p-toast position="top-left"></p-toast>
+    <div class="grid-list">
+      <div class="d-flex justify-content-between align-items-center mb-3">
+        <div class="search-wrapper">
+          <input
+            type="text"
+            class="form-control search-input"
+            [(ngModel)]="searchTerm"
+            (ngModelChange)="search()"
+            placeholder="ابحث برقم الطلب..."
+          />
+          <span class="search-icon">
+            <i class="bi bi-search"></i>
+          </span>
+        </div>
+        <div>
+          <button
+            class="btn btn-danger gap-1 res-space"
+            type="button"
+            (click)="toggleFilter()"
+          >
+            <i class="bi bi-funnel"></i> فلتر
+          </button>
+          <app-table-utility class="res-utility"> </app-table-utility>
+        </div>
+      </div>
+      <div *ngIf="isFilterOpen">
+        <app-table-filter
+          [filtersConfig]="filtersConfig"
+          (filtersChanged)="applyLocalFilters($event)"
+        >
+        </app-table-filter>
+      </div>
+    </div>
+    <div class="table-responsive">
+      <table class="table table-hover mt-4 align-middle">
+        <thead>
+          <tr>
+            <th>#</th>
+            <th>التاريخ</th>
+            <th>المخزن</th>
+            <th>حالة الجرد</th>
+            <th class="text-center">عجز</th>
+            <th class="text-center">زيادة</th>
+            <th>منفذ الجرد</th>
+          </tr>
+        </thead>
+
+        <tbody *ngIf="stockCounts?.length > 0">
+          <tr
+            *ngFor="
+              let count of stockCounts
+                | paginate
+                  : {
+                      id: 'paginate',
+                      itemsPerPage: pagingFilterModel.pageSize,
+                      currentPage: pagingFilterModel.currentPage,
+                      totalItems: total,
+                    }
+            "
+            (click)="openDetailsModal(count)"
+            style="cursor: pointer"
+          >
+            <td class="fw-bold">{{ count.id }}</td>
+
+            <td class="text-secondary">
+              {{ count.date | date: "yyyy-MM-dd-hh-mm" }}
+            </td>
+
+            <td>{{ count.storeName }}</td>
+
+            <td style="cursor: pointer">
+              <span
+                class="status-dot ms-2"
+                [ngClass]="getStatusDotClass(count)"
+              ></span>
+
+              <ng-container [ngSwitch]="count.statusLabel">
+                <span *ngSwitchCase="'سليم'">سليم</span>
+                <span *ngSwitchCase="'غير سليم'">غير سليم</span>
+              </ng-container>
+            </td>
+
+            <td class="text-center text-danger fw-bold">
+              {{ count.shortageValue | number: "1.2-2" }} جنيه
+            </td>
+
+            <td class="text-center text-warning fw-bold">
+              {{ count.surplusValue | number: "1.2-2" }} جنيه
+            </td>
+            <td>{{ count.performedBy }}</td>
+          </tr>
+        </tbody>
+
+        <tbody *ngIf="stockCounts?.length === 0">
+          <tr>
+            <td colspan="6" class="text-center text-muted py-4">
+              لا توجد عمليات جرد حتى الآن
+            </td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+    <div
+      *ngIf="total > pagingFilterModel.pageSize"
+      class="pagination-container my-0 px-3 d-flex justify-content-center align-items-center"
+    >
+      <pagination-controls
+        id="paginate"
+        (pageChange)="onPageChange($event)"
+        [maxSize]="16"
+        [directionLinks]="true"
+        [autoHide]="true"
+        [responsive]="true"
+      >
+      </pagination-controls>
+    </div>
+  </div>
+</main>
+
+<div
+  class="modal fade"
+  id="inventoryCountDetailsModal"
+  tabindex="-1"
+  aria-hidden="true"
+>
+  <div
+    class="modal-dialog modal-xl modal-dialog-centered modal-dialog-scrollable"
+  >
+    <div class="modal-content">
+      <div class="modal-header justify-content-center text-center">
+        <h5 class="modal-title">
+          تفاصيل عملية جرد رقم
+          {{ selectedStockCount?.id || "---" }}
+        </h5>
+      </div>
+
+      <div class="modal-body p-4" *ngIf="selectedStockCount">
+        <h4 class="mb-3">📋 بيانات الجرد</h4>
+
+        <div class="row mb-3">
+          <div class="col-lg-4">
+            <strong class="strong">رقم الجرد:</strong>
+            {{ selectedStockCount.id }}
+          </div>
+
+          <div class="col-lg-4">
+            <strong class="strong">التاريخ:</strong>
+            {{ selectedStockCount.date | date: "yyyy-MM-dd" }}
+          </div>
+
+          <div class="col-lg-4">
+            <strong class="strong">المخزن:</strong>
+            {{ selectedStockCount.storeName }}
+          </div>
+
+          <div class="col-lg-4">
+            <strong class="strong">إجمالي العجز:</strong>
+            <span class="text-danger fw-bold">
+              {{ selectedStockCount.totalShortage | number: "1.2-2" }}
+            </span>
+          </div>
+
+          <div class="col-lg-4">
+            <strong class="strong">إجمالي الزيادة:</strong>
+            <span class="text-warning fw-bold">
+              {{ selectedStockCount.totalSurplus | number: "1.2-2" }}
+            </span>
+          </div>
+        </div>
+
+        <hr />
+
+        <h4 class="mb-3">📦 الأصناف</h4>
+        <div class="table-responsive">
+          <table class="table table-bordered table-hover align-middle">
+            <thead>
+              <tr>
+                <th>#</th>
+                <th>الصنف</th>
+                <th class="text-center">الكمية بالنظام</th>
+                <th class="text-center">الكمية الفعلية</th>
+                <th class="text-center">الفرق</th>
+                <th class="text-center">الحالة</th>
+              </tr>
+            </thead>
+
+            <tbody>
+              <tr
+                *ngFor="let item of selectedStockCount.items; let i = index"
+                [ngClass]="{
+                  'table-success': !item.hasIssue,
+                  'table-danger': item.difference < 0,
+                  'table-warning': item.difference > 0,
+                }"
+              >
+                <td>{{ i + 1 }}</td>
+                <td>{{ item.itemName }}</td>
+
+                <td class="text-center">
+                  {{ item.systemQuantity }}
+                </td>
+
+                <td class="text-center fw-bold">
+                  {{ item.actualQuantity }}
+                </td>
+
+                <td class="text-center fw-bold">
+                  {{ item.difference }}
+                </td>
+
+                <td class="text-center">
+                  <span
+                    class="badge"
+                    [ngClass]="{
+                      'bg-success': !item.hasIssue,
+                      'bg-danger': item.difference < 0,
+                      'bg-warning text-dark': item.difference > 0,
+                    }"
+                  >
+                    {{ item.statusLabel }}
+                  </span>
+                </td>
+              </tr>
+
+              <tr *ngIf="!selectedStockCount.items?.length">
+                <td colspan="6" class="text-center text-muted py-3">
+                  لا توجد أصناف
+                </td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <hr />
+
+        <h4 class="mb-3">📝 ملاحظات</h4>
+        <div class="row">
+          <div class="col-lg-12">
+            {{ selectedStockCount.notes || "لا توجد ملاحظات" }}
+          </div>
+        </div>
+      </div>
+
+      <div class="modal-footer row justify-content-center">
+        <div class="col-3">
+          <button
+            class="btn col-12 btn-outline-secondary"
+            data-bs-dismiss="modal"
+          >
+            إغلاق
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div
+  class="modal fade"
+  id="addStockCountModal"
+  tabindex="-1"
+  aria-labelledby="addStockCountModalLabel"
+  aria-hidden="true"
+>
+  <div class="modal-dialog modal-xl modal-dialog-centered">
+    <div class="modal-content">
+      <div class="modal-header justify-content-center">
+        <h5 class="modal-title" id="addStockCountModalLabel">
+          إنشاء عملية جرد جديدة
+        </h5>
+      </div>
+      <div
+        class="modal-body"
+        style="
+          background-image: url(&quot;assets/vendors/imgs/pattern.png&quot;);
+          background-size: cover;
+        "
+      >
+        <form [formGroup]="stockCountForm" (ngSubmit)="addStockCount()">
+          <div class="row mb-4">
+            <div class="col-lg-6">
+              <label class="form-label">المخزن</label>
+              <select
+                class="form-select shadow-none"
+                formControlName="storeId"
+                (change)="loadStockSheet()"
+              >
+                <option value="" disabled selected>اختر المخزن</option>
+                <option *ngFor="let store of stores" [value]="store.id">
+                  {{ store.name }}
+                </option>
+              </select>
+            </div>
+
+            <div class="col-lg-6">
+              <label class="form-label">ملاحظات</label>
+              <input
+                type="text"
+                class="form-control shadow-none"
+                formControlName="notes"
+                placeholder="اختياري"
+              />
+            </div>
+          </div>
+
+          <div class="table-responsive" *ngIf="itemsFormArray.length">
+            <table class="table table-bordered align-middle">
+              <thead>
+                <tr>
+                  <th>#</th>
+                  <th>الصنف</th>
+                  <th class="text-center">الكمية بالنظام</th>
+                  <th class="text-center">الكمية الفعلية</th>
+                  <th class="text-center">الفرق</th>
+                  <th class="text-center">الحالة</th>
+                </tr>
+              </thead>
+
+              <tbody formArrayName="items">
+                <tr
+                  *ngFor="let row of itemsFormArray.controls; let i = index"
+                  [formGroupName]="i"
+                  [ngClass]="{
+                    'table-success': row.value.difference === 0,
+                    'table-danger': row.value.difference < 0,
+                    'table-warning': row.value.difference > 0,
+                  }"
+                >
+                  <td>{{ i + 1 }}</td>
+
+                  <td>{{ row.value.itemName }}</td>
+
+                  <td class="text-center">
+                    {{ row.value.systemQuantity }}
+                  </td>
+
+                  <td class="text-center">
+                    <input
+                      type="number"
+                      class="form-control shadow-none text-center"
+                      formControlName="actualQuantity"
+                      (input)="calculateDifference(i)"
+                    />
+                  </td>
+
+                  <td class="text-center fw-bold">
+                    {{ row.value.difference }}
+                  </td>
+
+                  <td class="text-center">
+                    <span
+                      class="badge"
+                      [ngClass]="{
+                        'bg-success': row.value.difference === 0,
+                        'bg-danger': row.value.difference < 0,
+                        'bg-warning text-dark': row.value.difference > 0,
+                      }"
+                    >
+                      {{
+                        row.value.difference === 0
+                          ? "سليم"
+                          : row.value.difference > 0
+                            ? "زيادة"
+                            : "عجز"
+                      }}
+                    </span>
+                  </td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+
+          <div class="text-center mt-4">
+            <button
+              class="btn btn-success px-5"
+              type="submit"
+              [disabled]="stockCountForm.invalid"
+            >
+              تنفيذ الجرد
+            </button>
+          </div>
+        </form>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div
+  class="modal fade"
+  id="printStockSheetModal"
+  tabindex="-1"
+  aria-hidden="true"
+>
+  <div class="modal-dialog modal-dialog-centered">
+    <div class="modal-content">
+      <div class="modal-header">
+        <h5 class="modal-title">طباعة كشف جرد مخزن</h5>
+        <button
+          type="button"
+          class="btn-close"
+          data-bs-dismiss="modal"
+        ></button>
+      </div>
+
+      <div class="modal-body">
+        <label class="form-label">اختر المخزن</label>
+        <select class="form-select" [(ngModel)]="selectedStoreId">
+          <option [ngValue]="null" disabled>اختر المخزن</option>
+          <option *ngFor="let store of stores" [ngValue]="store.id">
+            {{ store.name }}
+          </option>
+        </select>
+      </div>
+
+      <div class="modal-footer">
+        <button class="btn btn-secondary" data-bs-dismiss="modal">إلغاء</button>
+
+        <button
+          class="btn btn-primary"
+          [disabled]="!selectedStoreId"
+          (click)="generateStockSheetPdf()"
+        >
+          <i class="fa-solid fa-file-pdf me-2"></i>
+          طباعة
+        </button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="d-none">
+  <div id="stock-sheet-pdf">
+    <h3 class="text-center mb-3">كشف جرد مخزن</h3>
+
+    <div class="mb-3">
+      <strong>المخزن:</strong> {{ selectedStoreName }} <br />
+      <strong>تاريخ الطباعة:</strong>
+      {{ today | date: "yyyy-MM-dd" }}
+    </div>
+
+    <table class="table table-bordered">
+      <thead>
+        <tr>
+          <th>#</th>
+          <th>الصنف</th>
+          <th class="text-center">الكمية بالنظام</th>
+          <th class="text-center">الكمية الفعلية</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr *ngFor="let item of stockSheet; let i = index">
+          <td>{{ i + 1 }}</td>
+          <td>{{ item.itemName }}</td>
+          <td class="text-center">{{ item.systemQuantity }}</td>
+          <td class="text-center">_____</td>
+        </tr>
+      </tbody>
+    </table>
+
+    <div class="mt-4">
+      <p>أمين المخزن: ____________________</p>
+      <p>المراجع: ____________________</p>
+    </div>
+  </div>
+</div>

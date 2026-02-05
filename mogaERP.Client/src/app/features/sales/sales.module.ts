@@ -8,13 +8,15 @@ import { InvoicesComponent } from './invoices/invoices.component';
 import { SharedModule } from '../../shared/shared.module';
 import { TableUtilityComponent } from '../../shared/table-utility/table-utility.component';
 import { TableFilterComponent } from "../../shared/table-filter/table-filter.component";
+import { SalesMainComponent } from './sales-main/sales-main.component';
 
 
 @NgModule({
   declarations: [
     QuotationsComponent,
     ReturnsComponent,
-    InvoicesComponent
+    InvoicesComponent,
+    SalesMainComponent
   ],
   imports: [
     CommonModule,

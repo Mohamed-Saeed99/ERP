@@ -4,16 +4,11 @@ import { CommonModule } from '@angular/common';
 import { SettingsRoutingModule } from './settings-routing.module';
 import { UserProfileComponent } from './user-profile/user-profile.component';
 import { SharedModule } from '../../shared/shared.module';
-
+import { PermissionsComponent } from './permissions/permissions.component';
+import { SettingsMainComponent } from './settings-main/settings-main.component';
 
 @NgModule({
-  declarations: [
-    UserProfileComponent
-  ],
-  imports: [
-    CommonModule,
-    SettingsRoutingModule,
-    SharedModule
-  ]
+  declarations: [UserProfileComponent, PermissionsComponent, SettingsMainComponent],
+  imports: [CommonModule, SettingsRoutingModule, SharedModule],
 })
-export class SettingsModule { }
+export class SettingsModule {}

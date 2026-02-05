@@ -25,6 +25,8 @@ public class JobDepartmentService(IUnitOfWork unitOfWork , ILogger<JobDepartment
             {
                 Name = request.Name,
                 Description = request.Description,
+                SystemDepartment = request.SystemDepartment,
+
                 Status = status,
             };
             _logger.LogInformation("STATUS RECEIVED: {Status}", request.Status);

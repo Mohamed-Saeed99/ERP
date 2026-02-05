@@ -1,6 +1,6 @@
 import { Injectable, signal } from '@angular/core';
 import { environment } from '../../../env/environment';
-import { HttpClient, HttpHeaders } from '@angular/common/http';
+import { HttpClient, HttpHeaders, HttpParams } from '@angular/common/http';
 import { debitNotification } from '../models/fin-tree/banks/debit';
 import { catchError, Observable, of } from 'rxjs';
 import { DailyEntry } from '../models/fin-tree/entries';
@@ -24,14 +24,14 @@ export class FinanceService {
   dailyEntries = signal<DailyEntry[]>([]);
   supplyReceipts = signal<any[]>([]);
   exchangePermissions = signal<any[]>([]);
-  constructor(private http: HttpClient) { }
+  constructor(private http: HttpClient) {}
 
   // ============================================== Banks ==============================================
   getAllBanks(
     pageNumber: number,
     pageSize: number,
     searchTerm: string = '',
-    sortDescending: boolean = true
+    sortDescending: boolean = true,
   ): Observable<any> {
     this.loading.set(true);
     const url = `${this.baseUrl}Banks?PageNumber=${pageNumber}&PageSize=${pageSize}&SearchTerm=${searchTerm}&SortDescending=${sortDescending}`;
@@ -40,7 +40,7 @@ export class FinanceService {
       catchError((err) => {
         console.error('Error fetching banks', err);
         return of({ data: [], totalCount: 0 });
-      })
+      }),
     );
   }
   getBankById(id: number) {
@@ -62,8 +62,8 @@ export class FinanceService {
   GetAccountTreeHierarchicalData(SearchText: string) {
     return this.http.get<any>(
       this.baseUrl +
-      'Accounting/AccountTree/Hierarchical?SearchText=' +
-      SearchText
+        'Accounting/AccountTree/Hierarchical?SearchText=' +
+        SearchText,
     );
   }
   getAccountById(id: number) {
@@ -72,7 +72,7 @@ export class FinanceService {
   addAccount(account: any) {
     return this.http.post<any>(
       `${this.baseUrl}Accounting/AccountTree/Add`,
-      account
+      account,
     );
   }
   importAccounts(file: File) {
@@ -84,12 +84,12 @@ export class FinanceService {
   updateAccount(id: number, account: any) {
     return this.http.put<any>(
       `${this.baseUrl}Accounting/AccountTree/Update/${id}`,
-      account
+      account,
     );
   }
   deleteAccount(id: number) {
     return this.http.delete<any>(
-      `${this.baseUrl}Accounting/AccountTree/Delete/${id}`
+      `${this.baseUrl}Accounting/AccountTree/Delete/${id}`,
     );
   }
   // ============================================== Account Types ==============================================
@@ -97,7 +97,7 @@ export class FinanceService {
     pageNumber: number,
     pageSize: number,
     searchTerm: string = '',
-    sortDescending: boolean = true
+    sortDescending: boolean = true,
   ): Observable<any> {
     this.loading.set(true);
     const url = `${this.baseUrl}Accounting/AccountType?PageNumber=${pageNumber}&PageSize=${pageSize}&SearchTerm=${searchTerm}&SortDescending=${sortDescending}`;
@@ -106,7 +106,7 @@ export class FinanceService {
       catchError((err) => {
         console.error('Error fetching AccountingGuidance', err);
         return of({ data: [], totalCount: 0 });
-      })
+      }),
     );
   }
   getAccountTypeById(id: number) {
@@ -115,18 +115,18 @@ export class FinanceService {
   addAccountType(accountType: any) {
     return this.http.post<any>(
       `${this.baseUrl}Accounting/AccountType/Add`,
-      accountType
+      accountType,
     );
   }
   updateAccountType(id: number, accountType: any) {
     return this.http.put<any>(
       `${this.baseUrl}Accounting/AccountType/Update/${id}`,
-      accountType
+      accountType,
     );
   }
   deleteAccountType(id: number) {
     return this.http.delete<any>(
-      `${this.baseUrl}Accounting/AccountType/Delete/${id}`
+      `${this.baseUrl}Accounting/AccountType/Delete/${id}`,
     );
   }
 
@@ -140,8 +140,8 @@ export class FinanceService {
   GetCostCenterTreeHierarchicalData(SearchText: string) {
     return this.http.get<any>(
       this.baseUrl +
-      'CostCenterTree/GetCostCenterTreeHierarchicalData?SearchText=' +
-      SearchText
+        'CostCenterTree/GetCostCenterTreeHierarchicalData?SearchText=' +
+        SearchText,
     );
   }
   addCostCenter(costCenter: any) {
@@ -150,7 +150,7 @@ export class FinanceService {
   updateCostCenter(id: number, costCenter: any) {
     return this.http.put<any>(
       `${this.baseUrl}CostCenterTree/${id}`,
-      costCenter
+      costCenter,
     );
   }
   deleteCostCenter(id: number) {
@@ -161,7 +161,7 @@ export class FinanceService {
     pageNumber: number,
     pageSize: number,
     searchTerm: string = '',
-    sortDescending: boolean = true
+    sortDescending: boolean = true,
   ): Observable<any> {
     this.loading.set(true);
     const url = `${this.baseUrl}DebitNotification?PageNumber=${pageNumber}&PageSize=${pageSize}&SearchTerm=${searchTerm}&SortDescending=${sortDescending}`;
@@ -170,29 +170,29 @@ export class FinanceService {
       catchError((err) => {
         console.error('Error fetching debit notifications', err);
         return of({ data: [], totalCount: 0 });
-      })
+      }),
     );
   }
   getDebitNotificationById(id: number) {
     return this.http.get<debitNotification>(
-      `${this.baseUrl}DebitNotification/${id}`
+      `${this.baseUrl}DebitNotification/${id}`,
     );
   }
   addDebitNotification(debitNotification: debitNotification) {
     return this.http.post<debitNotification>(
       `${this.baseUrl}DebitNotification`,
-      debitNotification
+      debitNotification,
     );
   }
   updateDebitNotification(id: number, debitNotification: debitNotification) {
     return this.http.put<debitNotification>(
       `${this.baseUrl}DebitNotification/${id}`,
-      debitNotification
+      debitNotification,
     );
   }
   deleteDebitNotification(id: number) {
     return this.http.delete<debitNotification>(
-      `${this.baseUrl}DebitNotification/${id}`
+      `${this.baseUrl}DebitNotification/${id}`,
     );
   }
   // ============================================== Addition Notifications ==============================================
@@ -200,7 +200,7 @@ export class FinanceService {
     pageNumber: number,
     pageSize: number,
     searchTerm: string = '',
-    sortDescending: boolean = true
+    sortDescending: boolean = true,
   ): Observable<any> {
     this.loading.set(true);
     const url = `${this.baseUrl}AdditionNotifications?PageNumber=${pageNumber}&PageSize=${pageSize}&SearchTerm=${searchTerm}&SortDescending=${sortDescending}`;
@@ -209,7 +209,7 @@ export class FinanceService {
       catchError((err) => {
         console.error('Error fetching addition notifications', err);
         return of({ data: [], totalCount: 0 });
-      })
+      }),
     );
   }
   getAdditionNotificationById(id: number) {
@@ -218,13 +218,13 @@ export class FinanceService {
   addAdditionNotification(additionNotification: any) {
     return this.http.post<any>(
       `${this.baseUrl}AdditionNotifications`,
-      additionNotification
+      additionNotification,
     );
   }
   updateAdditionNotification(id: number, additionNotification: any) {
     return this.http.put<any>(
       `${this.baseUrl}AdditionNotifications/${id}`,
-      additionNotification
+      additionNotification,
     );
   }
   deleteAdditionNotification(id: number) {
@@ -236,7 +236,7 @@ export class FinanceService {
     pageSize: number,
     searchTerm: string = '',
     sortBy: string = 'Id',
-    sortDescending: boolean = true
+    sortDescending: boolean = true,
   ): Observable<{ data: DailyEntry[]; totalCount: number }> {
     this.loading.set(true);
     const url = `${this.baseUrl}DailyRestrictions?PageNumber=${pageNumber}&PageSize=${pageSize}&SearchTerm=${searchTerm}&SortBy=${sortBy}&SortDescending=${sortDescending}`;
@@ -244,7 +244,7 @@ export class FinanceService {
       catchError((err) => {
         console.error('Error fetching daily entries', err);
         return of({ data: [], totalCount: 0 });
-      })
+      }),
     );
   }
   getDailyEntryById(id: number) {
@@ -256,31 +256,34 @@ export class FinanceService {
   addDailyEntry(dailyEntry: DailyEntry) {
     return this.http.post<DailyEntry>(
       `${this.baseUrl}DailyRestrictions`,
-      dailyEntry
+      dailyEntry,
     );
   }
   updateDailyEntry(id: number, dailyEntry: DailyEntry) {
     return this.http.put<DailyEntry>(
       `${this.baseUrl}DailyRestrictions/${id}`,
-      dailyEntry
+      dailyEntry,
     );
   }
   deleteDailyEntry(id: number) {
     return this.http.delete<DailyEntry>(
-      `${this.baseUrl}DailyRestrictions/${id}`
+      `${this.baseUrl}DailyRestrictions/${id}`,
     );
   }
 
   postDailyEntry(id: number) {
-    return this.http.post<{ isSuccess: boolean; message: string; data?: string }>(
-      `${this.baseUrl}DailyRestrictions/${id}/post`,
-      {}
-    ).pipe(
-      catchError((err) => {
-        console.error('Error posting daily entry', err);
-        return of({ isSuccess: false, message: 'فشل ترحيل القيد' });
-      })
-    );
+    return this.http
+      .post<{
+        isSuccess: boolean;
+        message: string;
+        data?: string;
+      }>(`${this.baseUrl}DailyRestrictions/${id}/post`, {})
+      .pipe(
+        catchError((err) => {
+          console.error('Error posting daily entry', err);
+          return of({ isSuccess: false, message: 'فشل ترحيل القيد' });
+        }),
+      );
   }
 
   //
@@ -288,7 +291,7 @@ export class FinanceService {
     pageNumber: number,
     pageSize: number,
     searchTerm: string = '',
-    sortDescending: boolean = true
+    sortDescending: boolean = true,
   ): Observable<{ data: any[]; totalCount: number }> {
     this.loading.set(true);
     const url = `${this.baseUrl}Treasuries?PageNumber=${pageNumber}&PageSize=${pageSize}&SearchTerm=${searchTerm}&SortDescending=${sortDescending}`;
@@ -296,7 +299,7 @@ export class FinanceService {
       catchError((err) => {
         console.error('Error fetching treasuries', err);
         return of({ data: [], totalCount: 0 });
-      })
+      }),
     );
   }
   getEnabledTreasuries() {
@@ -305,13 +308,13 @@ export class FinanceService {
   enableTreasury(id: number) {
     return this.http.put<any>(
       this.baseUrl + `Treasuries/Movement/${id}/Re-Enable`,
-      {}
+      {},
     );
   }
   reDesaibleTreasury(id: number) {
     return this.http.put<any>(
       this.baseUrl + `Treasuries/Movement/${id}/Re-Disable`,
-      {}
+      {},
     );
   }
   getDisabledTreasuries() {
@@ -320,8 +323,8 @@ export class FinanceService {
   disableTreasury(id: number, closeInDate: any) {
     return this.http.put<any>(
       this.baseUrl +
-      `Treasuries/Movement/${id}/Disable?closeInDate=${closeInDate}`,
-      {}
+        `Treasuries/Movement/${id}/Disable?closeInDate=${closeInDate}`,
+      {},
     );
   }
   getTreasuriesMovements() {
@@ -346,13 +349,12 @@ export class FinanceService {
     return this.http.delete<any>(this.baseUrl + 'Treasuries/' + id);
   }
 
-
   //
   getSupplyReceipts(
     pageNumber: number,
     pageSize: number,
     searchTerm: string = '',
-    sortDescending: boolean = true
+    sortDescending: boolean = true,
   ): Observable<{ data: any[]; totalCount: number }> {
     this.loading.set(true);
     const url = `${this.baseUrl}SupplyReceipts?PageNumber=${pageNumber}&PageSize=${pageSize}&SearchTerm=${searchTerm}&SortDescending=${sortDescending}`;
@@ -360,7 +362,7 @@ export class FinanceService {
       catchError((err) => {
         console.error('Error fetching supply receipts', err);
         return of({ data: [], totalCount: 0 });
-      })
+      }),
     );
   }
   getSupplyReceiptById(id: number) {
@@ -372,7 +374,7 @@ export class FinanceService {
   updateSupplyReceipt(id: number, supplyReceipt: any) {
     return this.http.put<any>(
       this.baseUrl + 'SupplyReceipts/' + id,
-      supplyReceipt
+      supplyReceipt,
     );
   }
   deleteSupplyReceipt(id: number) {
@@ -383,7 +385,7 @@ export class FinanceService {
     pageNumber: number,
     pageSize: number,
     searchTerm: string = '',
-    sortDescending: boolean = true
+    sortDescending: boolean = true,
   ): Observable<{ data: any[]; totalCount: number }> {
     this.loading.set(true);
     const url = `${this.baseUrl}DispensePermissions?PageNumber=${pageNumber}&PageSize=${pageSize}&SearchTerm=${searchTerm}&SortDescending=${sortDescending}`;
@@ -391,7 +393,7 @@ export class FinanceService {
       catchError((err) => {
         console.error('Error fetching dispense permissions', err);
         return of({ data: [], totalCount: 0 });
-      })
+      }),
     );
   }
   getDispensePermissionById(id: number) {
@@ -400,13 +402,13 @@ export class FinanceService {
   addDispensePermission(dispensePermission: any) {
     return this.http.post<any>(
       this.baseUrl + 'DispensePermissions',
-      dispensePermission
+      dispensePermission,
     );
   }
   updateDispensePermission(id: number, dispensePermission: any) {
     return this.http.put<any>(
       this.baseUrl + 'DispensePermissions/' + id,
-      dispensePermission
+      dispensePermission,
     );
   }
   deleteDispensePermission(id: number) {
@@ -418,7 +420,7 @@ export class FinanceService {
     pageSize: number,
     searchTerm: string = '',
     sortBy: string = 'Id',
-    SortDescending: boolean = true
+    SortDescending: boolean = true,
   ): Observable<{ data: any[]; totalCount: number }> {
     this.loading.set(true);
     const url = `${this.baseUrl}AccountingGuidance?PageNumber=${pageNumber}&PageSize=${pageSize}&SearchTerm=${searchTerm}&SortBy=${sortBy}&SortDescending=${SortDescending}`;
@@ -426,7 +428,7 @@ export class FinanceService {
       catchError((err) => {
         console.error('Error fetching accounting guidance', err);
         return of({ data: [], totalCount: 0 });
-      })
+      }),
     );
   }
   getAccountingGuidanceById(id: number) {
@@ -435,13 +437,13 @@ export class FinanceService {
   addAccountingGuidance(accountingGuidance: any) {
     return this.http.post<any>(
       this.baseUrl + 'AccountingGuidance',
-      accountingGuidance
+      accountingGuidance,
     );
   }
   updateAccountingGuidance(id: number, accountingGuidance: any) {
     return this.http.put<any>(
       this.baseUrl + 'AccountingGuidance/' + id,
-      accountingGuidance
+      accountingGuidance,
     );
   }
   deleteAccountingGuidance(id: number) {
@@ -455,7 +457,33 @@ export class FinanceService {
   postFiscalYear(fiscalYear: any) {
     return this.http.post<any>(this.baseUrl + 'FiscalYears', fiscalYear);
   }
-  closeFiscalYear(data : any){
-    return this.http.post<any>(this.baseUrl + 'FiscalYears/fiscalyear/close-latest' , data);
+  closeFiscalYear(data: any) {
+    return this.http.post<any>(
+      this.baseUrl + 'FiscalYears/fiscalyear/close-latest',
+      data,
+    );
+  }
+  //
+  getStockSheet(id: number) {
+    return this.http.get<any>(
+      this.baseUrl + 'StockCount/stock-sheet?storeId=' + id,
+    );
+  }
+  getStockCounts(pagingFilter: any) {
+    const params = new HttpParams()
+      .set('currentPage', pagingFilter.currentPage.toString())
+      .set('pageSize', pagingFilter.pageSize.toString())
+      .set('searchTerm', pagingFilter.searchText || '')
+      .set('filterList', JSON.stringify(pagingFilter.filterList || []));
+
+    return this.http.get<any>(this.baseUrl + 'StockCount', {
+      params,
+    });
+  }
+  getStockCountById(id: number) {
+    return this.http.get<any>(this.baseUrl + 'StockCount/' + id);
+  }
+  addCountingStock(stockCount: any) {
+    return this.http.post<any>(this.baseUrl + 'StockCount/execute', stockCount);
   }
 }

@@ -7,9 +7,10 @@ import { ProductionOrderComponent } from './production-order/production-order.co
 import { SharedModule } from '../../shared/shared.module';
 import { TableUtilityComponent } from '../../shared/table-utility/table-utility.component';
 import { ManufacturingOperationsComponent } from './manufacturing-operations/manufacturing-operations.component';
+import { ManufacturingMainComponent } from './manufacturing-main/manufacturing-main.component';
 
 @NgModule({
-  declarations: [SetupComponent, ProductionOrderComponent, ManufacturingOperationsComponent],
+  declarations: [SetupComponent, ProductionOrderComponent, ManufacturingOperationsComponent, ManufacturingMainComponent],
   imports: [
     CommonModule,
     ManufacturingRoutingModule,

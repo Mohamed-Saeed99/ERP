@@ -54,7 +54,6 @@ public class StaffSpecification : BaseSpecification<Staff>
     private void AddIncludes()
     {
         AddInclude(x => x.JobTitle);
-        AddInclude(x => x.JobType);
         AddInclude(x => x.JobLevel);
         AddInclude(x => x.JobDepartment);
         AddInclude(x => x.Branch);

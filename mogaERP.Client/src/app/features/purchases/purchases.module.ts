@@ -10,13 +10,15 @@ import { FloatLabelModule } from 'primeng/floatlabel';
 import { InputTextModule } from 'primeng/inputtext';
 import { TableUtilityComponent } from "../../shared/table-utility/table-utility.component";
 import { TableFilterComponent } from "../../shared/table-filter/table-filter.component";
+import { PurchasesMainComponent } from './purchases-main/purchases-main.component';
 
 
 @NgModule({
   declarations: [
     PurchaseRequestComponent,
     PurchaseOrderComponent,
-    PriceQoutationsComponent
+    PriceQoutationsComponent,
+    PurchasesMainComponent
   ],
   imports: [
     CommonModule,

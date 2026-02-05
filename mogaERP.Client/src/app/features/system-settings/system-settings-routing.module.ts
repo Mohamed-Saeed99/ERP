@@ -17,8 +17,11 @@ import { CostCenterComponent } from './finance-settings/cost-center/cost-center.
 import { AccountTypesComponent } from './finance-settings/account-types/account-types.component';
 import { EntriesTypesComponent } from './finance-settings/entries-types/entries-types.component';
 import { TaxesComponent } from './finance-settings/taxes/taxes.component';
+import { SettingsMainComponent } from '../settings/settings-main/settings-main.component';
+import { PermissionsComponent } from '../settings/permissions/permissions.component';
 
 const routes: Routes = [
+  { path: '', component: SettingsMainComponent },
   { path: 'customers', component: CustomersComponent },
   { path: 'providers', component: ProvidersComponent },
   // Stores settings
@@ -42,10 +45,11 @@ const routes: Routes = [
   { path: 'finance-settings/entries-types', component: EntriesTypesComponent },
   { path: 'finance-settings/taxes', component: TaxesComponent },
   { path: 'finance-settings/financial-year', component: FinYearComponent },
+  { path: 'permissions', component: PermissionsComponent },
 ];
 
 @NgModule({
   imports: [RouterModule.forChild(routes)],
   exports: [RouterModule],
 })
-export class SystemSettingsRoutingModule { }
+export class SystemSettingsRoutingModule {}

@@ -65,6 +65,7 @@ export class ReciptPermissionsComponent {
   get math() {
     return Math;
   }
+  role = sessionStorage.getItem('role') || '';
   //
   addPermissionForm!: FormGroup;
   //filter
@@ -84,7 +85,7 @@ export class ReciptPermissionsComponent {
     private inventoryService: InventoryService,
     private systemService: SysSettingsService,
     private purchaseService: PurchaseService,
-    private cdr: ChangeDetectorRef
+    private cdr: ChangeDetectorRef,
   ) {
     this.addPermissionForm = this.fb.group({
       documentNumber: ['', Validators.required],
@@ -150,7 +151,7 @@ export class ReciptPermissionsComponent {
 
   trackByReciptPermission(
     index: number,
-    reciptPermission: ReciptPermission
+    reciptPermission: ReciptPermission,
   ): number {
     return reciptPermission.id;
   }
@@ -165,7 +166,7 @@ export class ReciptPermissionsComponent {
         this.pageSize,
         this.searchTerm,
         'Id',
-        true
+        true,
       )
       .subscribe((res: any) => {
         this.reciptPermissions = res.result.data;
@@ -176,15 +177,15 @@ export class ReciptPermissionsComponent {
             new Set(
               this.reciptPermissions
                 .map((t: { documentNumber: any }) => t?.documentNumber)
-                .filter(Boolean)
-            )
+                .filter(Boolean),
+            ),
           );
           const isPaids = Array.from(
             new Set(
               this.reciptPermissions
                 .map((t) => (t.isPaid ? 'مدفوع' : 'غير مدفوع'))
-                .filter(Boolean)
-            )
+                .filter(Boolean),
+            ),
           );
 
           this.filtersConfig = [
@@ -223,14 +224,14 @@ export class ReciptPermissionsComponent {
       purchaseOrders: this.purchaseService.getPurchaseOrders(1, 100, ''),
     }).subscribe((res: any) => {
       this.allItems = res.allItems.result.data.filter(
-        (i: any) => i.isDeleted === false
+        (i: any) => i.isDeleted === false,
       );
       this.allStores = res.allStores.result.filter((i: any) => !i.isDeleted);
       this.allSuppliers = res.allSuppliers.result.data.filter(
-        (i: any) => !i.isDeleted
+        (i: any) => !i.isDeleted,
       );
       this.purchaseOrders = res.purchaseOrders.result.data.filter(
-        (p: any) => p.isDeleted === false
+        (p: any) => p.isDeleted === false,
       );
       console.log(this.allItems);
       console.log(this.allStores);
@@ -302,7 +303,7 @@ export class ReciptPermissionsComponent {
 
           const totalAmount = itemsWithNames.reduce(
             (sum: number, i: any) => sum + i.totalPrice,
-            0
+            0,
           );
 
           this.savedOrderData = {
@@ -359,11 +360,13 @@ export class ReciptPermissionsComponent {
               quantity: [item.quantity, Validators.required],
               unitPrice: [item.unitPrice, Validators.required],
               totalPrice: [item.totalPrice, Validators.required],
-            })
+            }),
           );
         });
         const permissionDate = this.permission.permissionDate;
-        const formattedDate = permissionDate ? permissionDate.substring(0, 16) : null
+        const formattedDate = permissionDate
+          ? permissionDate.substring(0, 16)
+          : null;
         this.addPermissionForm.patchValue({
           supplierId: this.permission.supplierId,
           documentNumber: this.permission.documentNumber,
@@ -372,9 +375,9 @@ export class ReciptPermissionsComponent {
           purchaseOrderId: this.permission.purchaseOrderId,
           permissionDate: formattedDate,
         });
-        console.log("fd", this.permission.permissionDate)
+        console.log('fd', this.permission.permissionDate);
         const modal = new bootstrap.Modal(
-          document.getElementById('addReciptPermissionModal')!
+          document.getElementById('addReciptPermissionModal')!,
         );
         modal.show();
       },
@@ -651,7 +654,7 @@ export class ReciptPermissionsComponent {
         }
 
         return matches;
-      }
+      },
     );
   }
   toggleFilter() {
@@ -660,9 +663,8 @@ export class ReciptPermissionsComponent {
   openReciptPermissionDetails(permission: any) {
     this.selectedReciptPermission = permission;
     const modal = new bootstrap.Modal(
-      document.getElementById('reciptPermissionDetailsModal')
+      document.getElementById('reciptPermissionDetailsModal'),
     );
     modal.show();
   }
-
 }

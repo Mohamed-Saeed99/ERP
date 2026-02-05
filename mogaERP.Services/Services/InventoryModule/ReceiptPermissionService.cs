@@ -736,13 +736,15 @@ public class ReceiptPermissionService(IUnitOfWork unitOfWork, IDailyRestrictionS
                     return (store.Id, store.Name, store.AccountId);
                 return (null, string.Empty, null);
 
-            case ReceiptType.InventoryIncrease:
-                var storeIncrease = await _unitOfWork.Repository<Store>().GetByIdAsync(storeId, cancellationToken);
-                return storeIncrease is not null ? (storeIncrease.Id, storeIncrease.Name, storeIncrease.AccountId) : (null, string.Empty, null);
-
             case ReceiptType.SalesReturn:
                 var customer = await _unitOfWork.Repository<Customer>().GetByIdAsync(targetId ?? 0, cancellationToken);
                 return customer is not null ? (customer.Id, customer.Name, customer.AccountId) : (null, string.Empty, null);
+
+
+            case ReceiptType.SurplusFromStockCount:
+                var storeIncrease = await _unitOfWork.Repository<Store>().GetByIdAsync(storeId, cancellationToken);
+                return storeIncrease is not null ? (storeIncrease.Id, storeIncrease.Name, storeIncrease.AccountId) : (null, string.Empty, null);
+
             default:
                 return (null, "N/A", null);
         }
@@ -755,7 +757,7 @@ public class ReceiptPermissionService(IUnitOfWork unitOfWork, IDailyRestrictionS
             ReceiptType.SalesReturn => (await _unitOfWork.Repository<Customer>().GetByIdAsync(targetId, cancellationToken))?.Name ?? "عميل غير معروف",
             ReceiptType.StoreTransfer => (await _unitOfWork.Repository<Store>().GetByIdAsync(targetId, cancellationToken))?.Name ?? "مخزن غير معروف",
             ReceiptType.Supplier => (await _unitOfWork.Repository<Supplier>().GetByIdAsync(targetId, cancellationToken))?.Name ?? "مورد غير معروف",
-            ReceiptType.InventoryIncrease => (await _unitOfWork.Repository<Store>().GetByIdAsync(targetId, cancellationToken))?.Name ?? "مخزن غير معروف",
+            ReceiptType.SurplusFromStockCount => (await _unitOfWork.Repository<Store>().GetByIdAsync(targetId, cancellationToken))?.Name ?? "مخزن غير معروف",
             _ => "جهة غير معروفة"
         };
     }
@@ -974,5 +976,140 @@ public class ReceiptPermissionService(IUnitOfWork unitOfWork, IDailyRestrictionS
         };
 
         await _unitOfWork.Repository<ItemBatch>().AddAsync(batch, cancellationToken);
+    }
+
+    public async Task<ApiResponse<ReceiptPermission>> CreateReceiptPermissionWithoutRestrictionAsync(ReceiptPermissionRequest request, CancellationToken cancellationToken)
+    {
+        try
+        {
+            var store = await _unitOfWork.Repository<Store>().GetByIdAsync(request.StoreId, cancellationToken);
+            if (store == null)
+                return ApiResponse<ReceiptPermission>.Failure(
+                    new ErrorModel("المخزن غير موجود", AppStatusCode.NotFound));
+
+            var (targetId, targetName, targetAccountId) =
+                await ResolveTargetAsync(request.ReceiptType, request.StoreId, request.TargetId, cancellationToken);
+
+            if (targetId == null)
+                return ApiResponse<ReceiptPermission>.Failure(
+                    new ErrorModel("الجهة المستلمة / الموردة غير موجودة", AppStatusCode.NotFound));
+
+            var totalAmount = request.Items.Sum(i => i.TotalPrice);
+
+            var permission = new ReceiptPermission
+            {
+                PermissionNumber = await GeneratePermissionNumber(cancellationToken),
+                DocumentNumber = request.DocumentNumber,
+                PermissionDate = request.PermissionDate,
+                StoreId = request.StoreId,
+                TargetId = targetId,
+                Type = request.ReceiptType,
+                PurchaseOrderId = request.PurchaseOrderId,
+                Notes = request.Notes,
+                Items = request.Items.Select(i => new ReceiptPermissionItem
+                {
+                    ItemId = i.ItemId,
+                    Quantity = i.Quantity,
+                    UnitPrice = i.UnitPrice,
+                    TotalPrice = i.TotalPrice,
+                    ProductionDate = i.ProductionDate,
+                    ExpiryDate = i.ExpiryDate
+                }).ToList(),
+                TotalAmount = totalAmount,
+                PaidAmount = 0,
+                RemainingAmount = totalAmount,
+                Payments = new List<ReceiptPayment>(),
+                DailyRestrictionId = null
+            };
+
+            await _unitOfWork.Repository<ReceiptPermission>().AddAsync(permission, cancellationToken);
+            await _unitOfWork.CompleteAsync(cancellationToken);
+
+            foreach (var receiptItem in permission.Items)
+            {
+                var item = await _unitOfWork.Repository<Item>()
+                    .GetByIdAsync(receiptItem.ItemId, cancellationToken);
+                if (item == null)
+                    continue;
+
+                var existingBatchesCount = await _unitOfWork.Repository<ItemBatch>()
+                    .Query(x => x.ItemId == item.Id &&
+                                x.ReceiptPermissionId != null &&
+                                x.ReceiptPermission!.PermissionDate!.Value.Month == request.PermissionDate!.Value.Month &&
+                                x.ReceiptPermission!.PermissionDate.Value.Year == request.PermissionDate!.Value.Year)
+                    .CountAsync(cancellationToken);
+
+                var seq = (existingBatchesCount + 1).ToString("D3");
+                var mmYY = request.PermissionDate!.Value.ToString("MMyy");
+                var expYY = (receiptItem.ExpiryDate?.Year ?? DateTime.Now.Year)
+                            .ToString().Substring(2, 2);
+
+                string CleanString(string name)
+                {
+                    return new string(name
+                        .Where(c => char.IsLetterOrDigit(c) || c == '-' || c == '_')
+                        .ToArray())
+                        .Replace(" ", "-")
+                        .ToLower();
+                }
+                var cleanedName = CleanString(item.Name);
+                var batchNumber = $"{cleanedName}-{mmYY}-{expYY}-{seq}";
+
+                var batch = new ItemBatch
+                {
+                    ItemId = item.Id,
+                    StoreId = request.StoreId,
+                    BatchNumber = batchNumber,
+                    Quantity = receiptItem.Quantity,
+                    RemainingQuantity = receiptItem.Quantity,
+                    UnitCost = receiptItem.UnitPrice,
+                    ProductionDate = item.HasExpiryDate ? receiptItem.ProductionDate : null,
+                    ExpiryDate = item.HasExpiryDate ? receiptItem.ExpiryDate : null,
+                    IsOpeningBalance = false,
+                    ReceiptPermissionId = permission.Id,
+                    IsDeleted = false
+                };
+
+                await _unitOfWork.Repository<ItemBatch>().AddAsync(batch, cancellationToken);
+
+                var lastAverage = await _unitOfWork.Repository<ItemAverageCost>()
+                    .Query(x => x.ItemId == item.Id)
+                    .OrderByDescending(x => x.AverageDate)
+                    .FirstOrDefaultAsync(cancellationToken);
+
+                var oldQty = (decimal)item.CurrentBalance;
+                var oldAvgCost = lastAverage?.AverageCost ?? 0m;
+                var newQty = receiptItem.Quantity;
+                var newPrice = receiptItem.UnitPrice;
+
+                var totalQty = oldQty + newQty;
+                var weightedCost = totalQty == 0
+                    ? newPrice
+                    : (oldQty * oldAvgCost + newQty * newPrice) / totalQty;
+
+                var newAvgCost = new ItemAverageCost
+                {
+                    ItemId = item.Id,
+                    AverageCost = weightedCost,
+                    AverageDate = DateTime.Now,
+                };
+
+                await _unitOfWork.Repository<ItemAverageCost>().AddAsync(newAvgCost, cancellationToken);
+
+                // تحديث الصنف
+                item.AverageCost = weightedCost;
+                item.CurrentBalance += (long)newQty;
+                _unitOfWork.Repository<Item>().Update(item);
+            }
+
+            await _unitOfWork.CompleteAsync(cancellationToken);
+
+            return ApiResponse<ReceiptPermission>.Success(AppErrors.AddSuccess, permission);
+        }
+        catch (Exception ex)
+        {
+            return ApiResponse<ReceiptPermission>.Failure(
+                new ErrorModel($"خطأ في إنشاء إذن استلام: {ex.Message}", AppStatusCode.Failed));
+        }
     }
 }

@@ -7,19 +7,30 @@ import { TreasuryComponent } from './treasury/treasury.component';
 import { SalariesComponent } from './salaries/salaries.component';
 import { SupplyReceiptComponent } from './supply-receipt/supply-receipt.component';
 import { ExchangePermissionComponent } from './exchange-permission/exchange-permission.component';
+import { FinanceMainComponent } from './finance-main/finance-main.component';
 
 const routes: Routes = [
-  {path:"bank-actions/addition-notifications" , component : AdditionNotificationsComponent},
-  {path:"bank-actions/debit-notifications" , component : DebitNotificationsComponent},
-  {path:"daily-entries" , component : EntriesComponent},
-  {path:"salaries" , component : SalariesComponent},
-  {path:"treasury" , component : TreasuryComponent},
-  {path:"treasury/supply-receipt" , component : SupplyReceiptComponent},
-  {path:"treasury/exchange-permission" , component : ExchangePermissionComponent}
+  { path: '', component: FinanceMainComponent },
+  {
+    path: 'bank-actions/addition-notifications',
+    component: AdditionNotificationsComponent,
+  },
+  {
+    path: 'bank-actions/debit-notifications',
+    component: DebitNotificationsComponent,
+  },
+  { path: 'daily-entries', component: EntriesComponent },
+  { path: 'salaries', component: SalariesComponent },
+  { path: 'treasury', component: TreasuryComponent },
+  { path: 'treasury/supply-receipt', component: SupplyReceiptComponent },
+  {
+    path: 'treasury/exchange-permission',
+    component: ExchangePermissionComponent,
+  },
 ];
 
 @NgModule({
   imports: [RouterModule.forChild(routes)],
-  exports: [RouterModule]
+  exports: [RouterModule],
 })
-export class FinTreeRoutingModule { }
+export class FinTreeRoutingModule {}

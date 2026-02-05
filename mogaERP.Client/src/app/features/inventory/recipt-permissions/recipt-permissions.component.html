@@ -131,11 +131,14 @@
                     ? 'هذا إذن استلام ناتج عن مرتجع مبيعات'
                     : reciptPermission.type === 'Manufacturing'
                       ? 'هذا إذن استلام ناتج عن عملية تصنيع'
-                      : reciptPermission.remainingAmount
-                        ? 'المبلغ المتبقي: ' +
-                          (reciptPermission.remainingAmount | number: '1.2-2') +
-                          ' جنيه'
-                        : null
+                      : reciptPermission.type === 'SurplusFromStockCount'
+                        ? 'هذا إذن استلام ناتج عن فائض من جرد'
+                        : reciptPermission.remainingAmount
+                          ? 'المبلغ المتبقي: ' +
+                            (reciptPermission.remainingAmount
+                              | number: '1.2-2') +
+                            ' جنيه'
+                          : null
                 "
               >
                 <span
@@ -147,6 +150,9 @@
                   <span *ngSwitchCase="'SalesReturn'">مرتجع مبيعات</span>
                   <span *ngSwitchCase="'Manufacturing'">إذن إستلام تصنيع</span>
                   <span *ngSwitchCase="'StoreTransfer'">إذن إستلام تحويل</span>
+                  <span *ngSwitchCase="'SurplusFromStockCount'"
+                    >إذن إستلام فائض من جرد</span
+                  >
                   <span *ngSwitchDefault>
                     {{
                       reciptPermission.isPaid
@@ -187,7 +193,9 @@
                       </button>
                     </li>
                     <hr class="m-0" />
-                    <li *ngIf="!reciptPermission.isDeleted">
+                    <li
+                      *ngIf="!reciptPermission.isDeleted && role == 'Manager'"
+                    >
                       <button
                         class="dropdown-item"
                         [disabled]="userRole === 'Employee'"
@@ -197,7 +205,9 @@
                       </button>
                     </li>
                     <hr class="m-0" />
-                    <li *ngIf="!reciptPermission.isDeleted">
+                    <li
+                      *ngIf="!reciptPermission.isDeleted && role == 'Manager'"
+                    >
                       <button
                         class="dropdown-item custom-danger"
                         [disabled]="userRole === 'Employee'"

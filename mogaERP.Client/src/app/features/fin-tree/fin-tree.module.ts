@@ -13,6 +13,7 @@ import { SupplyReceiptComponent } from './supply-receipt/supply-receipt.componen
 import { ExchangePermissionComponent } from './exchange-permission/exchange-permission.component';
 import { TableFilterComponent } from "../../shared/table-filter/table-filter.component";
 import { NgbCollapseModule } from "@ng-bootstrap/ng-bootstrap";
+import { FinanceMainComponent } from './finance-main/finance-main.component';
 
 
 @NgModule({
@@ -23,7 +24,8 @@ import { NgbCollapseModule } from "@ng-bootstrap/ng-bootstrap";
     TreasuryComponent,
     SalariesComponent,
     SupplyReceiptComponent,
-    ExchangePermissionComponent
+    ExchangePermissionComponent,
+    FinanceMainComponent
   ],
   imports: [
     CommonModule,

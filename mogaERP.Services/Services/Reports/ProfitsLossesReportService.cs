@@ -91,20 +91,22 @@ namespace mogaERP.Services.Services.Reports
             return debits.Concat(dispenses).ToList();
         }
 
-        public async Task<ProfitLossReportDto> GetProfitLossReportAsync(int year, int month, CancellationToken cancellationToken = default)
+        public async Task<ProfitLossReportDto> GetProfitLossReportAsync( int year,int month, CancellationToken cancellationToken = default)
         {
             var fromDate = new DateTime(year, month, 1);
             var toDate = fromDate.AddMonths(1).AddDays(-1);
 
+            const int costReturnedAccountId = 64; // TODO
+
             var details = await _unitOfWork.Repository<DailyRestrictionDetail>()
                 .Query(d =>
-                            !d.DailyRestriction.IsDeleted &&
-                            d.DailyRestriction.RestrictionDate.HasValue
-                            && d.DailyRestriction.RestrictionDate.Value >= fromDate
-                            && d.DailyRestriction.RestrictionDate.Value <= toDate)
-            .Include(d => d.Account)           
-            .Include(d => d.DailyRestriction) 
-            .ToListAsync(cancellationToken);
+                    !d.DailyRestriction.IsDeleted &&
+                    d.DailyRestriction.RestrictionDate.HasValue &&
+                    d.DailyRestriction.RestrictionDate.Value >= fromDate &&
+                    d.DailyRestriction.RestrictionDate.Value <= toDate)
+                .Include(d => d.Account)
+                .Include(d => d.DailyRestriction)
+                .ToListAsync(cancellationToken);
 
             var revenueDetails = details
                 .Where(d => d.Account != null && d.Account.AccountNumber.StartsWith("3"))
@@ -118,17 +120,22 @@ namespace mogaERP.Services.Services.Reports
                 .ToList();
 
             var expenseDetails = details
-                .Where(d => d.Account != null && d.Account.AccountNumber.StartsWith("4"))
+                .Where(d =>
+                    d.Account != null &&
+                    d.Account.AccountNumber.StartsWith("4") &&
+                    d.Account.Id != costReturnedAccountId
+                )
                 .Select(d => new ProfitLossItemDto
                 {
                     AccountName = d.Account!.NameAR,
                     Date = d.DailyRestriction.RestrictionDate,
-                    Amount = Math.Abs((d.Debit ?? 0m) - (d.Credit ?? 0m)),
+                    Amount = (d.Debit ?? 0m) - (d.Credit ?? 0m)
                 })
                 .Where(x => x.Amount != 0)
                 .ToList();
-
-
+            decimal cogsReturns = details
+                .Where(d => d.AccountId == costReturnedAccountId)
+                .Sum(d => (d.Credit ?? 0m) - (d.Debit ?? 0m));
             var groupedRevenues = revenueDetails
                 .GroupBy(x => x.AccountName)
                 .Select(g => new SummaryItemDto
@@ -145,6 +152,7 @@ namespace mogaERP.Services.Services.Reports
                     AccountName = g.Key,
                     TotalAmount = g.Sum(x => x.Amount)
                 })
+                .Where(x => x.TotalAmount != 0)
                 .ToList();
 
             var report = new ProfitLossReportDto
@@ -152,13 +160,11 @@ namespace mogaERP.Services.Services.Reports
                 Revenues = groupedRevenues,
                 Expenses = groupedExpenses,
                 RevenuesDetails = revenueDetails,
-                ExpensesDetails = expenseDetails
+                ExpensesDetails = expenseDetails,
+                CostOfGoodsSoldReturns = cogsReturns 
             };
-
-            Console.WriteLine($"[DEBUG] TotalRevenues: {report.TotalRevenues}, TotalExpenses: {report.TotalExpenses}, Gross: {report.GrossProfit}, Net: {report.NetProfit}");
 
             return report;
         }
-
     }
 }

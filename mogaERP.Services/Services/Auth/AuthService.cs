@@ -28,42 +28,37 @@ public class AuthService : IAuthService
 
     public async Task<ApiResponse<AuthResponse>> LoginAsync(LoginUserRequest request, CancellationToken cancellationToken)
     {
-        if (await _userManager.FindByNameAsync(request.UserName) is not { } user)
+        var user = await _userManager.Users
+            .Include(u => u.Pages)
+            .Include(s => s.Features)
+            .FirstOrDefaultAsync(u => u.UserName == request.UserName, cancellationToken);
+
+        if (user == null)
             return ApiResponse<AuthResponse>.Failure(AppErrors.InvalidCredentials);
 
-        var result = await _signInManager.PasswordSignInAsync(user, request.Password, false, false);
+        var result = await _signInManager.PasswordSignInAsync(
+            user, request.Password, false, false);
 
-        if (result.Succeeded)
+        if (!result.Succeeded)
+            return ApiResponse<AuthResponse>.Failure(AppErrors.InvalidCredentials);
+
+        var (token, expiresIn) = _jwtProvider.GenerateToken(user);
+
+        var response = new AuthResponse
         {
-            var (token, expiresIn) = _jwtProvider.GenerateToken(user);
+            UserId = user.Id,
+            UserName = user.UserName,
+            FullName = user.Name,
+            Token = token,
+            ExpiresIn = expiresIn,
+            Features = user.Features.Select(p => p.Feature.ToString()).ToList(),
+            Role = user.Role.ToString(),
+            Pages = user.Pages.Select(p => p.Page.ToString()).ToList()
+        };
 
-            var roles = await _userManager.GetRolesAsync(user);
-
-            await _userManager.UpdateAsync(user);
-
-            string roleId = null;
-
-            if (!string.IsNullOrEmpty(roles.FirstOrDefault()))
-            {
-                var role = await _roleManager.FindByNameAsync(roles?.FirstOrDefault());
-                roleId = role?.Id;
-            }
-
-            var response = new AuthResponse
-            {
-                UserId = user.Id,
-                UserName = user.UserName,
-                ExpiresIn = expiresIn,
-                FullName = user.Name,
-                Token = token,
-                Role = user.Role.ToString(),
-            };
-
-            return ApiResponse<AuthResponse>.Success(AppErrors.SuccessLogin, response);
-        }
-
-        return ApiResponse<AuthResponse>.Failure(AppErrors.InvalidCredentials);
+        return ApiResponse<AuthResponse>.Success(AppErrors.SuccessLogin, response);
     }
+
 
     public async Task<ApiResponse<string>> RegisterAsync(RegisterUserRequest request, CancellationToken cancellationToken)
     {

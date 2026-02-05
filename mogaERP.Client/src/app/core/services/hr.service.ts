@@ -16,11 +16,11 @@ export class HrService {
   private baseUrl = `${environment.baseUrl}`;
   loading = signal<boolean>(false);
   error = signal<string | null>(null);
-  constructor(private http: HttpClient) { }
+  constructor(private http: HttpClient) {}
   // ===================================================== Departments ===============================================================
   getDepartments(
     searchTerm: string = '',
-    sortDescending: boolean = true
+    sortDescending: boolean = true,
   ): Observable<{ data: Department[]; totalCount: number }> {
     this.loading.set(true);
     const url = `${this.baseUrl}JobDepartments?SearchTerm=${searchTerm}&SortDescending=${sortDescending}`;
@@ -28,7 +28,7 @@ export class HrService {
       catchError((err) => {
         console.error('Error fetching departments', err);
         return of({ data: [], totalCount: 0 });
-      })
+      }),
     );
   }
   getDepartmentById(id: number) {
@@ -37,13 +37,13 @@ export class HrService {
   addDepartment(department: Department) {
     return this.http.post<Department>(
       `${this.baseUrl}JobDepartments`,
-      department
+      department,
     );
   }
   updateDepartment(id: number, department: Department) {
     return this.http.put<Department>(
       `${this.baseUrl}JobDepartments/${id}`,
-      department
+      department,
     );
   }
   deleteDepartment(id: number) {
@@ -54,7 +54,7 @@ export class HrService {
   // ===================================================== Levels ===============================================================
   getLevels(
     searchTerm: string = '',
-    sortDescending: boolean = true
+    sortDescending: boolean = true,
   ): Observable<{ data: JobLevel[]; totalCount: number }> {
     this.loading.set(true);
     const url = `${this.baseUrl}JobLevels?SearchTerm=${searchTerm}&SortDescending=${sortDescending}`;
@@ -62,7 +62,7 @@ export class HrService {
       catchError((err) => {
         console.error('Error fetching levels', err);
         return of({ data: [], totalCount: 0 });
-      })
+      }),
     );
   }
   getLevelById(id: number) {
@@ -82,7 +82,7 @@ export class HrService {
   // ===================================================== Types ===============================================================
   getTypes(
     searchTerm: string = '',
-    sortDescending: boolean = true
+    sortDescending: boolean = true,
   ): Observable<{ data: JobType[]; totalCount: number }> {
     this.loading.set(true);
     const url = `${this.baseUrl}JobTypes?SearchTerm=${searchTerm}&SortDescending=${sortDescending}`;
@@ -90,7 +90,7 @@ export class HrService {
       catchError((err) => {
         console.error('Error fetching types', err);
         return of({ data: [], totalCount: 0 });
-      })
+      }),
     );
   }
   getTypeById(id: number) {
@@ -109,7 +109,7 @@ export class HrService {
   // ===================================================== Titles ===============================================================
   getTitles(
     searchTerm: string = '',
-    sortDescending: boolean = true
+    sortDescending: boolean = true,
   ): Observable<{ data: JobTitle[]; totalCount: number }> {
     this.loading.set(true);
     const url = `${this.baseUrl}JobTitles?SearchTerm=${searchTerm}&SortDescending=${sortDescending}`;
@@ -117,7 +117,7 @@ export class HrService {
       catchError((err) => {
         console.error('Error fetching titles', err);
         return of({ data: [], totalCount: 0 });
-      })
+      }),
     );
   }
   getTitleById(id: number) {
@@ -137,7 +137,7 @@ export class HrService {
     page: number,
     pageSize: number,
     searchTerm: string = '',
-    sortDescending: boolean = true
+    sortDescending: boolean = true,
   ): Observable<{ data: Employee[]; totalCount: number }> {
     this.loading.set(true);
     const url = `${this.baseUrl}Staff?SearchTerm=${searchTerm}&SortDescending=${sortDescending}&Page=${page}&PageSize=${pageSize}`;
@@ -145,7 +145,7 @@ export class HrService {
       catchError((err) => {
         console.error('Error fetching employees', err);
         return of({ data: [], totalCount: 0 });
-      })
+      }),
     );
   }
   getEmployeeById(id: number) {
@@ -161,24 +161,52 @@ export class HrService {
     return this.http.put<Employee>(`${this.baseUrl}Staff/${id}`, employee);
   }
   updateInActiveEmployeeStatus(id: number, status: string) {
-    return this.http.put<Employee>(`${this.baseUrl}Staff/inActive/${id}`, { status });
+    return this.http.put<Employee>(`${this.baseUrl}Staff/inActive/${id}`, {
+      status,
+    });
+  }
+
+  getAllUsers() {
+    return this.http.get<any>(`${this.baseUrl}Staff/users`);
+  }
+
+  getUserFeatures(userId: string) {
+    return this.http.get<string[]>(
+      `${this.baseUrl}Staff/users/${userId}/features`,
+    );
+  }
+
+  addFeatures(userId: string, features: string[]) {
+    return this.http.put(
+      `${this.baseUrl}Staff/users/${userId}/features`,
+      features,
+    );
   }
 
   updateOnLeaveEmployeeStatus(id: number, status: string) {
-    return this.http.put<Employee>(`${this.baseUrl}Staff/onLeave/${id}`, { status });
+    return this.http.put<Employee>(`${this.baseUrl}Staff/onLeave/${id}`, {
+      status,
+    });
   }
 
   updateSuspendedEmployeeStatus(id: number, status: string) {
-    return this.http.put<Employee>(`${this.baseUrl}Staff/suspended/${id}`, { status });
+    return this.http.put<Employee>(`${this.baseUrl}Staff/suspended/${id}`, {
+      status,
+    });
   }
   updateActiveEmployeeStatus(id: number, status: string) {
-    return this.http.put<Employee>(`${this.baseUrl}Staff/active/${id}`, { status });
+    return this.http.put<Employee>(`${this.baseUrl}Staff/active/${id}`, {
+      status,
+    });
   }
   deleteEmployee(id: number) {
     return this.http.delete<Employee>(`${this.baseUrl}Staff/${id}`);
   }
   // ===================================================== Vacations ===============================================================
-  getAllEmployeeVacations(pageNumber: number, pageSize: number): Observable<any> {
+  getAllEmployeeVacations(
+    pageNumber: number,
+    pageSize: number,
+  ): Observable<any> {
     const url = `${this.baseUrl}Vacation/GetAllEmployeeVacationsData`;
     const body = {
       pageNumber: pageNumber,
@@ -188,11 +216,15 @@ export class HrService {
       catchError((err) => {
         console.error('Error fetching all employee vacations', err);
         return of({ data: [], totalCount: 0 });
-      })
+      }),
     );
   }
 
-  getVacationsByEmployeeId(employeeId: number, pageNumber: number, pageSize: number): Observable<any> {
+  getVacationsByEmployeeId(
+    employeeId: number,
+    pageNumber: number,
+    pageSize: number,
+  ): Observable<any> {
     const url = `${this.baseUrl}Vacation/GetVacationsByEmployeeId?EmployeeId=${employeeId}`;
     const body = {
       pageNumber: pageNumber,
@@ -200,9 +232,12 @@ export class HrService {
     };
     return this.http.post<any>(url, body).pipe(
       catchError((err) => {
-        console.error(`Error fetching vacations for employee ${employeeId}`, err);
+        console.error(
+          `Error fetching vacations for employee ${employeeId}`,
+          err,
+        );
         return of({ data: [], totalCount: 0 });
-      })
+      }),
     );
   }
 
@@ -212,17 +247,21 @@ export class HrService {
       catchError((err) => {
         console.error('Error adding new vacation', err);
         return of({ message: 'حدث خطأ أثناء إضافة الإجازة' });
-      })
+      }),
     );
   }
 
-  approveVacation(vacationId: number, employeeId: number, approveStatus: boolean): Observable<any> {
+  approveVacation(
+    vacationId: number,
+    employeeId: number,
+    approveStatus: boolean,
+  ): Observable<any> {
     const url = `${this.baseUrl}Vacation/ApproveEmployeeVacation?VacationId=${vacationId}&EmployeeId=${employeeId}&ApproveStatus=${approveStatus}`;
     return this.http.post<any>(url, {}).pipe(
       catchError((err) => {
         console.error('Error approving vacation', err);
         return of({ message: 'حدث خطأ أثناء اعتماد الإجازة' });
-      })
+      }),
     );
   }
 
@@ -232,7 +271,7 @@ export class HrService {
       catchError((err) => {
         console.error('Error deleting vacation', err);
         return of({ message: 'حدث خطأ أثناء حذف الإجازة' });
-      })
+      }),
     );
   }
 
@@ -242,10 +281,9 @@ export class HrService {
       catchError((err) => {
         console.error('Error editing vacation', err);
         return of({ message: 'حدث خطأ أثناء تعديل الإجازة' });
-      })
+      }),
     );
   }
-
 
   getVacationTypes(): Observable<any[]> {
     const url = `${this.baseUrl}Vacation/GetVacationTypes`;
@@ -253,7 +291,7 @@ export class HrService {
       catchError((err) => {
         console.error('Error fetching vacation types', err);
         return of([]);
-      })
+      }),
     );
   }
 
@@ -265,18 +303,20 @@ export class HrService {
     page: number,
     pageSize: number,
     searchTerm: string = '',
-    sortDescending: boolean = true
-  ): Observable<Punishment[]> {   // بس نرجع المصفوفة مباشرة
+    sortDescending: boolean = true,
+  ): Observable<Punishment[]> {
+    // بس نرجع المصفوفة مباشرة
     const url = `${this.baseUrl}Punishment?SearchTerm=${searchTerm}&SortDescending=${sortDescending}&Page=${page}&PageSize=${pageSize}`;
-    return this.http.get<{ isSuccess: boolean; message: string; result: Punishment[] }>(url).pipe(
-      map(res => res.result || []),  // ناخد بس المصفوفة
-      catchError((err) => {
-        console.error('Error fetching punishments', err);
-        return of([]);
-      })
-    );
+    return this.http
+      .get<{ isSuccess: boolean; message: string; result: Punishment[] }>(url)
+      .pipe(
+        map((res) => res.result || []), // ناخد بس المصفوفة
+        catchError((err) => {
+          console.error('Error fetching punishments', err);
+          return of([]);
+        }),
+      );
   }
-
 
   getPunishmentById(id: number) {
     return this.http.get<Punishment>(`${this.baseUrl}Punishment/${id}`);
@@ -287,7 +327,10 @@ export class HrService {
   }
 
   updatePunishment(id: number, punishment: any) {
-    return this.http.put<Punishment>(`${this.baseUrl}Punishment/${id}`, punishment);
+    return this.http.put<Punishment>(
+      `${this.baseUrl}Punishment/${id}`,
+      punishment,
+    );
   }
 
   deletePunishment(id: number) {
@@ -299,23 +342,27 @@ export class HrService {
   importCsv(file: File): Observable<any> {
     const formData = new FormData();
     formData.append('file', file);
-    return this.http.post(`${this.baseUrl}Attendance/import-csv`, formData).pipe(
-      catchError((err) => {
-        console.error('Error importing CSV', err);
-        return of({ message: 'حدث خطأ أثناء استيراد CSV' });
-      })
-    );
+    return this.http
+      .post(`${this.baseUrl}Attendance/import-csv`, formData)
+      .pipe(
+        catchError((err) => {
+          console.error('Error importing CSV', err);
+          return of({ message: 'حدث خطأ أثناء استيراد CSV' });
+        }),
+      );
   }
 
   importExcel(file: File): Observable<any> {
     const formData = new FormData();
     formData.append('file', file);
-    return this.http.post(`${this.baseUrl}Attendance/import-excel`, formData).pipe(
-      catchError((err) => {
-        console.error('Error importing Excel', err);
-        return of({ message: 'حدث خطأ أثناء استيراد Excel' });
-      })
-    );
+    return this.http
+      .post(`${this.baseUrl}Attendance/import-excel`, formData)
+      .pipe(
+        catchError((err) => {
+          console.error('Error importing Excel', err);
+          return of({ message: 'حدث خطأ أثناء استيراد Excel' });
+        }),
+      );
   }
 
   // ===================================================== Attendance CRUD ===============================================================
@@ -324,7 +371,7 @@ export class HrService {
       catchError((err) => {
         console.error('Error fetching attendance', err);
         return of({ result: [] });
-      })
+      }),
     );
   }
 
@@ -333,7 +380,7 @@ export class HrService {
       catchError((err) => {
         console.error(`Error fetching attendance ${id}`, err);
         return of({ message: 'حدث خطأ أثناء جلب الحضور' });
-      })
+      }),
     );
   }
 
@@ -342,7 +389,7 @@ export class HrService {
       catchError((err) => {
         console.error('Error adding attendance', err);
         return of({ message: 'حدث خطأ أثناء إضافة الحضور' });
-      })
+      }),
     );
   }
 
@@ -351,7 +398,7 @@ export class HrService {
       catchError((err) => {
         console.error(`Error updating attendance ${id}`, err);
         return of({ message: 'حدث خطأ أثناء تعديل الحضور' });
-      })
+      }),
     );
   }
 
@@ -361,44 +408,45 @@ export class HrService {
       catchError((err) => {
         console.error(`Error deleting attendance with ID ${id}`, err);
         return of({ message: 'حدث خطأ أثناء حذف الحضور' });
-      })
+      }),
     );
   }
-
 
   approveAttendance(data: any): Observable<any> {
     return this.http.put(`${this.baseUrl}Attendance/approve`, data).pipe(
       catchError((err) => {
         console.error('Error approving attendance', err);
         return of({ message: 'حدث خطأ أثناء اعتماد الحضور' });
-      })
+      }),
     );
   }
-
 
   // رفع ملف Excel وعرض الـ Preview
   previewExcel(file: File): Observable<any> {
     const formData = new FormData();
     formData.append('File', file);
 
-    return this.http.post(`${this.baseUrl}Attendance/preview-excel`, formData).pipe(
-      catchError((err) => {
-        console.error('Error previewing Excel', err);
-        return of({ result: [], message: 'حدث خطأ أثناء عرض المعاينة' });
-      })
-    );
+    return this.http
+      .post(`${this.baseUrl}Attendance/preview-excel`, formData)
+      .pipe(
+        catchError((err) => {
+          console.error('Error previewing Excel', err);
+          return of({ result: [], message: 'حدث خطأ أثناء عرض المعاينة' });
+        }),
+      );
   }
 
   // حفظ البيانات بعد المعاينة
   saveImportedAttendances(attendances: any[]): Observable<any> {
-    return this.http.post(`${this.baseUrl}Attendance/save-imported`, attendances).pipe(
-      catchError((err) => {
-        console.error('Error saving imported attendances', err);
-        return of({ message: 'حدث خطأ أثناء حفظ بيانات الحضور' });
-      })
-    );
+    return this.http
+      .post(`${this.baseUrl}Attendance/save-imported`, attendances)
+      .pipe(
+        catchError((err) => {
+          console.error('Error saving imported attendances', err);
+          return of({ message: 'حدث خطأ أثناء حفظ بيانات الحضور' });
+        }),
+      );
   }
-
 
   // ===================================================== Salaries ===============================================================
   generateSalaries(data: any): Observable<any> {
@@ -406,7 +454,7 @@ export class HrService {
       catchError((err) => {
         console.error('Error generating salaries', err);
         return of({ message: 'حدث خطأ أثناء إنشاء الرواتب' });
-      })
+      }),
     );
   }
 
@@ -415,9 +463,7 @@ export class HrService {
       catchError((err) => {
         console.error('Error adding salary', err);
         return of({ message: 'حدث خطأ أثناء إضافة الراتب' });
-      })
+      }),
     );
   }
 }
-
-

@@ -1,118 +1,67 @@
 <div class="layout">
-  <div class="sidebar py-2" [class.collapsed]="isCollapsed">
-    <button
-      class="toggle-btn"
-      (click)="toggleSidebar()"
-      aria-label="Toggle Sidebar"
-    >
-      <i
-        class="fa"
-        [ngClass]="{
-          'fa-chevron-right': isCollapsed,
-          'fa-chevron-left': !isCollapsed
-        }"
-      ></i>
-    </button>
-
-    <ul class="menu p-2">
-      <li *ngFor="let item of menusList">
-        <ng-container *ngIf="!item.isGroup && !item.subMenus">
-          <a
-            [routerLink]="item.route"
-            routerLinkActive="activSide"
-            [ngClass]="{ 'disabled-link': item.isDisabled }"
-          >
-            <i [class]="item.icon"></i>
-            <span *ngIf="!isCollapsed">{{ item.displayName }}</span>
-          </a>
-        </ng-container>
-
-        <ng-container *ngIf="item.subMenus && item.subMenus.length > 0">
-          <a
-            class="d-flex justify-content-between align-items-center"
-            (click)="toggleMainMenu(item.displayName)"
-          >
-            <div class="d-flex gap-2">
-              <i [class]="item.icon"></i>
-              <span *ngIf="!isCollapsed">{{ item.displayName }}</span>
-            </div>
-            <i
-              class="fa"
-              [ngClass]="{
-                'fa-chevron-up': activeMenu === item.displayName,
-                'fa-chevron-down': activeMenu !== item.displayName
-              }"
-              *ngIf="!isCollapsed"
-            ></i>
-          </a>
-
-          <ul
-            class="submenu"
-            [ngClass]="{ open: activeMenu === item.displayName }"
-            *ngIf="!isCollapsed"
-          >
-            <li *ngFor="let child of item.subMenus">
-              <ng-container *ngIf="!child.subMenus">
-                <a
-                  [routerLink]="child.route"
-                  routerLinkActive="activSide"
-                  style="margin-right: 20px"
-                  [ngClass]="{ 'disabled-link': child.isDisabled }"
-                >
-                  <i [class]="child.icon"></i>
-                  <span *ngIf="!isCollapsed">{{ child.displayName }}</span>
-                </a>
-              </ng-container>
-
-              <ng-container *ngIf="child.subMenus && child.subMenus.length > 0">
-                <a
-                  (click)="toggleChildMenu(child.displayName)"
-                  style="margin-right: 20px"
-                  [ngClass]="{ 'disabled-link': child.isDisabled }"
-                >
-                  <i [class]="child.icon"></i>
-                  <span *ngIf="!isCollapsed">{{ child.displayName }}</span>
-                  <i
-                    class="fa"
-                    [ngClass]="{
-                      'fa-chevron-up': activeChildMenu === child.displayName,
-                      'fa-chevron-down': activeChildMenu !== child.displayName
-                    }"
-                    *ngIf="!isCollapsed"
-                  ></i>
-                </a>
-
-                <ul
-                  class="submenu"
-                  [ngClass]="{ open: activeChildMenu === child.displayName }"
-                  *ngIf="!isCollapsed"
-                >
-                  <li *ngFor="let subChild of child.subMenus">
-                    <a
-                      [routerLink]="subChild.route"
-                      routerLinkActive="activSub"
-                      class="a-subMenu"
-                      style="margin-right: 40px"
-                      [ngClass]="{ 'disabled-link': subChild.isDisabled }"
-                    >
-                      <i [class]="subChild.icon"></i> {{ subChild.displayName }}
-                    </a>
-                  </li>
-                </ul>
-              </ng-container>
-            </li>
-          </ul>
-        </ng-container>
-      </li>
-    </ul>
-    <div
-      class="logout d-flex align-items-center justify-content-center px-4 custom-danger"
-      (click)="logout()"
-    >
-      <a class="text-decoration-none custom-danger" *ngIf="!isCollapsed"
-        >تسجيل الخروج</a
+  <div class="sidebar" [class.collapsed]="isCollapsed">
+    <div class="sidebar-header">
+      <button
+        class="toggle-btn"
+        (click)="toggleSidebar()"
+        aria-label="Toggle Sidebar"
+        [attr.title]="isCollapsed ? 'إظهار القائمة' : 'إخفاء القائمة'"
       >
-      <i class="fa fa-sign-out-alt ms-auto"></i>
+        <i
+          class="fa-solid"
+          [class.fa-eye]="isCollapsed"
+          [class.fa-eye-slash]="!isCollapsed"
+        ></i>
+      </button>
+    </div>
+
+    <div class="menu-container">
+      <ul class="menu p-2">
+        <li>
+          <a routerLink="/dashboard" routerLinkActive="activSide">
+            <i class="fa-solid fa-house"></i>
+            <span *ngIf="!isCollapsed">إدارة المصنع</span>
+          </a>
+        </li>
+        <li *ngFor="let item of menusList">
+          <ng-container *ngIf="!item.isGroup && !item.subMenus">
+            <a
+              [routerLink]="item.route"
+              routerLinkActive="activSide"
+              (click)="moveSidebar()"
+              [class.has-badge]="item.icon"
+            >
+              <div class="menu-icon-wrapper">
+                <i [class]="item.icon"></i>
+              </div>
+              <span *ngIf="!isCollapsed" [attr.data-title]="item.displayName">
+                {{ item.displayName }}
+              </span>
+              <i
+                *ngIf="!isCollapsed && item.new"
+                class="fa-solid fa-sparkle new-indicator"
+              ></i>
+            </a>
+          </ng-container>
+        </li>
+      </ul>
+    </div>
+
+    <div class="sidebar-footer">
+      <div
+        class="logout d-flex align-items-center justify-content-between px-4"
+        (click)="logout()"
+        [class.collapsed]="isCollapsed"
+      >
+        <div class="logout-content">
+          <i class="fa fa-sign-out-alt"></i>
+          <a class="text-decoration-none" *ngIf="!isCollapsed">تسجيل الخروج</a>
+        </div>
+        <div class="online-status" *ngIf="!isCollapsed">
+          <div class="status-dot online"></div>
+          <span class="status-text">متصل</span>
+        </div>
+      </div>
     </div>
   </div>
 
@@ -150,14 +99,14 @@
             <ul class="notification-list">
               <li
                 class="notification-item"
-                *ngFor="let n of notifications | slice : 0 : 10"
+                *ngFor="let n of notifications | slice: 0 : 10"
                 [ngClass]="{ unread: !n.isRead }"
                 (click)="openNotification(n)"
               >
                 <div class="icon"><i class="pi pi-bell"></i></div>
                 <div class="details">
                   <p>{{ n.text }}</p>
-                  <small>{{ n.time | date : "short" }}</small>
+                  <small>{{ n.time | date: "short" }}</small>
                 </div>
               </li>
             </ul>

@@ -27,6 +27,7 @@ public class StaffResponse : AuditResponse
     public string? JobLevelName { get; set; }
     public int? JobDepartmentId { get; set; }
     public string? JobDepartmentName { get; set; }
+    public string? Role { get; set; }
 
     public int? BranchId { get; set; }
     public string? BranchName { get; set; }

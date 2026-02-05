@@ -1,0 +1,47 @@
+<main id="main" @fadeIn>
+  <div class="container-fluid">
+    <div class="row g-3">
+      <div class="col-lg-12">
+        <div class="dashboard-card" routerLink="/manufacturing/setup">
+          <div class="icon bg-secondary">
+            <i class="fa-solid fa-gears"></i>
+          </div>
+
+          <div class="content">
+            <h5>إعدادات التصنيع</h5>
+            <p>تعريف الماكينات، العمليات، وبنود الإنتاج</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="col-lg-12">
+        <div
+          class="dashboard-card"
+          routerLink="/manufacturing/production-order"
+        >
+          <div class="icon bg-primary">
+            <i class="fa-solid fa-industry"></i>
+          </div>
+
+          <div class="content">
+            <h5>أوامر الإنتاج</h5>
+            <p>إنشاء ومتابعة أوامر التصنيع</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="col-lg-12">
+        <div class="dashboard-card" routerLink="/manufacturing/operations">
+          <div class="icon bg-success">
+            <i class="fa-solid fa-diagram-project"></i>
+          </div>
+
+          <div class="content">
+            <h5>عمليات التصنيع</h5>
+            <p>تنفيذ وتتبع مراحل وعمليات الإنتاج</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</main>

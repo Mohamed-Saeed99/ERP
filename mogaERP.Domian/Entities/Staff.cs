@@ -22,7 +22,7 @@ public class Staff : BaseEntity
 
 
     public int? JobTitleId { get; set; }
-    public int? JobTypeId { get; set; }
+    public JobTypes JobType { get; set; }
     public int? JobLevelId { get; set; }
     public int? JobDepartmentId { get; set; }
     public int? BranchId { get; set; }
@@ -44,7 +44,6 @@ public class Staff : BaseEntity
     public bool IsAuthorized { get; set; }
 
     public JobTitle? JobTitle { get; set; } = default!;
-    public JobType? JobType { get; set; } = default!;
     public JobLevel? JobLevel { get; set; } = default!;
     public JobDepartment? JobDepartment { get; set; }
     public Branch? Branch { get; set; }
@@ -55,6 +54,5 @@ public class Staff : BaseEntity
     public ICollection<MeetingActivity> Meetings { get; set; } = new List<MeetingActivity>();
     public ICollection<Attendance> Attendances { get; set; } = new List<Attendance>();
     public ICollection<Punishment> Punishments { get; set; } = new List<Punishment>();
-
-
+    public ICollection<UserFeature> Features { get; set; } = new HashSet<UserFeature>();
 }

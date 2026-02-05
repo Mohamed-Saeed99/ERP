@@ -65,7 +65,6 @@ public static class ServicesModuleDependencies
         services.AddScoped<IRestrictionTypeService, RestrictionTypeService>();
         services.AddScoped<IJobLevelService, JobLevelService>();
         services.AddScoped<IJobTitleService, JobTitleService>();
-        services.AddScoped<IJobTypeService, JobTypeService>();
         services.AddScoped<IStaffService, StaffService>();
         services.AddScoped<IAttendanceService, AttendanceService>();
         services.AddScoped<IPunishmentService, PunishmentService>();
@@ -95,6 +94,8 @@ public static class ServicesModuleDependencies
         services.AddScoped<IVacationService, VacationService>();
         services.AddScoped<IStaffSalariesService, StaffSalariesService>();
         services.AddScoped<INotificationService, NotificationService>();
+        services.AddScoped<ISettingsService, SettingsService>();
+        services.AddScoped<IInventoryCountService, InventoryCountService>();
 
         //Add Dashboard Service
         services.AddScoped<IDashboardService, DashboardService>();

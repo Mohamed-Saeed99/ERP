@@ -15,6 +15,8 @@ import { HrService } from '../../core/services/hr.service';
 import { environment } from '../../../env/environment';
 import { animate, style, transition, trigger } from '@angular/animations';
 import { NotificationsService } from '../../core/services/notification.service';
+import Swal from 'sweetalert2';
+import { AuthService } from '../../auth/auth.service';
 declare var bootstrap: any;
 
 @Component({
@@ -27,13 +29,13 @@ declare var bootstrap: any;
         style({ opacity: 0, transform: 'translateY(-10px)' }),
         animate(
           '150ms ease-out',
-          style({ opacity: 1, transform: 'translateY(0)' })
+          style({ opacity: 1, transform: 'translateY(0)' }),
         ),
       ]),
       transition(':leave', [
         animate(
           '120ms ease-in',
-          style({ opacity: 0, transform: 'translateY(-10px)' })
+          style({ opacity: 0, transform: 'translateY(-10px)' }),
         ),
       ]),
     ]),
@@ -79,7 +81,8 @@ export class LayoutComponent implements OnInit, OnDestroy {
     private router: Router,
     private menuService: MenuService,
     private hrService: HrService,
-    private notificationsService: NotificationsService
+    private notificationsService: NotificationsService,
+    private authService: AuthService,
   ) {
     this.menusList = this.menuService.getFilteredMenus();
     this.userId = sessionStorage.getItem('userId')!;
@@ -91,7 +94,7 @@ export class LayoutComponent implements OnInit, OnDestroy {
     this.RoleName = sessionStorage.getItem('role');
     this.setCurrentDate();
 
-    this.router.events.subscribe((event) => { });
+    this.router.events.subscribe((event) => {});
     this.router.events
       .pipe(filter((event) => event instanceof NavigationEnd))
       .subscribe(() => {
@@ -100,7 +103,6 @@ export class LayoutComponent implements OnInit, OnDestroy {
 
     this.setActiveMenuBasedOnRoute();
     this.initializeNotifications();
-
   }
 
   private initializeNotifications(): void {
@@ -128,7 +130,7 @@ export class LayoutComponent implements OnInit, OnDestroy {
           console.log(
             '🔵 Notifications list updated in UI:',
             list.length,
-            'items'
+            'items',
           );
           this.notifications = list;
           this.allNotifications = list;
@@ -205,6 +207,7 @@ export class LayoutComponent implements OnInit, OnDestroy {
   toggleSidebar() {
     this.isCollapsed = !this.isCollapsed;
     this.sidebarToggled.emit(this.isCollapsed);
+    console.log('isCollapsed:', this.isCollapsed);
   }
 
   setCurrentDate(): void {
@@ -327,20 +330,20 @@ export class LayoutComponent implements OnInit, OnDestroy {
   // }
 
   logout() {
-    // Swal.fire({
-    //   title: 'هل أنت متأكد؟',
-    //   icon: 'question',
-    //   showCancelButton: true,
-    //   confirmButtonColor: '#3D5DA7',
-    //   cancelButtonColor: '#ED3B93',
-    //   confirmButtonText: 'نعم',
-    //   cancelButtonText: 'لا'
-    // }).then((result) => {
-    //   if (result.isConfirmed) {
-    //     this.authService.logout();
-    //     this.router.navigate(['/login']);
-    //   }
-    // });
+    Swal.fire({
+      title: 'هل أنت متأكد؟',
+      icon: 'question',
+      showCancelButton: true,
+      confirmButtonColor: '#3D5DA7',
+      cancelButtonColor: '#ED3B93',
+      confirmButtonText: 'نعم',
+      cancelButtonText: 'لا',
+    }).then((result) => {
+      if (result.isConfirmed) {
+        this.authService.logout();
+        this.router.navigate(['/login']);
+      }
+    });
   }
 
   getImageUrl(imagePath: string): string {
@@ -353,7 +356,7 @@ export class LayoutComponent implements OnInit, OnDestroy {
 
   openAllNotifications() {
     const modal = new bootstrap.Modal(
-      document.getElementById('notificationModal')!
+      document.getElementById('notificationModal')!,
     );
     modal.show();
   }
@@ -376,5 +379,8 @@ export class LayoutComponent implements OnInit, OnDestroy {
     this.destroy$.next();
     this.destroy$.complete();
     this.notificationsService.stopConnection();
+  }
+  moveSidebar() {
+    this.sidebarToggled.emit(this.isCollapsed);
   }
 }

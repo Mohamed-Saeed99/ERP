@@ -6,18 +6,18 @@
     <div class="col-lg-3 p-4">
       <h4>هامش الربح</h4>
       <h2 class="text-success fw-bold">
-        {{ totalProfitMargin | number : "1.2-2" }}%
+        {{ totalProfitMargin | number: "1.2-2" }}%
       </h2>
     </div>
     <div class="col-lg-3 p-4">
       <h4>المصروفات</h4>
       <h2 class="text-success fw-bold">
-        {{ expensesPercentage | number : "1.1-1" }}%
+        {{ expensesPercentage | number: "1.1-1" }}%
       </h2>
     </div>
     <div class="col-lg-3 p-4">
       <h4>الرصيد النقدي الحالي</h4>
-      <h2 class="fw-bold">{{ currentCashBalance | number : "1.0-0" }} جنيه</h2>
+      <h2 class="fw-bold">{{ currentCashBalance | number: "1.0-0" }} جنيه</h2>
     </div>
 
     <div class="col-lg-3 p-4">
@@ -240,7 +240,7 @@
             </div>
 
             <span class="badge bg-primary rounded-pill px-3">
-              +{{ customer.totalBudget / 1000 | number : "1.0-0" }}K
+              +{{ customer.totalBudget / 1000 | number: "1.0-0" }}K
             </span>
           </li>
         </ul>
@@ -260,7 +260,7 @@
               'alert-warning': alert.type === 'warning',
               'alert-danger': alert.type === 'danger',
               'alert-info': alert.type === 'info',
-              'alert-success': alert.type === 'success'
+              'alert-success': alert.type === 'success',
             }"
             role="alert"
           >

@@ -1,4 +1,5 @@
 ﻿using mogaERP.Domain.Contracts.HR.Staff;
+using mogaERP.Domain.Enums.Permissions;
 using mogaERP.Domain.Interfaces.HR_Module;
 
 namespace mogaERP.API.Controllers;
@@ -80,6 +81,29 @@ public class StaffController(IStaffService staffService) : BaseApiController
     public async Task<IActionResult> DeleteStaff(int id, CancellationToken cancellationToken)
     {
         var result = await _staffService.DeleteAsync(id, cancellationToken);
+        return result.IsSuccess ? Ok(result) : BadRequest(result);
+    }
+
+    [HttpPut("users/{userId}/features")]
+    public async Task<IActionResult> AssignUserFeatures(string userId, [FromBody] IEnumerable<AppFeature> features, CancellationToken cancellationToken)
+    {
+        var result = await _staffService.AssignFeaturesAsync(userId, features, cancellationToken);
+
+        return result.IsSuccess ? Ok(result) : BadRequest(result);
+    }
+
+    [HttpGet("users")]
+    public async Task<IActionResult> GetUsersForPermissions(CancellationToken cancellationToken)
+    {
+        var result = await _staffService.GetUsersForPermissionsAsync(cancellationToken);
+
+        return result.IsSuccess ? Ok(result) : BadRequest(result);
+    }
+    [HttpGet("users/{userId}/features")]
+    public async Task<IActionResult> GetUserFeatures(string userId, CancellationToken cancellationToken)
+    {
+        var result = await _staffService.GetUserFeaturesAsync(userId, cancellationToken);
+
         return result.IsSuccess ? Ok(result) : BadRequest(result);
     }
 }

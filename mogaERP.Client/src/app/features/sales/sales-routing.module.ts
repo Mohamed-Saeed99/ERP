@@ -3,24 +3,29 @@ import { RouterModule, Routes } from '@angular/router';
 import { QuotationsComponent } from './quotations/quotations.component';
 import { ReturnsComponent } from './returns/returns.component';
 import { InvoicesComponent } from './invoices/invoices.component';
+import { SalesMainComponent } from './sales-main/sales-main.component';
 
 const routes: Routes = [
   {
+    path: '',
+    component: SalesMainComponent,
+  },
+  {
     path: 'quotations',
-    component: QuotationsComponent
+    component: QuotationsComponent,
   },
   {
     path: 'returns',
-    component: ReturnsComponent
+    component: ReturnsComponent,
   },
   {
     path: 'invoices',
-    component: InvoicesComponent
-  }
+    component: InvoicesComponent,
+  },
 ];
 
 @NgModule({
   imports: [RouterModule.forChild(routes)],
-  exports: [RouterModule]
+  exports: [RouterModule],
 })
-export class SalesRoutingModule { }
+export class SalesRoutingModule {}

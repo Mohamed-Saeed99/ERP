@@ -32,6 +32,12 @@ public class CompanyPerformanceResponse
     public List<string> PerformanceInsights { get; set; } = new();
 }
 
+public class MonthlyRevenueExpense
+{
+    public decimal Revenue { get; set; }
+    public decimal Expenses { get; set; }
+}
+
 public class FinancialSummaryDto
 {
     public string Period { get; set; }

@@ -20,4 +20,7 @@ public enum MaterialIssueType
 
     [EnumMember(Value = "تصنيع")]
     Manufacturing,
+
+    [EnumMember(Value = "عجز جرد")]
+    ShortageFromStockCount,
 }

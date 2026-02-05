@@ -8,13 +8,17 @@ import { ExchangeRequestComponent } from './exchange-request/exchange-request.co
 import { ExchangePermissionsComponent } from './exchange-permissions/exchange-permissions.component';
 import { TableUtilityComponent } from "../../shared/table-utility/table-utility.component";
 import { TableFilterComponent } from "../../shared/table-filter/table-filter.component";
+import { InventoryMainComponent } from './inventory-main/inventory-main.component';
+import { StockCountComponent } from './stock-count/stock-count.component';
 
 
 @NgModule({
   declarations: [
     ReciptPermissionsComponent,
     ExchangeRequestComponent,
-    ExchangePermissionsComponent
+    ExchangePermissionsComponent,
+    InventoryMainComponent,
+    StockCountComponent
   ],
   imports: [
     CommonModule,

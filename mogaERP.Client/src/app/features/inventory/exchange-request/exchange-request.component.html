@@ -135,7 +135,7 @@
                       </button>
                     </li>
                     <hr class="m-0" />
-                    <li *ngIf="!order.isDeleted">
+                    <li *ngIf="!order.isDeleted && role == 'Manager'">
                       <button
                         class="dropdown-item"
                         [disabled]="userRole === 'Employee'"
@@ -145,7 +145,7 @@
                       </button>
                     </li>
                     <hr class="m-0" />
-                    <li *ngIf="!order.isDeleted">
+                    <li *ngIf="!order.isDeleted && role == 'Manager'">
                       <button
                         class="dropdown-item custom-danger"
                         [disabled]="userRole === 'Employee'"

@@ -20,7 +20,7 @@ export class AddEmployeeComponent {
   //
   jobDepartments: any;
   jobTitles: any;
-  jobTypes: any;
+  // jobTypes: any;
   jobLevels: any;
   branches: any;
   filteredJobTitles: any;
@@ -32,7 +32,7 @@ export class AddEmployeeComponent {
     private hrService: HrService,
     private messageService: MessageService,
     private router: Router,
-    public route: ActivatedRoute
+    public route: ActivatedRoute,
   ) {
     this.route.queryParams.subscribe((params) => {
       const employeeId = params['id'];
@@ -82,17 +82,19 @@ export class AddEmployeeComponent {
       JobDepartmentId: ['', Validators.required],
       Role: ['', Validators.required],
       JobTitleId: [{ value: '', disabled: true }, Validators.required],
-      JobTypeId: ['', Validators.required],
+      JobType: ['', Validators.required],
       hireDate: ['', Validators.required],
       //
       isAuthorized: [null, Validators.required],
       userName: [''],
-      password: ['', [
-        Validators.required,
-        Validators.minLength(8),
-        passwordComplexityValidator
-      ]],
-
+      password: [
+        '',
+        [
+          Validators.required,
+          Validators.minLength(8),
+          passwordComplexityValidator,
+        ],
+      ],
     });
 
     this.employeeForm
@@ -152,7 +154,7 @@ export class AddEmployeeComponent {
         jobTitleControl?.setValue('');
         if (value) {
           this.filteredJobTitles = this.jobTitles.filter(
-            (title: any) => title.jobDepartmentId === parseInt(value)
+            (title: any) => title.jobDepartmentId === parseInt(value),
           );
           jobTitleControl?.enable();
         } else {
@@ -161,26 +163,26 @@ export class AddEmployeeComponent {
         }
       });
     this.loadStaffData();
-    this.employeeForm.get('isAuthorized')?.valueChanges.subscribe((authorized) => {
-      const passwordControl = this.employeeForm.get('password');
-      if (!passwordControl) return;
+    this.employeeForm
+      .get('isAuthorized')
+      ?.valueChanges.subscribe((authorized) => {
+        const passwordControl = this.employeeForm.get('password');
+        if (!passwordControl) return;
 
-      if (authorized) {
-        passwordControl.setValidators([
-          Validators.required,
-          Validators.minLength(8),
-          passwordComplexityValidator
-        ]);
-      } else {
-        passwordControl.clearValidators();
-        passwordControl.reset();
-      }
-      passwordControl.updateValueAndValidity({ emitEvent: false });
-      passwordControl.markAsTouched();
-      passwordControl.markAsDirty();
-    });
-
-
+        if (authorized) {
+          passwordControl.setValidators([
+            Validators.required,
+            Validators.minLength(8),
+            passwordComplexityValidator,
+          ]);
+        } else {
+          passwordControl.clearValidators();
+          passwordControl.reset();
+        }
+        passwordControl.updateValueAndValidity({ emitEvent: false });
+        passwordControl.markAsTouched();
+        passwordControl.markAsDirty();
+      });
   }
 
   onAvatarSelected(event: any) {
@@ -360,13 +362,13 @@ export class AddEmployeeComponent {
     forkJoin({
       jobDepartments: this.hrService.getDepartments(''),
       jobTitles: this.hrService.getTitles(''),
-      jobTypes: this.hrService.getTypes(''),
+      // jobTypes: this.hrService.getTypes(''),
       jobLevels: this.hrService.getLevels(''),
       // branches: this.hrService.GetBranches()
     }).subscribe({
       next: (data: any) => {
         this.jobDepartments = data.jobDepartments.result;
-        this.jobTypes = data.jobTypes.result;
+        // this.jobTypes = data.jobTypes.result;
         this.jobTitles = data.jobTitles.result;
         this.jobLevels = data.jobLevels.result;
         // this.branches = data.branches.results;
@@ -411,7 +413,7 @@ export class AddEmployeeComponent {
           hireDate: this.employeeData.hireDate,
           JobDepartmentId: this.employeeData.jobDepartmentId,
           Role: this.employeeData.Role,
-          JobTypeId: this.employeeData.jobTypeId,
+          JobType: this.employeeData.JobType,
           //
           basicSalary: this.employeeData.basicSalary ?? 0,
           tax: this.employeeData.tax ?? 0,
@@ -451,7 +453,7 @@ export class AddEmployeeComponent {
       return;
     }
     this.filteredJobTitles = this.jobTitles.filter(
-      (x: any) => x.jobDepartmentId === deptId
+      (x: any) => x.jobDepartmentId === deptId,
     );
 
     if (this.filteredJobTitles.length > 0) {
@@ -460,5 +462,4 @@ export class AddEmployeeComponent {
       this.employeeForm.get('JobTitleId')?.disable();
     }
   }
-
 }

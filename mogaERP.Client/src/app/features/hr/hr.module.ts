@@ -15,6 +15,7 @@ import { VacationComponent } from './vacation/vacation.component';
 import { PunishmentComponent } from './punishment/punishment.component';
 import { AttendanceComponent } from './attendance/attendance.component';
 import { MessageService } from 'primeng/api';
+import { HrMainComponent } from './hr-main/hr-main.component';
 
 
 @NgModule({
@@ -27,7 +28,8 @@ import { MessageService } from 'primeng/api';
     AddEmployeeComponent,
     VacationComponent,
     PunishmentComponent,
-    AttendanceComponent
+    AttendanceComponent,
+    HrMainComponent
   ],
   imports: [
     CommonModule,

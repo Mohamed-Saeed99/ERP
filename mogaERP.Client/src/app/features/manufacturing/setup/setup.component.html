@@ -93,20 +93,18 @@
                       </button>
                     </li>
                     <hr class="m-0" />
-                    <li>
+                    <li *ngIf="role == 'Manager'">
                       <button
                         class="dropdown-item"
-                        [disabled]="userRole === 'Employee'"
                         (click)="editProduct(product.id)"
                       >
                         تعديل
                       </button>
                     </li>
                     <hr class="m-0" />
-                    <li>
+                    <li *ngIf="role == 'Manager'">
                       <button
                         class="dropdown-item custom-danger"
-                        [disabled]="userRole === 'Employee'"
                         (click)="deleteProduct(product.id)"
                       >
                         حذف

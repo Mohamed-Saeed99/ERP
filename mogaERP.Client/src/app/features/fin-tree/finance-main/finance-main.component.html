@@ -1,0 +1,92 @@
+<main id="main" @fadeIn>
+  <div class="container-fluid">
+    <div class="row g-4">
+      <div class="col-lg-12" *ngIf="auth.hasFeature('TreasuryIndex')">
+        <div class="dashboard-card" routerLink="/fin-tree/treasury">
+          <div class="icon bg-primary">
+            <i class="fa-solid fa-cash-register"></i>
+          </div>
+
+          <div class="content">
+            <h5>حركة الخزينة</h5>
+            <p>متابعة حركة النقدية اليومية داخل الخزينة</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="col-lg-12" *ngIf="auth.hasFeature('AddNotice')">
+        <div
+          class="dashboard-card"
+          routerLink="/fin-tree/bank-actions/addition-notifications"
+        >
+          <div class="icon bg-success">
+            <i class="fa-solid fa-circle-plus"></i>
+          </div>
+
+          <div class="content">
+            <h5>إشعار إضافة</h5>
+            <p>تسجيل الإضافات النقدية على البنك</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="col-lg-12" *ngIf="auth.hasFeature('DeductNotice')">
+        <div
+          class="dashboard-card"
+          routerLink="/fin-tree/bank-actions/debit-notifications"
+        >
+          <div class="icon bg-danger">
+            <i class="fa-solid fa-circle-minus"></i>
+          </div>
+
+          <div class="content">
+            <h5>إشعار خصم</h5>
+            <p>تسجيل الخصومات النقدية من البنك</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="col-lg-12" *ngIf="auth.hasFeature('JournalEntries')">
+        <div class="dashboard-card" routerLink="/fin-tree/daily-entries">
+          <div class="icon bg-warning">
+            <i class="fa-solid fa-book"></i>
+          </div>
+
+          <div class="content">
+            <h5>قيود اليومية</h5>
+            <p>إدارة وتسجيل القيود المحاسبية اليومية</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- <div class="col-lg-12">
+        <div class="dashboard-card" routerLink="/finance-managment/payroll">
+          <div class="icon bg-info">
+            <i class="fa-solid fa-money-check-dollar"></i>
+          </div>
+
+          <div class="content">
+            <h5>رواتب الموظفين</h5>
+            <p>احتساب وصرف رواتب الموظفين شهريًا</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="col-lg-12">
+        <div
+          class="dashboard-card"
+          routerLink="/finance-managment/employee-advances"
+        >
+          <div class="icon bg-secondary">
+            <i class="fa-solid fa-hand-holding-dollar"></i>
+          </div>
+
+          <div class="content">
+            <h5>سلف الموظفين</h5>
+            <p>إدارة سلف الموظفين وجدولة الخصم منها</p>
+          </div>
+        </div>
+      </div> -->
+    </div>
+  </div>
+</main>

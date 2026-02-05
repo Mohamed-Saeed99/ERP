@@ -1,0 +1,89 @@
+<main id="main" @fadeIn>
+  <div class="container-fluid">
+    <div class="row g-4">
+      <!-- الموظفين -->
+      <div class="col-lg-6" *ngIf="auth.hasFeature('StaffList')">
+        <div class="dashboard-card" routerLink="/hr/employees">
+          <div class="icon bg-primary">
+            <i class="fa-solid fa-users"></i>
+          </div>
+
+          <div class="content">
+            <h5>الموظفين</h5>
+            <p>إدارة بيانات الموظفين والملفات الوظيفية</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- الأقسام -->
+      <div class="col-lg-6" *ngIf="auth.hasFeature('DepartmentAdmin')">
+        <div class="dashboard-card" routerLink="/hr/departments">
+          <div class="icon bg-warning">
+            <i class="fa-solid fa-building"></i>
+          </div>
+
+          <div class="content">
+            <h5>الأقسام</h5>
+            <p>تنظيم الأقسام وربط الموظفين بها</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- الوظائف -->
+      <div class="col-lg-6" *ngIf="auth.hasFeature('JobManagement')">
+        <div class="dashboard-card" routerLink="/hr/job-management">
+          <div class="icon bg-secondary">
+            <i class="fa-solid fa-briefcase"></i>
+          </div>
+
+          <div class="content">
+            <h5>الوظائف</h5>
+            <p>إدارة الوظائف الشاغرة والمعتمدة</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- الإجازات -->
+      <div class="col-lg-6" *ngIf="auth.hasFeature('Vacations')">
+        <div class="dashboard-card" routerLink="/hr/vacation">
+          <div class="icon bg-success">
+            <i class="fa-solid fa-calendar-days"></i>
+          </div>
+
+          <div class="content">
+            <h5>الإجازات</h5>
+            <p>إدارة طلبات الإجازات واعتمادها</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- الجزاءات -->
+      <div class="col-lg-6" *ngIf="auth.hasFeature('Penalties')">
+        <div class="dashboard-card" routerLink="/hr/punishment">
+          <div class="icon bg-danger">
+            <i class="fa-solid fa-gavel"></i>
+          </div>
+
+          <div class="content">
+            <h5>الجزاءات</h5>
+            <p>تسجيل الجزاءات والتنبيهات الإدارية</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- الحضور والانصراف -->
+      <div class="col-lg-6" *ngIf="auth.hasFeature('Attendance')">
+        <div class="dashboard-card" routerLink="/hr/attendance">
+          <div class="icon bg-primary">
+            <i class="fa-solid fa-clock"></i>
+          </div>
+
+          <div class="content">
+            <h5>الحضور والانصراف</h5>
+            <p>متابعة حضور وانصراف الموظفين اليومية</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</main>

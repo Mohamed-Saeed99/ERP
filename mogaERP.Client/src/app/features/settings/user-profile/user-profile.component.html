@@ -40,6 +40,13 @@
             <span class="slider"></span>
           </label>
         </div>
+
+        <div
+          class="logout d-flex align-items-center justify-content-center px-4 custom-danger"
+          (click)="logout()"
+        >
+          <i class="fa fa-sign-out-alt ms-auto"></i>
+        </div>
         <hr />
         <h4>معلومات الاتصال</h4>
         <p>
@@ -54,7 +61,7 @@
         <h4>معلومات اساسية</h4>
         <p>
           <span class="fw-bold">تاريخ الميلاد</span> :
-          {{ userData?.birthDate | date : "dd-MM-yyyy" }}
+          {{ userData?.birthDate | date: "dd-MM-yyyy" }}
         </p>
         <p>
           <span class="fw-bold">النوع</span> : {{ getGender(userData?.gender) }}
@@ -69,7 +76,7 @@
         </p>
         <p>
           <span class="fw-bold">تاريخ التعيين</span> :
-          {{ userData?.hireDate | date : "dd-MM-yyyy" }}
+          {{ userData?.hireDate | date: "dd-MM-yyyy" }}
         </p>
       </div>
     </div>

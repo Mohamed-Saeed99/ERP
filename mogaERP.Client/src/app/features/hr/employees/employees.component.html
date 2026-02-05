@@ -226,14 +226,18 @@
             </div>
             <div class="col-lg-3">
               <strong>تاريخ التعيين:</strong>
-              <span>{{ selectedEmployee?.hireDate || "---" }}</span>
+              <span>{{ selectedEmployee?.hireDate | date: "dd-MM-yyyy" }}</span>
             </div>
-            <div class="col-lg-3">
+            <!-- <div class="col-lg-3">
+              <strong>التصنيف الوظيفي:</strong>
+              <span>{{ selectedEmployee?.role }}</span>
+            </div> -->
+            <!-- <div class="col-lg-3">
               <strong>الحالة:</strong>
               <span>
                 {{ getArabicStatus(selectedEmployee?.status) || "---" }}
               </span>
-            </div>
+            </div> -->
             <!-- <div class="col-lg-3" *ngIf="selectedEmployee?.branchName">
                           <strong>الفرع:</strong> <span>{{ selectedEmployee?.branchName || '---' }}</span>
                         </div> -->

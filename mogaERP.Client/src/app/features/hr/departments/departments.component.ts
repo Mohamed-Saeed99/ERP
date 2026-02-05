@@ -53,10 +53,11 @@ export class DepartmentsComponent implements OnInit {
   constructor(
     private fb: FormBuilder,
     private hrService: HrService,
-    private messageService: MessageService
+    private messageService: MessageService,
   ) {
     this.addDepartmentForm = this.fb.group({
       name: ['', Validators.required],
+      systemDepartment: ['', Validators.required],
       status: ['Active', Validators.required],
       description: ['', Validators.required],
     });
@@ -81,15 +82,15 @@ export class DepartmentsComponent implements OnInit {
             new Set(
               this.departments
                 .map((t: { name: any }) => t?.name)
-                .filter(Boolean)
-            )
+                .filter(Boolean),
+            ),
           );
           const statuses = Array.from(
             new Set(
               this.departments
                 .map((t: { status: any }) => t?.status)
-                .filter(Boolean)
-            )
+                .filter(Boolean),
+            ),
           );
           this.filtersConfig = [
             {
@@ -137,38 +138,42 @@ export class DepartmentsComponent implements OnInit {
     this.addDepartmentForm.markAsUntouched();
 
     if (this.isEditMode && this.currentDepartmentId !== null) {
-      this.hrService.updateDepartment(this.currentDepartmentId, formData).subscribe({
-        next: (data: any) => {
-          console.log(data);
-          this.loadDepartments();
-          // this.addDepartmentForm.reset();
-          this.addDepartmentForm.get('name')?.setValue('');
-          this.addDepartmentForm.get('description')?.setValue('');
-          this.isEditMode = false;
-          this.currentDepartmentId = null;
-          this.messageService.add({
-            severity: 'success',
-            summary: 'تم التعديل بنجاح',
-            detail: 'تم تعديل القسم بنجاح',
-          });
-          this.addDepartmentForm.reset();
-          this.addDepartmentForm.markAsPristine();
-          this.addDepartmentForm.markAsUntouched();
-          this.isEditMode = false;
-          this.currentDepartmentId = null;
-          setTimeout(() => {
-            const modalElement = document.getElementById('addDepartmentModal');
-            if (modalElement) {
-              const modalInstance = bootstrap.Modal.getInstance(modalElement);
-              modalInstance?.hide();
-            }
-            this.resetFormOnClose();
-          }, 1000);
-        },
-        error: (err) => {
-          console.error('فشل التعديل:', err);
-        }
-      });
+      this.hrService
+        .updateDepartment(this.currentDepartmentId, formData)
+        .subscribe({
+          next: (data: any) => {
+            console.log(data);
+            this.loadDepartments();
+            // this.addDepartmentForm.reset();
+            this.addDepartmentForm.get('name')?.setValue('');
+            this.addDepartmentForm.get('description')?.setValue('');
+            this.addDepartmentForm.get('systemDepartment')?.setValue('');
+            this.isEditMode = false;
+            this.currentDepartmentId = null;
+            this.messageService.add({
+              severity: 'success',
+              summary: 'تم التعديل بنجاح',
+              detail: 'تم تعديل القسم بنجاح',
+            });
+            this.addDepartmentForm.reset();
+            this.addDepartmentForm.markAsPristine();
+            this.addDepartmentForm.markAsUntouched();
+            this.isEditMode = false;
+            this.currentDepartmentId = null;
+            setTimeout(() => {
+              const modalElement =
+                document.getElementById('addDepartmentModal');
+              if (modalElement) {
+                const modalInstance = bootstrap.Modal.getInstance(modalElement);
+                modalInstance?.hide();
+              }
+              this.resetFormOnClose();
+            }, 1000);
+          },
+          error: (err) => {
+            console.error('فشل التعديل:', err);
+          },
+        });
     } else {
       this.hrService.addDepartment(formData).subscribe({
         next: (res: any) => {
@@ -177,6 +182,7 @@ export class DepartmentsComponent implements OnInit {
           // this.addDepartmentForm.reset();
           this.addDepartmentForm.get('name')?.setValue('');
           this.addDepartmentForm.get('description')?.setValue('');
+          this.addDepartmentForm.get('systemDepartment')?.setValue('');
           if (res.isSuccess == true) {
             this.messageService.add({
               severity: 'success',
@@ -208,9 +214,15 @@ export class DepartmentsComponent implements OnInit {
         // this.addDepartmentForm.reset();
         this.addDepartmentForm.get('name')?.setValue('');
         this.addDepartmentForm.get('description')?.setValue('');
+        this.addDepartmentForm.get('systemDepartment')?.setValue('');
         let statusValue = this.dep.status === 'Active' ? 'Active' : 'Inactive';
 
-        console.log('typeof status:', typeof this.dep.status, 'value:', this.dep.status);
+        console.log(
+          'typeof status:',
+          typeof this.dep.status,
+          'value:',
+          this.dep.status,
+        );
 
         this.addDepartmentForm.patchValue({
           name: this.dep.name,
@@ -221,7 +233,7 @@ export class DepartmentsComponent implements OnInit {
         console.log('typeof statusValue:', typeof statusValue);
         console.log('statusValue set to:', statusValue);
         const modal = new bootstrap.Modal(
-          document.getElementById('addDepartmentModal')!
+          document.getElementById('addDepartmentModal')!,
         );
         modal.show();
       },
@@ -332,14 +344,13 @@ export class DepartmentsComponent implements OnInit {
     this.addDepartmentForm.reset({
       name: '',
       status: 'Active',
-      description: ''
+      description: '',
     });
     this.addDepartmentForm.markAsPristine();
     this.addDepartmentForm.markAsUntouched();
     this.isEditMode = false;
     this.currentDepartmentId = null;
   }
-
 
   //filter
 
@@ -360,5 +371,4 @@ export class DepartmentsComponent implements OnInit {
   toggleFilter() {
     this.isFilterOpen = !this.isFilterOpen;
   }
-
 }

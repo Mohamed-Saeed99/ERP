@@ -1,0 +1,215 @@
+<main id="main" @fadeIn>
+  <div class="container-fluid">
+    <div class="row g-4">
+      <!-- العملاء -->
+      <div class="col-lg-6" *ngIf="auth.hasFeature('Customers')">
+        <div class="dashboard-card" routerLink="/system-settings/customers">
+          <div class="icon bg-primary">
+            <i class="fa-solid fa-users"></i>
+          </div>
+          <div class="content">
+            <h5>العملاء</h5>
+            <p>إدارة بيانات العملاء</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- الموردين -->
+      <div class="col-lg-6" *ngIf="auth.hasFeature('Providers')">
+        <div class="dashboard-card" routerLink="/system-settings/providers">
+          <div class="icon bg-success">
+            <i class="fa-solid fa-truck"></i>
+          </div>
+          <div class="content">
+            <h5>الموردين</h5>
+            <p>إدارة بيانات الموردين</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- ===================== -->
+      <!-- إعدادات المخازن -->
+      <!-- ===================== -->
+
+      <div class="col-lg-6" *ngIf="auth.hasFeature('MainGroups')">
+        <div
+          class="dashboard-card"
+          routerLink="/system-settings/stores-settings/main-groups"
+        >
+          <div class="icon bg-primary">
+            <i class="fa-solid fa-folder-tree"></i>
+          </div>
+          <div class="content">
+            <h5>المجموعات الرئيسية</h5>
+            <p>تصنيف المجموعات الرئيسية</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="col-lg-6" *ngIf="auth.hasFeature('ItemGroups')">
+        <div
+          class="dashboard-card"
+          routerLink="/system-settings/stores-settings/items-groups"
+        >
+          <div class="icon bg-success">
+            <i class="fa-solid fa-layer-group"></i>
+          </div>
+          <div class="content">
+            <h5>مجموعات الأصناف</h5>
+            <p>تصنيف الأصناف</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="col-lg-6" *ngIf="auth.hasFeature('Units')">
+        <div
+          class="dashboard-card"
+          routerLink="/system-settings/stores-settings/item-units"
+        >
+          <div class="icon bg-warning">
+            <i class="fa-solid fa-ruler-combined"></i>
+          </div>
+          <div class="content">
+            <h5>وحدات القياس</h5>
+            <p>تعريف وحدات القياس</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="col-lg-6" *ngIf="auth.hasFeature('Items')">
+        <div
+          class="dashboard-card"
+          routerLink="/system-settings/stores-settings/items"
+        >
+          <div class="icon bg-info">
+            <i class="fa-solid fa-boxes-stacked"></i>
+          </div>
+          <div class="content">
+            <h5>الأصناف</h5>
+            <p>إدارة الأصناف</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="col-lg-6" *ngIf="auth.hasFeature('Stores')">
+        <div
+          class="dashboard-card"
+          routerLink="/system-settings/stores-settings/stores"
+        >
+          <div class="icon bg-primary">
+            <i class="fa-solid fa-store"></i>
+          </div>
+          <div class="content">
+            <h5>المخازن</h5>
+            <p>إدارة المخازن</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="col-lg-6" *ngIf="auth.hasFeature('StoreTypes')">
+        <div
+          class="dashboard-card"
+          routerLink="/system-settings/stores-settings/stores-types"
+        >
+          <div class="icon bg-secondary">
+            <i class="fa-solid fa-warehouse"></i>
+          </div>
+          <div class="content">
+            <h5>أنواع المخازن</h5>
+            <p>تعريف أنواع المخازن</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- ===================== -->
+      <!-- الإعدادات المالية -->
+      <!-- ===================== -->
+
+      <div class="col-lg-6" *ngIf="auth.hasFeature('AccountTree')">
+        <div
+          class="dashboard-card"
+          routerLink="/system-settings/finance-settings/financial-tree"
+        >
+          <div class="icon bg-success">
+            <i class="fa-solid fa-diagram-project"></i>
+          </div>
+          <div class="content">
+            <h5>شجرة الحسابات</h5>
+            <p>إدارة الحسابات المالية</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="col-lg-6" *ngIf="auth.hasFeature('Treasuries')">
+        <div
+          class="dashboard-card"
+          routerLink="/system-settings/finance-settings/treasuries"
+        >
+          <div class="icon bg-warning">
+            <i class="fa-solid fa-vault"></i>
+          </div>
+          <div class="content">
+            <h5>الخزائن</h5>
+            <p>تعريف الخزائن</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="col-lg-6" *ngIf="auth.hasFeature('Banks')">
+        <div
+          class="dashboard-card"
+          routerLink="/system-settings/finance-settings/banks"
+        >
+          <div class="icon bg-primary">
+            <i class="fa-solid fa-building-columns"></i>
+          </div>
+          <div class="content">
+            <h5>البنوك</h5>
+            <p>إدارة الحسابات البنكية</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="col-lg-6" *ngIf="auth.hasFeature('FiscalYears')">
+        <div
+          class="dashboard-card"
+          routerLink="/system-settings/finance-settings/financial-year"
+        >
+          <div class="icon bg-danger">
+            <i class="fa-solid fa-calendar"></i>
+          </div>
+          <div class="content">
+            <h5>السنة المالية</h5>
+            <p>تعريف السنوات المالية</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="col-lg-6" *ngIf="auth.hasFeature('CostCenters')">
+        <div
+          class="dashboard-card"
+          routerLink="/system-settings/finance-settings/cost-center"
+        >
+          <div class="icon bg-secondary">
+            <i class="fa-solid fa-bullseye"></i>
+          </div>
+          <div class="content">
+            <h5>مراكز التكلفة</h5>
+            <p>إدارة مراكز التكلفة</p>
+          </div>
+        </div>
+      </div>
+      <div class="col-lg-6" *ngIf="auth.hasFeature('Permissions')">
+        <div class="dashboard-card" routerLink="/system-settings/permissions">
+          <div class="icon bg-dark">
+            <i class="fa-solid fa-user-shield"></i>
+          </div>
+          <div class="content">
+            <h5>الصلاحيات</h5>
+            <p>إدارة الصلاحيات</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</main>

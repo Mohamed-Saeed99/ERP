@@ -9,12 +9,12 @@ public enum ReceiptType
     [EnumMember(Value = "استلام من مخزن اخر")]
     StoreTransfer,
 
-    [EnumMember(Value = "زيادة جرد")]
-    InventoryIncrease,
-
     [EnumMember(Value = "مرتجع مبيعات")]
     SalesReturn,
 
     [EnumMember(Value = "تصنيع")]
-    Manufacturing
+    Manufacturing,
+
+    [EnumMember(Value = "زيادة جرد")]
+    SurplusFromStockCount,
 }

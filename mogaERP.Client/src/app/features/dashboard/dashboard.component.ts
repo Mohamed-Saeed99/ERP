@@ -89,8 +89,13 @@ export class DashboardComponent {
     { name: 'تطبيق XYZ', status: 'جاري' },
     { name: 'حملة تسويق 2025', status: 'مكتمل' },
   ];
+  get textColor(): string {
+    return getComputedStyle(document.documentElement)
+      .getPropertyValue('--text-color-2')
+      .trim();
+  }
 
-  constructor(private dashboardService: DashboardService) { }
+  constructor(private dashboardService: DashboardService) {}
   ngOnInit(): void {
     this.loadExpenseBreakdown();
     this.loadRevenueDetails();
@@ -104,7 +109,7 @@ export class DashboardComponent {
     this.updateRevenueToExpenseRatio();
     this.loadRevenueDetails();
     this.loadCashFlowData();
-    this.loadTotalProfitMargin()
+    this.loadTotalProfitMargin();
     this.loadManufacturingOrdersCount();
     this.loadCustomersCount();
     this.loadClientsGrowth();
@@ -235,23 +240,47 @@ export class DashboardComponent {
       },
       title: {
         text: 'تحليل التدفق النقدي',
-        style: { color: 'var(--text-color-2)', fontSize: '22px', fontWeight: 'bold' },
+        style: {
+          color: 'var(--text-color-2)',
+          fontSize: '22px',
+          fontWeight: 'bold',
+        },
       },
       xAxis: {
         categories: months,
-        labels: { style: { color: '#ccc', fontSize: '13px' } },
+        labels: { style: { color: this.textColor, fontSize: '13px' } },
       },
       yAxis: {
-        title: { text: 'القيمة (بالألف)', style: { color: '#999' } },
-        labels: { style: { color: '#ccc', fontSize: '12px' } },
+        title: { text: 'القيمة (بالألف)', style: { color: this.textColor } },
+        labels: { style: { color: this.textColor, fontSize: '12px' } },
       },
-      tooltip: { shared: true, backgroundColor: '#1E1E2D', borderRadius: 10, style: { color: '#fff', fontSize: '13px' } },
-      plotOptions: { areaspline: { fillOpacity: 0.4, marker: { radius: 4 }, lineWidth: 2 } },
+      tooltip: {
+        shared: true,
+        backgroundColor: 'white',
+        borderRadius: 10,
+      },
+      plotOptions: {
+        areaspline: { fillOpacity: 0.4, marker: { radius: 4 }, lineWidth: 2 },
+      },
       series: [
-        { name: 'الإيرادات', data: incomes, type: 'areaspline', color: primaryColor },
-        { name: 'المصروفات', data: expenses.map(e => Math.abs(e)), type: 'areaspline', color: secondaryColor },
+        {
+          name: 'الإيرادات',
+          data: incomes,
+          type: 'areaspline',
+          color: primaryColor,
+        },
+        {
+          name: 'المصروفات',
+          data: expenses.map((e) => Math.abs(e)),
+          type: 'areaspline',
+          color: secondaryColor,
+        },
       ],
-      legend: { align: 'center', verticalAlign: 'bottom', itemStyle: { color: '#ddd', fontSize: '13px' } },
+      legend: {
+        align: 'center',
+        verticalAlign: 'bottom',
+        itemStyle: { color: this.textColor, fontSize: '13px' },
+      },
       credits: { enabled: false },
     });
   }
@@ -280,10 +309,10 @@ export class DashboardComponent {
       },
       tooltip: {
         pointFormat: '<b>{point.percentage:.1f}%</b> ({point.y} ألف جنيه)',
-        backgroundColor: '#1E1E2D',
+        backgroundColor: 'white',
         borderColor: secondColor,
         borderRadius: 10,
-        style: { color: '#fff', fontSize: '13px' },
+        style: { color: this.textColor, fontSize: '13px' },
       },
       plotOptions: {
         pie: {
@@ -295,14 +324,19 @@ export class DashboardComponent {
       legend: {
         align: 'center',
         verticalAlign: 'bottom',
-        itemStyle: { color: '#ccc', fontSize: '13px' },
+        itemStyle: { color: this.textColor, fontSize: '13px' },
       },
       series: [
         {
           name: 'النسبة من المصروفات',
           type: 'pie',
           colors: [
-            mainColor, secondColor, '#4B7BEC', '#A3A1FB', '#FDD835', '#F76C6C',
+            mainColor,
+            secondColor,
+            '#4B7BEC',
+            '#A3A1FB',
+            '#FDD835',
+            '#F76C6C',
           ],
           data: categories.map((name, i) => ({
             name,
@@ -313,8 +347,6 @@ export class DashboardComponent {
       credits: { enabled: false },
     });
   }
-
-
 
   // renderExpensesByTypeChart() {
   //   this.expensesByTypeChart = new Chart({
@@ -359,12 +391,12 @@ export class DashboardComponent {
   // } revenuesByDeptChart
 
   loadRevenueDetails() {
-    this.dashboardService.getRevenueDetails().subscribe(res => {
+    this.dashboardService.getRevenueDetails().subscribe((res) => {
       if (res && res.result?.accounts?.length) {
         console.log('Revenue Details:', res);
         this.renderRevenueBreakdownChart(
-          res.result.accounts.map((a: { accountName: any; }) => a.accountName),
-          res.result.accounts.map((a: { total: any; }) => a.total)
+          res.result.accounts.map((a: { accountName: any }) => a.accountName),
+          res.result.accounts.map((a: { total: any }) => a.total),
         );
       }
     });
@@ -379,43 +411,69 @@ export class DashboardComponent {
       .trim();
 
     this.revenueBreakdownChart = new Chart({
-      chart: { type: 'pie', backgroundColor: 'transparent', style: { fontFamily: 'Tajawal' } },
-      title: { text: 'تفاصيل الإيرادات', style: { color: 'var(--text-color-2)', fontSize: '22px', fontWeight: 'bold' } },
+      chart: {
+        type: 'pie',
+        backgroundColor: 'transparent',
+        style: { fontFamily: 'Tajawal' },
+      },
+      title: {
+        text: 'تفاصيل الإيرادات',
+        style: {
+          color: 'var(--text-color-2)',
+          fontSize: '22px',
+          fontWeight: 'bold',
+        },
+      },
       tooltip: {
         pointFormat: '<b>{point.percentage:.1f}%</b> ({point.y} جنيه)',
-        backgroundColor: '#1E1E2D',
+        backgroundColor: 'white',
         borderColor: secondColor,
         borderRadius: 10,
-        style: { color: '#fff', fontSize: '13px' },
+        style: { color: this.textColor, fontSize: '13px' },
       },
       plotOptions: {
         pie: {
           allowPointSelect: true,
           cursor: 'pointer',
           innerSize: '60%',
-          dataLabels: { enabled: true, format: '<b>{point.name}</b><br>{point.percentage:.1f} %', distance: 20, style: { color: '#ddd', fontSize: '13px' } },
+          dataLabels: {
+            enabled: true,
+            format: '<b>{point.name}</b><br>{point.percentage:.1f} %',
+            distance: 20,
+            style: { color: this.textColor, fontSize: '13px' },
+          },
           borderWidth: 0,
           showInLegend: true,
         },
       },
-      legend: { align: 'center', verticalAlign: 'bottom', itemStyle: { color: '#ccc', fontSize: '13px' } },
-      series: [{
-        name: 'النسبة من الإيرادات',
-        type: 'pie',
-        colors: [mainColor, secondColor, '#4B7BEC', '#A3A1FB', '#FDD835', '#F76C6C'],
-        data: categories.map((name, i) => ({
-          name,
-          y: Math.abs(data[i]),
-          color: data[i] < 0 ? '#F76C6C' : mainColor
-        }))
-
-      }],
+      legend: {
+        align: 'center',
+        verticalAlign: 'bottom',
+        itemStyle: { color: this.textColor, fontSize: '13px' },
+      },
+      series: [
+        {
+          name: 'النسبة من الإيرادات',
+          type: 'pie',
+          colors: [
+            mainColor,
+            secondColor,
+            '#4B7BEC',
+            '#A3A1FB',
+            '#FDD835',
+            '#F76C6C',
+          ],
+          data: categories.map((name, i) => ({
+            name,
+            y: Math.abs(data[i]),
+            color: data[i] < 0 ? '#F76C6C' : mainColor,
+          })),
+        },
+      ],
 
       credits: { enabled: false },
     });
   }
-
-
 
   renderClientGrowthChart() {
     this.clientGrowthChart = new Chart({
@@ -451,15 +509,15 @@ export class DashboardComponent {
           'ديسمبر',
         ],
         tickmarkPlacement: 'on',
-        labels: { style: { color: '#ccc', fontSize: '13px' } },
+        labels: { style: { color: this.textColor, fontSize: '13px' } },
       },
       yAxis: {
         title: {
           text: 'عدد العملاء',
 
-          style: { color: '#999' },
+          style: { color: this.textColor },
         },
-        labels: { style: { color: '#ccc', fontSize: '12px' } },
+        labels: { style: { color: this.textColor, fontSize: '12px' } },
       },
       tooltip: {
         shared: true,
@@ -484,9 +542,9 @@ export class DashboardComponent {
       ],
       legend: {
         itemStyle: {
-          color: '#ccc',
-          fontSize: '13px'
-        }
+          color: this.textColor,
+          fontSize: '13px',
+        },
       },
       credits: { enabled: false },
     });
@@ -495,7 +553,9 @@ export class DashboardComponent {
     this.dashboardService.getMonthlyCashFlow().subscribe({
       next: (cashFlow: any) => {
         const months = cashFlow.months;
-        const monthlyProfits = cashFlow.incomes.map((inc: number, i: number) => inc - cashFlow.expenses[i]);
+        const monthlyProfits = cashFlow.incomes.map(
+          (inc: number, i: number) => inc - cashFlow.expenses[i],
+        );
 
         const mainColor = getComputedStyle(document.documentElement)
           .getPropertyValue('--main-color')
@@ -507,54 +567,57 @@ export class DashboardComponent {
           chart: {
             type: 'line',
             backgroundColor: 'transparent',
-            style: { fontFamily: 'Tajawal' }
+            style: { fontFamily: 'Tajawal' },
           },
           title: {
             text: 'الربح الشهري',
-            style: { color: 'var(--text-color-2)', fontSize: '22px', fontWeight: 'bold' }
+            style: {
+              color: 'var(--text-color-2)',
+              fontSize: '22px',
+              fontWeight: 'bold',
+            },
           },
           accessibility: { enabled: false },
           xAxis: {
             categories: months,
-            labels: { style: { color: whiteColor, fontSize: '13px' } },
-            gridLineColor: gridColor
+            labels: { style: { color: this.textColor, fontSize: '13px' } },
+            gridLineColor: gridColor,
           },
           yAxis: {
-            title: { text: 'القيمة (جنيه)', style: { color: whiteColor } },
-            labels: { style: { color: whiteColor } },
-            gridLineColor: gridColor
+            title: { text: 'القيمة (جنيه)', style: { color: this.textColor } },
+            labels: { style: { color: this.textColor } },
+            gridLineColor: gridColor,
           },
           series: [
             {
               name: 'الربح',
               type: 'line',
               data: monthlyProfits,
-              color: 'rgb(61, 93, 167)'
-            }
+              color: 'rgb(61, 93, 167)',
+            },
           ],
           tooltip: {
             pointFormat: `<b>{point.y:,.0f} جنيه</b>`,
             useHTML: true,
-            backgroundColor: '#1E1E2D',
+            backgroundColor: 'white',
             borderRadius: 10,
-            style: { color: whiteColor }
+            style: { color: this.textColor },
           },
           legend: {
             itemStyle: {
-              color: '#ccc',
-              fontSize: '13px'
-            }
+              color: this.textColor,
+              fontSize: '13px',
+            },
           },
           credits: { enabled: false },
         });
       },
-      error: (err) => console.error('Error fetching monthly cash flow', err)
+      error: (err) => console.error('Error fetching monthly cash flow', err),
     });
   }
 
-
   loadReceivablePayable() {
-    this.dashboardService.getReceivablePayable().subscribe(res => {
+    this.dashboardService.getReceivablePayable().subscribe((res) => {
       if (res && res.result?.items?.length) {
         this.renderReceivablePayableChart(res.result.items);
         this.totalReceivable = res.result.totalReceivable;
@@ -571,42 +634,92 @@ export class DashboardComponent {
       .getPropertyValue('--second-color')
       .trim();
 
-    const categories = items.map(i => i.accountName);
-    const receivable = items.map(i => (i.balance > 0 ? i.balance : 0));
-    const payable = items.map(i => (i.balance < 0 ? Math.abs(i.balance) : 0));
+    const categories = items.map((i) => i.accountName);
+    const receivable = items.map((i) => (i.balance > 0 ? i.balance : 0));
+    const payable = items.map((i) => (i.balance < 0 ? Math.abs(i.balance) : 0));
 
     this.receivablePayableChart = new Chart({
-      chart: { type: 'column', backgroundColor: 'transparent', style: { fontFamily: 'Tajawal' } },
-      title: { text: 'الذمم المدينة والدائنة', style: { color: 'var(--text-color-2)', fontSize: '22px', fontWeight: 'bold' } },
-      xAxis: { categories, crosshair: true, labels: { style: { color: '#ccc', fontSize: '13px' } }, lineColor: '#2E2E3A' },
-      yAxis: { min: 0, title: { text: 'القيمة (بالجنيه)', style: { color: '#999' } }, labels: { style: { color: '#ccc', fontSize: '12px' } }, gridLineColor: '#2E2E3A' },
-      tooltip: {
-        backgroundColor: '#1E1E2D', borderColor: secondColor, borderRadius: 10,
-        style: { color: '#fff', fontSize: '13px' },
-        headerFormat: '<span style="font-size:13px">{point.key}</span><br/>',
-        pointFormat: '<span style="color:{series.color}">●</span> {series.name}: <b>{point.y:.0f} جنيه</b><br/>',
-        shared: true, useHTML: true
+      chart: {
+        type: 'column',
+        backgroundColor: 'transparent',
+        style: { fontFamily: 'Tajawal' },
       },
-      plotOptions: { column: { borderRadius: 8, pointPadding: 0.15, borderWidth: 0, dataLabels: { enabled: true, format: '{point.y:.0f}', style: { color: '#ddd', fontSize: '12px', textOutline: 'none' } } } },
+      title: {
+        text: 'الذمم المدينة والدائنة',
+        style: {
+          color: 'var(--text-color-2)',
+          fontSize: '22px',
+          fontWeight: 'bold',
+        },
+      },
+      xAxis: {
+        categories,
+        crosshair: true,
+        labels: { style: { color: this.textColor, fontSize: '13px' } },
+        lineColor: '#2E2E3A',
+      },
+      yAxis: {
+        min: 0,
+        title: { text: 'القيمة (بالجنيه)', style: { color: this.textColor } },
+        labels: { style: { color: this.textColor, fontSize: '12px' } },
+        gridLineColor: '#2E2E3A',
+      },
+      tooltip: {
+        backgroundColor: 'white',
+        borderColor: secondColor,
+        borderRadius: 10,
+        style: { color: this.textColor, fontSize: '13px' },
+        headerFormat: '<span style="font-size:13px">{point.key}</span><br/>',
+        pointFormat:
+          '<span style="color:{series.color}">●</span> {series.name}: <b>{point.y:.0f} جنيه</b><br/>',
+        shared: true,
+        useHTML: true,
+      },
+      plotOptions: {
+        column: {
+          borderRadius: 8,
+          pointPadding: 0.15,
+          borderWidth: 0,
+          dataLabels: {
+            enabled: true,
+            format: '{point.y:.0f}',
+            style: {
+              color: this.textColor,
+              fontSize: '12px',
+              textOutline: 'none',
+            },
+          },
+        },
+      },
       series: [
-        { name: 'الذمم المدينة', type: 'column', data: receivable, color: mainColor },
-        { name: 'الذمم الدائنة', type: 'column', data: payable, color: secondColor }
+        {
+          name: 'الذمم المدينة',
+          type: 'column',
+          data: receivable,
+          color: mainColor,
+        },
+        {
+          name: 'الذمم الدائنة',
+          type: 'column',
+          data: payable,
+          color: secondColor,
+        },
       ],
-      legend: { align: 'center', verticalAlign: 'bottom', itemStyle: { color: '#ccc', fontSize: '13px' } },
-      credits: { enabled: false }
+      legend: {
+        align: 'center',
+        verticalAlign: 'bottom',
+        itemStyle: { color: this.textColor, fontSize: '13px' },
+      },
+      credits: { enabled: false },
     });
   }
 
-
-
-
-
   loadProfitBreakdown() {
-    this.dashboardService.getNetProfitDetails().subscribe(res => {
+    this.dashboardService.getNetProfitDetails().subscribe((res) => {
       if (res && res.result?.steps?.length) {
         this.renderProfitBreakdownChart(
           res.result.steps.map((s: { name: string }) => s.name),
-          res.result.steps.map((s: { value: number }) => s.value)
+          res.result.steps.map((s: { value: number }) => s.value),
         );
       }
     });
@@ -637,28 +750,54 @@ export class DashboardComponent {
     }
 
     this.profitBreakdownChart = new Chart({
-      chart: { type: 'column', backgroundColor: 'transparent', style: { fontFamily: 'Tajawal' } },
-      title: { text: 'تحليل صافي الربح', style: { color: 'var(--text-color-2)', fontSize: '20px', fontWeight: 'bold' } },
-      xAxis: { type: 'category', labels: { style: { color: '#aaa', fontSize: '13px' } }, lineColor: '#333' },
-      yAxis: { title: { text: 'القيمة (بالجنيه)', style: { color: '#999' } }, labels: { style: { color: '#ccc', fontSize: '12px' } }, gridLineColor: '#2E2E3A' },
+      chart: {
+        type: 'column',
+        backgroundColor: 'transparent',
+        style: { fontFamily: 'Tajawal' },
+      },
+      title: {
+        text: 'تحليل صافي الربح',
+        style: {
+          color: 'var(--text-color-2)',
+          fontSize: '20px',
+          fontWeight: 'bold',
+        },
+      },
+      xAxis: {
+        type: 'category',
+        labels: { style: { color: this.textColor, fontSize: '13px' } },
+        lineColor: '#333',
+      },
+      yAxis: {
+        title: { text: 'القيمة (بالجنيه)', style: { color: this.textColor } },
+        labels: { style: { color: this.textColor, fontSize: '12px' } },
+        gridLineColor: '#2E2E3A',
+      },
       tooltip: {
-        backgroundColor: '#1E1E2D',
+        backgroundColor: 'white',
         borderColor: mainColor,
-        borderRadius: 8,
-        style: { color: '#fff', fontSize: '13px' },
-        pointFormat: '<span style="color:{point.color}">●</span> <b>{point.name}</b>: {point.y:.0f} جنيه<br/>',
+        borderRadius: 10,
+        pointFormat:
+          '<span style="color:{point.color}">●</span> <b>{point.name}</b>: {point.y:.0f} جنيه<br/>',
       },
       plotOptions: {
         column: {
           borderRadius: 6,
-          dataLabels: { enabled: true, format: '{point.y:.0f}', style: { color: '#ddd', fontSize: '12px', textOutline: 'none' } },
+          dataLabels: {
+            enabled: true,
+            format: '{point.y:.0f}',
+            style: {
+              color: this.textColor,
+              fontSize: '12px',
+              textOutline: 'none',
+            },
+          },
         },
       },
       series: [{ name: 'الربح/الخسارة', type: 'column', data: cumulative }],
       credits: { enabled: false },
     });
   }
-
 
   loadTotalRevenues() {
     this.dashboardService.getTotalRevenues().subscribe({
@@ -712,10 +851,6 @@ export class DashboardComponent {
     });
   }
 
-
-
-
-
   updateRevenueToExpenseRatio() {
     if (this.totalExpenses > 0) {
       const ratio = this.totalRevenues / this.totalExpenses;
@@ -736,8 +871,6 @@ export class DashboardComponent {
     });
   }
 
-
-
   //هامش الربح
   loadTotalProfitMargin() {
     this.dashboardService.getTotalProfitMargin().subscribe({
@@ -757,18 +890,15 @@ export class DashboardComponent {
   // تفاصيل المصروفات
 
   loadExpenseBreakdown() {
-    this.dashboardService.getExpenseBreakdown().subscribe(res => {
+    this.dashboardService.getExpenseBreakdown().subscribe((res) => {
       if (res?.result?.categories?.length) {
         this.renderExpenseBreakdownChart(
           res.result.categories,
-          res.result.values
+          res.result.values,
         );
       }
     });
   }
-
-
-
 
   // ===================================================== Manufacturing Orders Count ===============================================================
   loadManufacturingOrdersCount() {
@@ -776,7 +906,10 @@ export class DashboardComponent {
       next: (res: any) => {
         if (res.isSuccess) {
           this.manufacturingOrdersCount = res.count;
-          console.log('Manufacturing Orders Count:', this.manufacturingOrdersCount);
+          console.log(
+            'Manufacturing Orders Count:',
+            this.manufacturingOrdersCount,
+          );
           console.log(res);
         } else {
           console.log(res.message);
@@ -787,7 +920,6 @@ export class DashboardComponent {
       },
     });
   }
-
 
   // ===================================================== Manufacturing Orders Count ===============================================================
 
@@ -814,7 +946,7 @@ export class DashboardComponent {
           this.clientGrowthData = res.growth;
           this.renderClientGrowthChart();
         }
-      }
+      },
     });
   }
 
@@ -831,7 +963,7 @@ export class DashboardComponent {
       },
       error: (err: any) => {
         console.error('Error loading current cash balance', err);
-      }
+      },
     });
   }
 
@@ -844,7 +976,7 @@ export class DashboardComponent {
           console.log('Top Customers:', this.topCustomers);
         }
       },
-      error: (err) => console.error(err)
+      error: (err) => console.error(err),
     });
   }
 
@@ -858,17 +990,16 @@ export class DashboardComponent {
           console.log(res.message);
         }
       },
-      error: (err: any) => console.error('Error loading financial alerts', err)
+      error: (err: any) => console.error('Error loading financial alerts', err),
     });
   }
 
   loadNextMonthBalance() {
-    this.dashboardService.getNextMonthBalance().subscribe((res: { balance: number; }) => {
-      console.log('Next Month Balance Response:', res);
-      this.nextMonthBalance = res.balance;
-    });
+    this.dashboardService
+      .getNextMonthBalance()
+      .subscribe((res: { balance: number }) => {
+        console.log('Next Month Balance Response:', res);
+        this.nextMonthBalance = res.balance;
+      });
   }
-
-
-
 }

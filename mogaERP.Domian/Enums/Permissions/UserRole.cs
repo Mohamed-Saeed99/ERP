@@ -14,44 +14,29 @@ namespace mogaERP.Domain.Enums.Permissions
 
     public enum AppPage
     {
-        PatientList,
-        Admissions,
-        AppointmentList,
-        Emergency,
-        Laboratory,
-        Radiology,
-
         Purchases,
-        Stores,
-
-        HRManagment,
-
-        FinanceManagment,
-
+        Sales,
+        Inventory,
+        Manufacturing,
+        Finance,
+        HR,
+        CRM,
         Reports,
-
         Settings,
-        Permissions
+        Administration
     }
     public enum SystemDepartment
     {
-        // TODO
-        Reception = 1,
-        Finance = 2,
-        Stores = 3,
-        HR = 4,
-        Medical = 5,
-        Admin = 6
+        Admin,
+        Finance,
+        Inventory,
+        Sales,
+        HR,
+        Manufacturing,
     }
+
     public enum AppFeature
     {
-        // ================= Reception =================
-        ViewPatients,
-        ViewAdmissions,
-        ViewAppointments,
-        EmergencyReception,
-        LaboratoryList,
-        RadiologyList,
         // ================= Purchases =================
         PurchasesDashboard,
         PurchaseRequests,
@@ -63,6 +48,16 @@ namespace mogaERP.Domain.Enums.Permissions
         IssueRequests,
         IssueVouchers,
         StockCounts,
+        // ================= Sales =================
+        SalesDashboard,
+        PriceQuotations,
+        SalesInvoices,
+        SalesReturn,
+        // ================= Manufacturing =================
+        ManufacturingDashboard,
+        ManufacturingSettings,
+        ManufacturingOrders,
+        Manufacturingroccess,
         // ================= Finance =================
         FinanceDashboard,
 

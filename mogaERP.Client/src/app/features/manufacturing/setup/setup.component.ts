@@ -18,6 +18,7 @@ declare var bootstrap: any;
 })
 export class SetupComponent {
   userName: string = '';
+  role = sessionStorage.getItem('role') || '';
   get today(): string {
     const date = new Date();
     const dateStr = date.toLocaleDateString('ar-EG', {
@@ -55,7 +56,7 @@ export class SetupComponent {
     private fb: FormBuilder,
     private sysSettingsService: SysSettingsService,
     private manufacturingService: ManufacturingService,
-    private toastService: MessageService
+    private toastService: MessageService,
   ) {
     this.addProductForm = this.fb.group({
       ProductName: ['', Validators.required],
@@ -317,7 +318,7 @@ export class SetupComponent {
         });
 
         const bomArray = this.addProductForm.get(
-          'billOfMaterials'
+          'billOfMaterials',
         ) as FormArray;
         bomArray.clear();
 
@@ -330,7 +331,7 @@ export class SetupComponent {
                 unitId: [bom.unitId, Validators.required],
                 lossPercentage: [bom.lossPercentage],
                 notes: [bom.notes],
-              })
+              }),
             );
           });
         } else {
@@ -355,7 +356,7 @@ export class SetupComponent {
         }
 
         const modal = new bootstrap.Modal(
-          document.getElementById('addProductModal')!
+          document.getElementById('addProductModal')!,
         );
         modal.show();
       },
@@ -413,7 +414,7 @@ export class SetupComponent {
         this.selectedProduct = data.result;
         console.log(this.selectedProduct);
         const modal = new bootstrap.Modal(
-          document.getElementById('productDetailsModal')!
+          document.getElementById('productDetailsModal')!,
         );
         modal.show();
       },
@@ -422,7 +423,7 @@ export class SetupComponent {
       },
     });
   }
-  generateProductPDFById(id: number) { }
+  generateProductPDFById(id: number) {}
   exportProductToPDF() {
     this.manufacturingService
       .getProductById(this.selectedProduct.id)
@@ -538,7 +539,7 @@ export class SetupComponent {
       (total: number, operation: any) => {
         return total + (operation.expectedHours || 0);
       },
-      0
+      0,
     );
   }
 
@@ -568,7 +569,7 @@ export class SetupComponent {
         return current.expectedHours > longest.expectedHours
           ? current
           : longest;
-      }
+      },
     );
   }
 
@@ -581,7 +582,7 @@ export class SetupComponent {
         return current.expectedHours < shortest.expectedHours
           ? current
           : shortest;
-      }
+      },
     );
   }
 }

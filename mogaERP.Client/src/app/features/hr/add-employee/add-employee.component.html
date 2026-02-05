@@ -289,24 +289,23 @@
         <div class="col-lg-4 mb-3">
           <label class="form-label">تصنيف الوظيفة</label>
           <span class="text-danger fw-bold fs-5">*</span>
-          <select class="form-select shadow-none" formControlName="JobTypeId">
+          <select class="form-select shadow-none" formControlName="JobType">
             <option selected disabled value="">اختر تصنيف الوظيفة</option>
-            <option *ngFor="let type of jobTypes" [value]="type.id">
-              {{ type.name }}
-            </option>
-            <option disabled *ngIf="jobTypes?.length === 0">
-              لا يوجد تصنيفات متاحة
-            </option>
+
+            <option value="FullTime">دوام كامل</option>
+            <option value="PartTime">دوام جزئي</option>
+            <option value="Intern">متدرب</option>
+            <option value="Remotely">عن بُعد</option>
           </select>
           <div
             *ngIf="
-              employeeForm.get('JobTypeId')?.invalid &&
-              employeeForm.get('JobTypeId')?.touched
+              employeeForm.get('JobType')?.invalid &&
+              employeeForm.get('JobType')?.touched
             "
             class="text-danger"
           >
             <ng-container
-              *ngIf="employeeForm.get('JobTypeId')?.errors?.['required']"
+              *ngIf="employeeForm.get('JobType')?.errors?.['required']"
               >تصنيف الوظيفة مطلوب</ng-container
             >
           </div>

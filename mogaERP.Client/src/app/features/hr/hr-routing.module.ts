@@ -9,49 +9,53 @@ import { AddEmployeeComponent } from './add-employee/add-employee.component';
 import { VacationComponent } from './vacation/vacation.component';
 import { PunishmentComponent } from './punishment/punishment.component';
 import { AttendanceComponent } from './attendance/attendance.component';
+import { HrMainComponent } from './hr-main/hr-main.component';
 
 const routes: Routes = [
   {
+    path: '',
+    component: HrMainComponent,
+  },
+  {
     path: 'employees',
-    component: EmployeesComponent
+    component: EmployeesComponent,
   },
   {
     path: 'departments',
-    component: DepartmentsComponent
+    component: DepartmentsComponent,
   },
-  {
-    path: 'job-levels',
-    component: JobLevelsComponent
-  },
-  {
-    path: 'job-categories',
-    component: JobCategoriesComponent
-  },
+  // {
+  //   path: 'job-levels',
+  //   component: JobLevelsComponent,
+  // },
+  // {
+  //   path: 'job-categories',
+  //   component: JobCategoriesComponent,
+  // },
   {
     path: 'job-management',
-    component: JobsComponent
+    component: JobsComponent,
   },
   {
     path: 'add-employee',
-    component: AddEmployeeComponent
+    component: AddEmployeeComponent,
   },
   {
     path: 'vacation',
-    component: VacationComponent
+    component: VacationComponent,
   },
   {
     path: 'punishment',
-    component: PunishmentComponent
+    component: PunishmentComponent,
   },
   {
     path: 'attendance',
-    component: AttendanceComponent
-  }
-
+    component: AttendanceComponent,
+  },
 ];
 
 @NgModule({
   imports: [RouterModule.forChild(routes)],
-  exports: [RouterModule]
+  exports: [RouterModule],
 })
-export class HrRoutingModule { }
+export class HrRoutingModule {}

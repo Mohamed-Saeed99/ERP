@@ -1,7 +1,9 @@
 ﻿using mogaERP.Domain.Contracts.HR.Staff;
+using mogaERP.Domain.Enums.Permissions;
 using mogaERP.Domain.Wrappers;
 
 namespace mogaERP.Domain.Interfaces.HR_Module;
+
 public interface IStaffService
 {
     Task<ApiResponse<string>> CreateAsync(StaffRequest request, CancellationToken cancellationToken = default);
@@ -18,6 +20,7 @@ public interface IStaffService
 
     Task<ApiResponse<string>> OnLeaveStaffAsync(int id, CancellationToken cancellationToken = default);
     Task<ApiResponse<StaffCountsResponse>> GetStaffCountsAsync(CancellationToken cancellationToken = default);
-
-    //Task<PagedResponseModel<DataTable>> GetCountsAsync(PagingFilterModel pagingFilter, CancellationToken cancellationToken = default);
+    Task<ApiResponse<string>> AssignFeaturesAsync(string userId, IEnumerable<AppFeature> features, CancellationToken cancellationToken);
+    Task<ApiResponse<List<UserLookupResponse>>> GetUsersForPermissionsAsync(CancellationToken cancellationToken);
+    Task<ApiResponse<List<string>>> GetUserFeaturesAsync(string userId, CancellationToken cancellationToken);
 }

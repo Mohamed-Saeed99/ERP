@@ -1,0 +1,59 @@
+<main id="apps">
+  <div class="container py-3">
+    <p-toast position="top-left"></p-toast>
+    <div class="card mb-3">
+      <div class="card-body">
+        <label class="form-label fw-bold">المستخدم</label>
+        <select
+          class="form-select shadow-none"
+          [(ngModel)]="selectedUserId"
+          (change)="loadUserPermissions()"
+        >
+          <option selected disabled value="">-- اختر مستخدم --</option>
+          <option *ngFor="let u of users" [value]="u.userId">
+            {{ u.fullName }} ({{ u.departmentName }})
+          </option>
+        </select>
+      </div>
+    </div>
+    <div *ngIf="selectedUserId" class="row g-3 mb-3">
+      <div *ngFor="let page of permissionTree" class="col-6 permission-section">
+        <div class="section-header">
+          <div class="d-flex align-items-center gap-2">
+            <input
+              type="checkbox"
+              class="form-check-input"
+              [(ngModel)]="page.selected"
+              (change)="togglePage(page)"
+            />
+            <h5 class="mb-0">{{ page.emoji }} {{ page.displayName }}</h5>
+          </div>
+
+          <span class="badge bg-light text-dark">
+            {{ getSelectedCount(page) }} / {{ page.features.length }}
+          </span>
+        </div>
+
+        <div class="features-grid">
+          <label *ngFor="let feature of page.features" class="feature-item">
+            <input
+              type="checkbox"
+              class="form-check-input"
+              [(ngModel)]="feature.selected"
+              (change)="onFeatureChange(page)"
+            />
+            <span>{{ feature.displayName }}</span>
+          </label>
+        </div>
+      </div>
+    </div>
+
+    <button
+      class="btn btn-primary w-100"
+      [disabled]="!selectedUserId"
+      (click)="addPermissions()"
+    >
+      حفظ الصلاحيات
+    </button>
+  </div>
+</main>

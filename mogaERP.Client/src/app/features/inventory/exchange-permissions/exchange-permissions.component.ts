@@ -41,6 +41,7 @@ export class ExchangePermissionsComponent implements OnInit {
   isEditMode: boolean = false;
   currentExchangePermissionId!: number;
   isFilter: boolean = false;
+  role = sessionStorage.getItem('role') || '';
   //
   exchangePermissions: ExchangePermission[] = [];
   approvedExchangeRequests: ExchangeRequest[] = [];
@@ -73,7 +74,7 @@ export class ExchangePermissionsComponent implements OnInit {
     private inventoryService: InventoryService,
     private fb: FormBuilder,
     private sysService: SysSettingsService,
-    private manufacturingService: ManufacturingService
+    private manufacturingService: ManufacturingService,
   ) {
     this.addPermissionForm = this.fb.group({
       permissionDate: [
@@ -179,7 +180,7 @@ export class ExchangePermissionsComponent implements OnInit {
         this.currentPage,
         this.pageSize,
         this.searchTerm,
-        true
+        true,
       )
       .subscribe({
         next: (response: any) => {
@@ -191,15 +192,15 @@ export class ExchangePermissionsComponent implements OnInit {
               new Set(
                 this.exchangePermissions
                   .map((t: { type: any }) => t?.type)
-                  .filter(Boolean)
-              )
+                  .filter(Boolean),
+              ),
             );
             const targetNames = Array.from(
               new Set(
                 this.exchangePermissions
                   .map((t: { targetName: any }) => t?.targetName)
-                  .filter(Boolean)
-              )
+                  .filter(Boolean),
+              ),
             );
 
             this.filtersConfig = [
@@ -241,17 +242,17 @@ export class ExchangePermissionsComponent implements OnInit {
     }).subscribe({
       next: (response: any) => {
         this.stores = response.stores.result.filter(
-          (s: any) => s.isDeleted === false
+          (s: any) => s.isDeleted === false,
         );
         this.jobDepartments = response.jobDepartments.result.filter(
-          (d: any) => d.isDeleted === false
+          (d: any) => d.isDeleted === false,
         );
         this.allItems = response.items.result.data.filter(
-          (i: any) => i.isDeleted === false
+          (i: any) => i.isDeleted === false,
         );
         this.approvedExchangeRequests =
           response.approvedExchangeRequests.result.data.filter(
-            (e: any) => e.isDeleted === false
+            (e: any) => e.isDeleted === false,
           );
         console.log('stores', this.stores);
         console.log('jobDepartments', this.jobDepartments);
@@ -319,7 +320,7 @@ export class ExchangePermissionsComponent implements OnInit {
         });
 
         const modal = new bootstrap.Modal(
-          document.getElementById('addPermissionModal')!
+          document.getElementById('addPermissionModal')!,
         );
         modal.show();
       },
@@ -422,6 +423,9 @@ export class ExchangePermissionsComponent implements OnInit {
         return 'تالف';
       case 'Department':
         return 'صرف أقسام';
+      case 'ShortageFromStockCount':
+        return ' عجز من جرد';
+
       default:
         return 'غير محدد';
     }
@@ -454,7 +458,7 @@ export class ExchangePermissionsComponent implements OnInit {
         console.log(this.exchangePermissionData);
         setTimeout(() => {
           const element = document.getElementById(
-            'printableExchangePermission'
+            'printableExchangePermission',
           );
           if (!element) return;
           document.body.classList.add('print-mode');
@@ -559,7 +563,7 @@ export class ExchangePermissionsComponent implements OnInit {
         }
 
         return matches;
-      }
+      },
     );
   }
   toggleFilter() {
@@ -568,7 +572,7 @@ export class ExchangePermissionsComponent implements OnInit {
   openExchangePermissionDetails(permission: any) {
     this.selectedExchangePermission = permission;
     const modal = new bootstrap.Modal(
-      document.getElementById('exchangePermissionDetailsModal')
+      document.getElementById('exchangePermissionDetailsModal'),
     );
     modal.show();
   }
@@ -580,7 +584,7 @@ export class ExchangePermissionsComponent implements OnInit {
 
     const debitDetail =
       this.exchangePermissionData.dailyRestriction.details.find(
-        (d: any) => d.debit > 0
+        (d: any) => d.debit > 0,
       );
     return (
       debitDetail?.accountName ||
@@ -596,7 +600,7 @@ export class ExchangePermissionsComponent implements OnInit {
 
     const creditDetail =
       this.exchangePermissionData.dailyRestriction.details.find(
-        (d: any) => d.credit > 0
+        (d: any) => d.credit > 0,
       );
     return (
       creditDetail?.accountName ||

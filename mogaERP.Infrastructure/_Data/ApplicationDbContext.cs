@@ -34,6 +34,11 @@ public class ApplicationDbContext(DbContextOptions<ApplicationDbContext> options
     public DbSet<AccountingGuidance> AccountingGuidances { get; set; }
     public DbSet<CostCenterTree> CostCenterTrees { get; set; }
     public DbSet<JobDepartment> JobDepartments { get; set; }
+    public DbSet<UserFeature> StaffFeature => Set<UserFeature>();
+    public DbSet<SystemSetting> SystemSetting => Set<SystemSetting>();
+    public DbSet<InventoryCount> InventoryCount => Set<InventoryCount>();
+    public DbSet<InventoryCountItem> InventoryCountItem => Set<InventoryCountItem>();
+
     public DbSet<DisbursementRequestItem> DisbursementRequestItems { get; set; }
     public DbSet<DisbursementRequest> DisbursementRequests { get; set; }
     public DbSet<MaterialIssuePermission> MaterialIssuePermissions { get; set; }

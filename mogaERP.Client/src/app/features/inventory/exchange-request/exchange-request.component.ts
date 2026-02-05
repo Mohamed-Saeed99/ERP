@@ -51,7 +51,7 @@ export class ExchangeRequestComponent {
   exchangePermissionForm!: FormGroup;
   //
   savedExchangeRequest!: any;
-
+  role = sessionStorage.getItem('role') || '';
   //filter
   filterexchangeRequests: any[] = [];
   filterForm!: FormGroup;
@@ -63,12 +63,11 @@ export class ExchangeRequestComponent {
   //
   userRole: string | null = null;
 
-
   constructor(
     private inventoryService: InventoryService,
     private fb: FormBuilder,
     private sysService: SysSettingsService,
-    private messageService: MessageService
+    private messageService: MessageService,
   ) {
     this.exchangePermissionForm = this.fb.group({
       date: [
@@ -143,7 +142,7 @@ export class ExchangeRequestComponent {
         this.currentPage,
         this.pageSize,
         this.searchTerm,
-        true
+        true,
       )
       .subscribe({
         next: (response: any) => {
@@ -156,15 +155,15 @@ export class ExchangeRequestComponent {
               new Set(
                 this.exchangeRequests
                   .map((t: { jobDepartmentName: any }) => t?.jobDepartmentName)
-                  .filter(Boolean)
-              )
+                  .filter(Boolean),
+              ),
             );
             const statuses = Array.from(
               new Set(
                 this.exchangeRequests
                   .map((t: { status: any }) => t?.status)
-                  .filter(Boolean)
-              )
+                  .filter(Boolean),
+              ),
             );
 
             this.filtersConfig = [
@@ -208,7 +207,7 @@ export class ExchangeRequestComponent {
     this.sysService.getAllItems(1, 100, '').subscribe({
       next: (response: any) => {
         this.allItems = response.result.data.filter(
-          (i: any) => i.isDeleted === false
+          (i: any) => i.isDeleted === false,
         );
         console.log(this.allItems);
       },
@@ -279,7 +278,7 @@ export class ExchangeRequestComponent {
           this.savedExchangePermissionData = enrichedData;
           console.log(
             'Data ready for printing:',
-            this.savedExchangePermissionData
+            this.savedExchangePermissionData,
           );
           // this.printExchangePermissionForm();
           this.exchangePermissionForm.reset();
@@ -303,7 +302,7 @@ export class ExchangeRequestComponent {
         this.issueRequest = data.result;
         console.log(this.issueRequest);
         const itemsFormArray = this.exchangePermissionForm.get(
-          'items'
+          'items',
         ) as FormArray;
         itemsFormArray.clear();
         this.issueRequest.items.forEach((item: any) => {
@@ -312,7 +311,7 @@ export class ExchangeRequestComponent {
               itemId: [item.itemId],
               quantity: [item.quantity],
               notes: [item.notes || ''],
-            })
+            }),
           );
         });
 
@@ -324,7 +323,7 @@ export class ExchangeRequestComponent {
         });
 
         const modal = new bootstrap.Modal(
-          document.getElementById('addExchangePermissionModal')!
+          document.getElementById('addExchangePermissionModal')!,
         );
         modal.show();
       },
@@ -538,7 +537,7 @@ export class ExchangeRequestComponent {
         }
 
         return matches;
-      }
+      },
     );
   }
   toggleFilter() {
@@ -547,9 +546,8 @@ export class ExchangeRequestComponent {
   openExchangeRequestDetails(request: any) {
     this.selectedExchangeRequest = request;
     const modal = new bootstrap.Modal(
-      document.getElementById('exchangeRequestDetailsModal')
+      document.getElementById('exchangeRequestDetailsModal'),
     );
     modal.show();
   }
-
 }

@@ -24,6 +24,7 @@ public class ProfitLossReportDto
     public decimal NetProfit => GrossProfit - TotalExpenses;
     public List<ProfitLossItemDto> RevenuesDetails { get; set; } = new();
     public List<ProfitLossItemDto> ExpensesDetails { get; set; } = new();
+    public decimal CostOfGoodsSoldReturns { get; set; }
 
 }
 public class SummaryItemDto

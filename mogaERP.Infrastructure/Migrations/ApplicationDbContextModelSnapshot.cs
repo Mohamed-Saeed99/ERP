@@ -2121,6 +2121,105 @@ namespace mogaERP.Infrastructure.Migrations
                     b.ToTable("FiscalYears", "Accounting");
                 });
 
+            modelBuilder.Entity("mogaERP.Domain.Entities.InventoryCount", b =>
+                {
+                    b.Property<int>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("int");
+
+                    SqlServerPropertyBuilderExtensions.UseIdentityColumn(b.Property<int>("Id"));
+
+                    b.Property<DateTime>("CountDate")
+                        .HasColumnType("datetime2");
+
+                    b.Property<string>("CreatedById")
+                        .HasColumnType("nvarchar(450)");
+
+                    b.Property<DateTime>("CreatedOn")
+                        .HasColumnType("datetime2");
+
+                    b.Property<int?>("DailyRestrictionId")
+                        .HasColumnType("int");
+
+                    b.Property<bool>("IsDeleted")
+                        .HasColumnType("bit");
+
+                    b.Property<string>("Notes")
+                        .HasColumnType("nvarchar(max)");
+
+                    b.Property<int>("Status")
+                        .HasColumnType("int");
+
+                    b.Property<int>("StoreId")
+                        .HasColumnType("int");
+
+                    b.Property<string>("UpdatedById")
+                        .HasColumnType("nvarchar(450)");
+
+                    b.Property<DateTime?>("UpdatedOn")
+                        .HasColumnType("datetime2");
+
+                    b.HasKey("Id");
+
+                    b.HasIndex("CreatedById");
+
+                    b.HasIndex("DailyRestrictionId");
+
+                    b.HasIndex("StoreId");
+
+                    b.HasIndex("UpdatedById");
+
+                    b.ToTable("InventoryCount");
+                });
+
+            modelBuilder.Entity("mogaERP.Domain.Entities.InventoryCountItem", b =>
+                {
+                    b.Property<int>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("int");
+
+                    SqlServerPropertyBuilderExtensions.UseIdentityColumn(b.Property<int>("Id"));
+
+                    b.Property<decimal>("ActualQuantity")
+                        .HasColumnType("decimal(18,2)");
+
+                    b.Property<string>("CreatedById")
+                        .HasColumnType("nvarchar(450)");
+
+                    b.Property<DateTime>("CreatedOn")
+                        .HasColumnType("datetime2");
+
+                    b.Property<int>("InventoryCountId")
+                        .HasColumnType("int");
+
+                    b.Property<bool>("IsDeleted")
+                        .HasColumnType("bit");
+
+                    b.Property<int>("ItemId")
+                        .HasColumnType("int");
+
+                    b.Property<decimal>("SystemQuantity")
+                        .HasColumnType("decimal(18,2)");
+
+                    b.Property<string>("UpdatedById")
+                        .HasColumnType("nvarchar(450)");
+
+                    b.Property<DateTime?>("UpdatedOn")
+                        .HasColumnType("datetime2");
+
+                    b.HasKey("Id");
+
+                    b.HasIndex("CreatedById");
+
+                    b.HasIndex("InventoryCountId");
+
+                    b.HasIndex("ItemId");
+
+                    b.HasIndex("UpdatedById");
+
+                    b.ToTable("InventoryCountItem");
+                });
+
             modelBuilder.Entity("mogaERP.Domain.Entities.Invoice", b =>
                 {
                     b.Property<int>("Id")
@@ -2671,6 +2770,9 @@ namespace mogaERP.Infrastructure.Migrations
                         .HasColumnType("nvarchar(100)");
 
                     b.Property<int>("Status")
+                        .HasColumnType("int");
+
+                    b.Property<int>("SystemDepartment")
                         .HasColumnType("int");
 
                     b.Property<string>("UpdatedById")
@@ -4574,6 +4676,9 @@ namespace mogaERP.Infrastructure.Migrations
                     b.Property<int?>("JobTitleId")
                         .HasColumnType("int");
 
+                    b.Property<int>("JobType")
+                        .HasColumnType("int");
+
                     b.Property<int?>("JobTypeId")
                         .HasColumnType("int");
 
@@ -4999,6 +5104,52 @@ namespace mogaERP.Infrastructure.Migrations
                     b.HasIndex("UpdatedById");
 
                     b.ToTable("SupplyReceipts", "Accounting");
+                });
+
+            modelBuilder.Entity("mogaERP.Domain.Entities.SystemSetting", b =>
+                {
+                    b.Property<int>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("int");
+
+                    SqlServerPropertyBuilderExtensions.UseIdentityColumn(b.Property<int>("Id"));
+
+                    b.Property<string>("CreatedById")
+                        .HasColumnType("nvarchar(450)");
+
+                    b.Property<DateTime>("CreatedOn")
+                        .HasColumnType("datetime2");
+
+                    b.Property<string>("Description")
+                        .HasColumnType("nvarchar(max)");
+
+                    b.Property<bool>("IsActive")
+                        .HasColumnType("bit");
+
+                    b.Property<bool>("IsDeleted")
+                        .HasColumnType("bit");
+
+                    b.Property<string>("Key")
+                        .IsRequired()
+                        .HasColumnType("nvarchar(max)");
+
+                    b.Property<string>("UpdatedById")
+                        .HasColumnType("nvarchar(450)");
+
+                    b.Property<DateTime?>("UpdatedOn")
+                        .HasColumnType("datetime2");
+
+                    b.Property<string>("Value")
+                        .IsRequired()
+                        .HasColumnType("nvarchar(max)");
+
+                    b.HasKey("Id");
+
+                    b.HasIndex("CreatedById");
+
+                    b.HasIndex("UpdatedById");
+
+                    b.ToTable("SystemSetting");
                 });
 
             modelBuilder.Entity("mogaERP.Domain.Entities.TaskAttachment", b =>
@@ -5482,6 +5633,55 @@ namespace mogaERP.Infrastructure.Migrations
                     b.HasIndex("TreasuryMovementId");
 
                     b.ToTable("TreasuryOperations", "Accounting");
+                });
+
+            modelBuilder.Entity("mogaERP.Domain.Entities.UserFeature", b =>
+                {
+                    b.Property<int>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("int");
+
+                    SqlServerPropertyBuilderExtensions.UseIdentityColumn(b.Property<int>("Id"));
+
+                    b.Property<int>("Feature")
+                        .HasColumnType("int");
+
+                    b.Property<int?>("StaffId")
+                        .HasColumnType("int");
+
+                    b.Property<string>("UserId")
+                        .IsRequired()
+                        .HasColumnType("nvarchar(450)");
+
+                    b.HasKey("Id");
+
+                    b.HasIndex("StaffId");
+
+                    b.HasIndex("UserId");
+
+                    b.ToTable("StaffFeature");
+                });
+
+            modelBuilder.Entity("mogaERP.Domain.Entities.UserPage", b =>
+                {
+                    b.Property<int>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("int");
+
+                    SqlServerPropertyBuilderExtensions.UseIdentityColumn(b.Property<int>("Id"));
+
+                    b.Property<int>("Page")
+                        .HasColumnType("int");
+
+                    b.Property<string>("UserId")
+                        .IsRequired()
+                        .HasColumnType("nvarchar(450)");
+
+                    b.HasKey("Id");
+
+                    b.HasIndex("UserId");
+
+                    b.ToTable("UserPage");
                 });
 
             modelBuilder.Entity("mogaERP.Domain.Entities.Vacation", b =>
@@ -6485,6 +6685,66 @@ namespace mogaERP.Infrastructure.Migrations
                         .HasForeignKey("UpdatedById");
 
                     b.Navigation("CreatedBy");
+
+                    b.Navigation("UpdatedBy");
+                });
+
+            modelBuilder.Entity("mogaERP.Domain.Entities.InventoryCount", b =>
+                {
+                    b.HasOne("mogaERP.Domain.Entities.ApplicationUser", "CreatedBy")
+                        .WithMany()
+                        .HasForeignKey("CreatedById");
+
+                    b.HasOne("mogaERP.Domain.Entities.DailyRestriction", "DailyRestriction")
+                        .WithMany()
+                        .HasForeignKey("DailyRestrictionId");
+
+                    b.HasOne("mogaERP.Domain.Entities.Store", "Store")
+                        .WithMany()
+                        .HasForeignKey("StoreId")
+                        .OnDelete(DeleteBehavior.Restrict)
+                        .IsRequired();
+
+                    b.HasOne("mogaERP.Domain.Entities.ApplicationUser", "UpdatedBy")
+                        .WithMany()
+                        .HasForeignKey("UpdatedById");
+
+                    b.Navigation("CreatedBy");
+
+                    b.Navigation("DailyRestriction");
+
+                    b.Navigation("Store");
+
+                    b.Navigation("UpdatedBy");
+                });
+
+            modelBuilder.Entity("mogaERP.Domain.Entities.InventoryCountItem", b =>
+                {
+                    b.HasOne("mogaERP.Domain.Entities.ApplicationUser", "CreatedBy")
+                        .WithMany()
+                        .HasForeignKey("CreatedById");
+
+                    b.HasOne("mogaERP.Domain.Entities.InventoryCount", "InventoryCount")
+                        .WithMany("Items")
+                        .HasForeignKey("InventoryCountId")
+                        .OnDelete(DeleteBehavior.Restrict)
+                        .IsRequired();
+
+                    b.HasOne("mogaERP.Domain.Entities.Item", "Item")
+                        .WithMany()
+                        .HasForeignKey("ItemId")
+                        .OnDelete(DeleteBehavior.Restrict)
+                        .IsRequired();
+
+                    b.HasOne("mogaERP.Domain.Entities.ApplicationUser", "UpdatedBy")
+                        .WithMany()
+                        .HasForeignKey("UpdatedById");
+
+                    b.Navigation("CreatedBy");
+
+                    b.Navigation("InventoryCount");
+
+                    b.Navigation("Item");
 
                     b.Navigation("UpdatedBy");
                 });
@@ -7605,7 +7865,7 @@ namespace mogaERP.Infrastructure.Migrations
                         .WithMany("Staffs")
                         .HasForeignKey("JobTitleId");
 
-                    b.HasOne("mogaERP.Domain.Entities.JobType", "JobType")
+                    b.HasOne("mogaERP.Domain.Entities.JobType", null)
                         .WithMany("Staffs")
                         .HasForeignKey("JobTypeId");
 
@@ -7631,8 +7891,6 @@ namespace mogaERP.Infrastructure.Migrations
                     b.Navigation("JobLevel");
 
                     b.Navigation("JobTitle");
-
-                    b.Navigation("JobType");
 
                     b.Navigation("UpdatedBy");
 
@@ -7791,6 +8049,21 @@ namespace mogaERP.Infrastructure.Migrations
                     b.Navigation("Invoice");
 
                     b.Navigation("Treasury");
+
+                    b.Navigation("UpdatedBy");
+                });
+
+            modelBuilder.Entity("mogaERP.Domain.Entities.SystemSetting", b =>
+                {
+                    b.HasOne("mogaERP.Domain.Entities.ApplicationUser", "CreatedBy")
+                        .WithMany()
+                        .HasForeignKey("CreatedById");
+
+                    b.HasOne("mogaERP.Domain.Entities.ApplicationUser", "UpdatedBy")
+                        .WithMany()
+                        .HasForeignKey("UpdatedById");
+
+                    b.Navigation("CreatedBy");
 
                     b.Navigation("UpdatedBy");
                 });
@@ -7984,6 +8257,32 @@ namespace mogaERP.Infrastructure.Migrations
                     b.Navigation("TreasuryMovement");
                 });
 
+            modelBuilder.Entity("mogaERP.Domain.Entities.UserFeature", b =>
+                {
+                    b.HasOne("mogaERP.Domain.Entities.Staff", null)
+                        .WithMany("Features")
+                        .HasForeignKey("StaffId");
+
+                    b.HasOne("mogaERP.Domain.Entities.ApplicationUser", "User")
+                        .WithMany("Features")
+                        .HasForeignKey("UserId")
+                        .OnDelete(DeleteBehavior.Restrict)
+                        .IsRequired();
+
+                    b.Navigation("User");
+                });
+
+            modelBuilder.Entity("mogaERP.Domain.Entities.UserPage", b =>
+                {
+                    b.HasOne("mogaERP.Domain.Entities.ApplicationUser", "User")
+                        .WithMany("Pages")
+                        .HasForeignKey("UserId")
+                        .OnDelete(DeleteBehavior.Restrict)
+                        .IsRequired();
+
+                    b.Navigation("User");
+                });
+
             modelBuilder.Entity("mogaERP.Domain.Entities.Vacation", b =>
                 {
                     b.HasOne("mogaERP.Domain.Entities.ApplicationUser", "CreatedBy")
@@ -8022,6 +8321,13 @@ namespace mogaERP.Infrastructure.Migrations
                     b.Navigation("Activities");
                 });
 
+            modelBuilder.Entity("mogaERP.Domain.Entities.ApplicationUser", b =>
+                {
+                    b.Navigation("Features");
+
+                    b.Navigation("Pages");
+                });
+
             modelBuilder.Entity("mogaERP.Domain.Entities.Branch", b =>
                 {
                     b.Navigation("Attendances");
@@ -8054,6 +8360,11 @@ namespace mogaERP.Infrastructure.Migrations
                 });
 
             modelBuilder.Entity("mogaERP.Domain.Entities.DisbursementRequest", b =>
+                {
+                    b.Navigation("Items");
+                });
+
+            modelBuilder.Entity("mogaERP.Domain.Entities.InventoryCount", b =>
                 {
                     b.Navigation("Items");
                 });
@@ -8186,6 +8497,8 @@ namespace mogaERP.Infrastructure.Migrations
                     b.Navigation("Attendances");
 
                     b.Navigation("EmployeeAdvances");
+
+                    b.Navigation("Features");
 
                     b.Navigation("Punishments");
 
