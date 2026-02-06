@@ -8,13 +8,19 @@ namespace mogaERP.Domain.Enums
 {
     public enum SystemSettingKey
     {
-        ShiftRevenueAccountId,
+        OperatingExpensesAccountId,
+        WageExpensesAccountId,
+        ProductionStoreAccountId,
+        COGSAccountId,
         MainStoreId,
         InventoryGainAccountId,
         InventoryLossAccountId,
         SuppliersAccountId,
-        DoctorsAccountId,
+        ClientsAccountId,
         RevenueExpenditureAccountId,
+        SalesReturnAccountId,
+        COGSReturnAccountId,
+        VATReturnAccountId,
         Benchmark
     }
 }

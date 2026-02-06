@@ -51,9 +51,18 @@ public class AuthService : IAuthService
             FullName = user.Name,
             Token = token,
             ExpiresIn = expiresIn,
-            Features = user.Features.Select(p => p.Feature.ToString()).ToList(),
-            Role = user.Role.ToString(),
-            Pages = user.Pages.Select(p => p.Page.ToString()).ToList()
+
+            Role = GetEnumName(user.Role),
+
+            Features = user.Features
+                .SelectMany(f => GetFlags(f.Feature))
+                .Distinct()
+                .ToList(),
+
+            Pages = user.Pages
+                .SelectMany(p => GetFlags(p.Page))
+                .Distinct()
+                .ToList()
         };
 
         return ApiResponse<AuthResponse>.Success(AppErrors.SuccessLogin, response);
@@ -91,4 +100,18 @@ public class AuthService : IAuthService
 
         return ApiResponse<string>.Failure(AppErrors.TransactionFailed);
     }
+
+    private static string? GetEnumName<TEnum>(TEnum value) where TEnum : struct, Enum
+    {
+        return Enum.GetName(typeof(TEnum), value);
+    }
+
+    private static List<string> GetFlags<TEnum>(TEnum value) where TEnum : struct, Enum
+    {
+        return Enum.GetValues<TEnum>()
+            .Where(v => Convert.ToInt32(v) != 0 && value.HasFlag(v))
+            .Select(v => v.ToString())
+            .ToList();
+    }
+
 }

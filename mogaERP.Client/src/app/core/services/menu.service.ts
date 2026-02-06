@@ -87,7 +87,7 @@ export class MenuService {
       displayName: 'إدارة المهام',
       icon: 'fa-solid fa-list-check',
       route: '/task-mangment/tasks',
-      pageName: 'Tasks',
+      pageName: 'TaskManagement',
       isGroup: false,
     },
     {

@@ -8,9 +8,12 @@ using mogaERP.Domain.Interfaces.AccountingModule;
 using mogaERP.Domain.Interfaces.Common;
 using mogaERP.Domain.Interfaces.InventoryModule;
 using mogaERP.Domain.Interfaces.ManufacturingModule;
+using mogaERP.Domain.Interfaces.SettingsModule;
 using mogaERP.Domain.Wrappers;
 using mogaERP.Services.Services.AccountingModule;
+using mogaERP.Services.Services.SettingsModule;
 using mogaERP.Services.Specifications.ManufacturingModule;
+using System.Threading;
 using static mogaERP.Services.Specifications.ItemSpecification;
 using static mogaERP.Services.Specifications.ManufacturingOrderSpecification;
 
@@ -23,18 +26,22 @@ public class ManufacturingOrderService : IManufacturingOrderService
     private readonly IDailyRestrictionService _dailyRestrictionService;
     private readonly IMaterialIssuePermissionService _materialIssuePermissionService;
     private readonly ILogger<ManufacturingOrderService> _logger;
+    private readonly ISettingsService _settingsService;
 
     public ManufacturingOrderService(
         IUnitOfWork unitOfWork,
         IDailyRestrictionService dailyRestrictionService,
         IReceiptPermissionService receiptPermissionService,
         IMaterialIssuePermissionService materialIssuePermissionService,
-        ILogger<ManufacturingOrderService> logger)
+        ILogger<ManufacturingOrderService> logger,
+        ISettingsService settingsService
+        )
     {
         _unitOfWork = unitOfWork;
         _dailyRestrictionService = dailyRestrictionService;
         _materialIssuePermissionService = materialIssuePermissionService;
         _logger = logger;
+        _settingsService = settingsService;
     }
 
     public async Task<ApiResponse<ItemStoreBalanceResponse>> GetItemStoreBalanceAsync(int itemId, int storeId, CancellationToken cancellationToken = default)
@@ -131,6 +138,11 @@ public class ManufacturingOrderService : IManufacturingOrderService
                 return ApiResponse<ManufacturingOrderResponse>.Failure(
                     new ErrorModel("المخزن غير موجود", AppStatusCode.NotFound));
 
+            var settingsResult = await _settingsService.GetAsync(cancellationToken);
+
+            var OperatingExpensesAccountId = settingsResult.Result.OperatingExpensesAccountId;
+            var WageExpensesAccountId = settingsResult.Result.WageExpensesAccountId;
+
             var dailyRestriction = new DailyRestriction
             {
                 RestrictionNumber = await _dailyRestrictionService.GenerateRestrictionNumberAsync(cancellationToken),
@@ -152,7 +164,7 @@ public class ManufacturingOrderService : IManufacturingOrderService
                     },
                     new DailyRestrictionDetail
                     {
-                        AccountId = 52, // TODO مصروفات تشغيلية متنوعة
+                        AccountId = OperatingExpensesAccountId,
                         Debit = 0,
                         Credit = totalOperatingExpenses,
                         Note = "مصروفات تشغيلية متنوعة",
@@ -161,7 +173,7 @@ public class ManufacturingOrderService : IManufacturingOrderService
                     },
                     new DailyRestrictionDetail
                     {
-                        AccountId = 91, // TODO مصروف اجور 
+                        AccountId = WageExpensesAccountId,
                         Debit = 0,
                         Credit = totalLaborCost,
                         Note = "أجور عمال",
@@ -629,31 +641,6 @@ public class ManufacturingOrderService : IManufacturingOrderService
             decimal materialCost = order.ManufacturingOrderItems?.Sum(i => i.QuantityEffective * (i.Item?.AverageCost ?? 0)) ?? 0;
             decimal overhead = (order.OperatingExpenses) + (order.LaborCost);
 
-            //if (order.DailyRestrictionId.HasValue)
-            //{
-            //    var dr = await _unitOfWork.Repository<DailyRestriction>()
-            //        .Query(d => d.Id == order.DailyRestrictionId.Value)
-            //        .Include(d => d.Details)
-            //        .FirstOrDefaultAsync(cancellationToken);
-            //    _logger.LogInformation("DailyRestrictionId: {DailyRestrictionId}", order.DailyRestrictionId);
-            //    _logger.LogInformation("DailyRestriction Details Count: {Count}", dr?.Details?.Count);
-            //    if (dr?.Details != null)
-            //    {
-            //        foreach (var detail in dr.Details)
-            //        {
-            //            _logger.LogInformation("Detail - AccountId: {AccountId}, Credit: {Credit}, Debit: {Debit}",
-            //                detail.AccountId, detail.Credit, detail.Debit);
-            //        }
-
-            //        var overheadAccounts = new List<int> { 52, 102 }; // TODO 
-            //        overhead = dr.Details
-            //            .Where(d => overheadAccounts.Contains(d.AccountId ?? 0))
-            //            .Sum(d => d.Credit ?? 0);
-
-            //        _logger.LogInformation("Calculated Overhead: {Overhead}", overhead);
-            //    }
-            //}
-
             decimal totalCost = materialCost + overhead;
             decimal unitCost = totalCost / actualQty;
 
@@ -752,6 +739,8 @@ public class ManufacturingOrderService : IManufacturingOrderService
             var fgStore = await _unitOfWork.Repository<Store>().GetByIdAsync(finalStoreId, cancellationToken);
             if (fgStore == null) throw new Exception("Finished goods store not found");
 
+            var settingsResult = await _settingsService.GetAsync(cancellationToken);
+            var ProductionStoreAccountId = settingsResult.Result.ProductionStoreAccountId;
             var drFinal = new DailyRestriction
             {
                 RestrictionNumber = await _dailyRestrictionService.GenerateRestrictionNumberAsync(cancellationToken),
@@ -771,7 +760,7 @@ public class ManufacturingOrderService : IManufacturingOrderService
                 },
                 new DailyRestrictionDetail
                 {
-                    AccountId = productionStoreAccountIdPlaceholder(),
+                    AccountId = ProductionStoreAccountId,
                     Credit = receipt.TotalAmount,
                     Note = $"تكلفة الإنتاج للمنتج التام",
                     From = fgStore.Name,
@@ -888,8 +877,4 @@ public class ManufacturingOrderService : IManufacturingOrderService
         return $"MC-OR-{year}-{(count + 1):D5}";
     }
 
-    private int productionStoreAccountIdPlaceholder()
-    {
-        return 73; // TODO
-    }
 }

@@ -1,0 +1,187 @@
+<main id="settings-form">
+  <div class="container-fluid">
+    <form [formGroup]="settingsForm" class="form p-2" (ngSubmit)="onSubmit()">
+      <p-toast position="top-left"></p-toast>
+
+      <h4>⚙️ الإعدادات المحاسبية</h4>
+
+      <div class="row">
+        <!-- Operating Expenses -->
+        <div class="col-md-6 mt-3">
+          <label class="form-label"
+            >حساب المصروفات التشغيلية <span class="text-danger">*</span></label
+          >
+          <ng-select
+            [items]="accounts"
+            bindLabel="nameAR"
+            bindValue="id"
+            placeholder="اختر الحساب"
+            formControlName="operatingExpensesAccountId"
+          ></ng-select>
+        </div>
+
+        <!-- Wage Expenses -->
+        <div class="col-md-6 mt-3">
+          <label class="form-label"
+            >حساب الأجور <span class="text-danger">*</span></label
+          >
+          <ng-select
+            [items]="accounts"
+            bindLabel="nameAR"
+            bindValue="id"
+            formControlName="wageExpensesAccountId"
+          ></ng-select>
+        </div>
+
+        <!-- COGS -->
+        <div class="col-md-6 mt-3">
+          <label class="form-label"
+            >حساب تكلفة البضاعة المباعة
+            <span class="text-danger">*</span></label
+          >
+          <ng-select
+            [items]="accounts"
+            bindLabel="nameAR"
+            bindValue="id"
+            formControlName="cogsAccountId"
+          ></ng-select>
+        </div>
+
+        <!-- Revenue Expenditure -->
+        <div class="col-md-6 mt-3">
+          <label class="form-label"
+            >حساب الأرباح والخسائر <span class="text-danger">*</span></label
+          >
+          <ng-select
+            [items]="accounts"
+            bindLabel="nameAR"
+            bindValue="id"
+            formControlName="revenueExpenditureAccountId"
+          ></ng-select>
+        </div>
+      </div>
+
+      <h4 class="mt-4">🏥 إعدادات التشغيل</h4>
+
+      <div class="row">
+        <!-- Main Store -->
+        <div class="col-md-6">
+          <label class="form-label"
+            >المخزن الرئيسي <span class="text-danger">*</span></label
+          >
+          <ng-select
+            [items]="stores"
+            bindLabel="name"
+            bindValue="id"
+            formControlName="mainStoreId"
+          ></ng-select>
+        </div>
+
+        <!-- Production Store -->
+        <div class="col-md-6">
+          <label class="form-label"
+            >مخزن الإنتاج <span class="text-danger">*</span></label
+          >
+          <ng-select
+            [items]="stores"
+            bindLabel="name"
+            bindValue="id"
+            formControlName="productionStoreAccountId"
+          ></ng-select>
+        </div>
+
+        <!-- Suppliers -->
+        <div class="col-md-6 mt-3">
+          <label class="form-label"
+            >حساب الموردين <span class="text-danger">*</span></label
+          >
+          <ng-select
+            [items]="accounts"
+            bindLabel="nameAR"
+            bindValue="id"
+            formControlName="suppliersAccountId"
+          ></ng-select>
+        </div>
+
+        <!-- Clients -->
+        <div class="col-md-6 mt-3">
+          <label class="form-label"
+            >حساب العملاء <span class="text-danger">*</span></label
+          >
+          <ng-select
+            [items]="accounts"
+            bindLabel="nameAR"
+            bindValue="id"
+            formControlName="clientsAccountId"
+          ></ng-select>
+        </div>
+      </div>
+
+      <h4 class="mt-4">↩️ حسابات المرتجعات والضرائب</h4>
+
+      <div class="row">
+        <div class="col-md-4">
+          <label class="form-label"
+            >مرتجع المبيعات <span class="text-danger">*</span></label
+          >
+          <ng-select
+            [items]="accounts"
+            bindLabel="nameAR"
+            bindValue="id"
+            formControlName="salesReturnAccountId"
+          ></ng-select>
+        </div>
+
+        <div class="col-md-4">
+          <label class="form-label"
+            >مرتجع تكلفة البضاعة <span class="text-danger">*</span></label
+          >
+          <ng-select
+            [items]="accounts"
+            bindLabel="nameAR"
+            bindValue="id"
+            formControlName="cogsReturnAccountId"
+          ></ng-select>
+        </div>
+
+        <div class="col-md-4">
+          <label class="form-label"
+            >مرتجع ضريبة القيمة المضافة
+            <span class="text-danger">*</span></label
+          >
+          <ng-select
+            [items]="accounts"
+            bindLabel="nameAR"
+            bindValue="id"
+            formControlName="vatReturnAccountId"
+          ></ng-select>
+        </div>
+      </div>
+
+      <h4 class="mt-4">📊 إعدادات الأداء</h4>
+
+      <div class="row">
+        <div class="col-md-4">
+          <label class="form-label"
+            >Benchmark <span class="text-danger">*</span></label
+          >
+          <input
+            type="number"
+            class="form-control"
+            formControlName="benchmark"
+          />
+        </div>
+      </div>
+
+      <div class="row justify-content-center gap-2 mt-4">
+        <button
+          type="submit"
+          class="btn-blue col-2"
+          [disabled]="settingsForm.invalid"
+        >
+          حفظ
+        </button>
+      </div>
+    </form>
+  </div>
+</main>

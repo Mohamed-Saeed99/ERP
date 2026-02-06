@@ -6,23 +6,27 @@ using mogaERP.Domain.Entities;
 using mogaERP.Domain.Interfaces.AccountingModule;
 using mogaERP.Domain.Interfaces.InventoryModule;
 using mogaERP.Domain.Interfaces.SalesModule;
+using mogaERP.Domain.Interfaces.SettingsModule;
 using System.Security;
 
 namespace mogaERP.Services.Services.SalesModule
 {
-    public class SalesReturnService(IUnitOfWork unitOfWork, ILogger<SalesReturns> logger, IReceiptPermissionService receiptPermissionService , IDailyRestrictionService dailyRestrictionService) : ISalesReturnService
+    public class SalesReturnService(IUnitOfWork unitOfWork, ILogger<SalesReturns> logger, IReceiptPermissionService receiptPermissionService , IDailyRestrictionService dailyRestrictionService , ISettingsService settingsService) : ISalesReturnService
     {
         private readonly IUnitOfWork _unitOfWork = unitOfWork;
         private readonly ILogger<SalesReturns> _logger = logger;
         private readonly IReceiptPermissionService _receiptPermissionService = receiptPermissionService;
         private readonly IDailyRestrictionService _dailyRestrictionService = dailyRestrictionService;
-
+        private readonly ISettingsService _settingsService = settingsService;
         public async Task<ApiResponse<SalesReturnResponse>> CreateAsync(SalesReturnRequest request, CancellationToken cancellationToken = default)
         {
-            // TODO
-            const int salesReturnAccountId = 15;   // مردودات المبيعات
-            const int costReturnedAccountId = 64;  // تكلفة البضاعة المرتجعة
-            const int vatRefundAccountId = 69;     // ضريبة القيمة المضافة المستردة 
+            var settingsResult = await _settingsService.GetAsync(cancellationToken);
+            var salesReturnAccountId = settingsResult.Result?.SalesReturnAccountId;
+            var costReturnedAccountId = settingsResult.Result?.COGSReturnAccountId;
+            var vatRefundAccountId = settingsResult.Result?.VATReturnAccountId;
+            //const int salesReturnAccountId = 15;   // مردودات المبيعات
+            //const int costReturnedAccountId = 64;  // تكلفة البضاعة المرتجعة
+            //const int vatRefundAccountId = 69;     // ضريبة القيمة المضافة المستردة 
 
             try
             {
@@ -350,10 +354,11 @@ namespace mogaERP.Services.Services.SalesModule
 
         public async Task<ApiResponse<string>> UpdateAsync(int id, SalesReturnRequest request, CancellationToken cancellationToken = default)
         {
-            // TODO
-            const int salesReturnAccountId = 15;   // مردودات المبيعات
-            const int costReturnedAccountId = 64;  // تكلفة البضاعة المرتجعة
-            const int vatRefundAccountId = 69;     // ضريبة القيمة المضافة المستردة 
+
+            var settingsResult = await _settingsService.GetAsync(cancellationToken);
+            var salesReturnAccountId = settingsResult.Result?.SalesReturnAccountId;
+            var costReturnedAccountId = settingsResult.Result?.COGSReturnAccountId;
+            var vatRefundAccountId = settingsResult.Result?.VATReturnAccountId;
 
             try
             {

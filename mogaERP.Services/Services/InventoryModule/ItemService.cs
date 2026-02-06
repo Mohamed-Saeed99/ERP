@@ -2,15 +2,19 @@
 using Microsoft.Extensions.Logging;
 using mogaERP.Domain.Contracts.InventoryModule.Items;
 using mogaERP.Domain.Interfaces.InventoryModule;
+using mogaERP.Domain.Interfaces.SettingsModule;
 
 namespace mogaERP.Services.Services.InventoryModule;
 public class ItemService(
     IUnitOfWork unitOfWork,
-    IMapper mapper, ILogger<ItemService> logger) : IItemService
+    ISettingsService settingsService,
+    IMapper mapper, ILogger<ItemService> logger
+    ) : IItemService
 {
     private readonly IUnitOfWork _unitOfWork = unitOfWork;
     private readonly IMapper _mapper = mapper;
     private readonly ILogger<ItemService> _logger = logger;
+    private readonly ISettingsService _settingsService = settingsService;
 
     public async Task<ApiResponse<string>> CreateItemAsync(ItemRequest request, CancellationToken cancellationToken = default)
     {
@@ -223,10 +227,18 @@ public class ItemService(
 
             var batchNumber = $"{cleanedName}-{mmYY}-{expYY}-{seq}";
 
+            var settingsResult = await _settingsService.GetAsync(cancellationToken);
+
+            var mainStoreId = settingsResult.Result.MainStoreId;
+
+            if (mainStoreId == null)
+            {
+                throw new Exception("حساب المخزن الرئيسي غير معرف في الإعدادات");
+            }
             var batch = new ItemBatch
             {
                 ItemId = item.Id,
-                StoreId = 1, // TODO المخزن الرئيسي
+                StoreId = mainStoreId,
                 Quantity = newQty,
                 RemainingQuantity = newQty,
                 UnitCost = newPrice,

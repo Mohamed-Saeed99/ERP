@@ -1,11 +1,5 @@
 ﻿using mogaERP.Domain.Contracts.SettingsModule;
 using mogaERP.Domain.Interfaces.SettingsModule;
-using System;
-using System.Collections.Generic;
-using System.Linq;
-using System.Text;
-using System.Threading.Tasks;
-
 namespace mogaERP.Services.Services.SettingsModule
 {
 
@@ -18,8 +12,7 @@ namespace mogaERP.Services.Services.SettingsModule
             _unitOfWork = unitOfWork;
         }
 
-        public async Task<ApiResponse<SystemConfigurationDTO>> GetAsync(
-            CancellationToken cancellationToken = default)
+        public async Task<ApiResponse<SystemConfigurationDTO>> GetAsync(CancellationToken cancellationToken = default)
         {
             try
             {
@@ -32,13 +25,19 @@ namespace mogaERP.Services.Services.SettingsModule
 
                 var response = new SystemConfigurationDTO
                 {
-                    ShiftRevenueAccountId = GetInt(dict, SystemSettingKey.ShiftRevenueAccountId),
+                    OperatingExpensesAccountId = GetInt(dict, SystemSettingKey.OperatingExpensesAccountId),
+                    WageExpensesAccountId = GetInt(dict, SystemSettingKey.WageExpensesAccountId),
+                    ProductionStoreAccountId = GetInt(dict, SystemSettingKey.ProductionStoreAccountId),
+                    COGSAccountId = GetInt(dict, SystemSettingKey.COGSAccountId),
+                    COGSReturnAccountId = GetInt(dict, SystemSettingKey.COGSReturnAccountId),
                     MainStoreId = GetInt(dict, SystemSettingKey.MainStoreId),
                     InventoryGainAccountId = GetInt(dict, SystemSettingKey.InventoryGainAccountId),
                     InventoryLossAccountId = GetInt(dict, SystemSettingKey.InventoryLossAccountId),
                     SuppliersAccountId = GetInt(dict, SystemSettingKey.SuppliersAccountId),
-                    DoctorsAccountId = GetInt(dict, SystemSettingKey.DoctorsAccountId),
+                    ClientsAccountId = GetInt(dict, SystemSettingKey.ClientsAccountId),
                     RevenueExpenditureAccountId = GetInt(dict, SystemSettingKey.RevenueExpenditureAccountId),
+                    SalesReturnAccountId = GetInt(dict, SystemSettingKey.SalesReturnAccountId),
+                    VATReturnAccountId = GetInt(dict, SystemSettingKey.VATReturnAccountId),
                     Benchmark = GetDecimal(dict, SystemSettingKey.Benchmark)
                 };
 
@@ -51,22 +50,32 @@ namespace mogaERP.Services.Services.SettingsModule
             }
         }
 
-        public async Task<ApiResponse<string>> SaveAsync(
-            SystemConfigurationDTO request,
-            CancellationToken cancellationToken = default)
+        public async Task<ApiResponse<string>> SaveAsync(SystemConfigurationDTO request,CancellationToken cancellationToken = default)
         {
             try
             {
                 if (request.Benchmark <= 0)
                     return ApiResponse<string>.Failure(AppErrors.TransactionFailed);
 
-                await UpsertAsync(SystemSettingKey.ShiftRevenueAccountId, request.ShiftRevenueAccountId, cancellationToken);
+                await UpsertAsync(SystemSettingKey.OperatingExpensesAccountId, request.OperatingExpensesAccountId, cancellationToken);
+                await UpsertAsync(SystemSettingKey.WageExpensesAccountId, request.WageExpensesAccountId, cancellationToken);
+                await UpsertAsync(SystemSettingKey.ProductionStoreAccountId, request.ProductionStoreAccountId, cancellationToken);
+                await UpsertAsync(SystemSettingKey.COGSAccountId, request.COGSAccountId, cancellationToken);
+                await UpsertAsync(SystemSettingKey.COGSReturnAccountId, request.COGSReturnAccountId, cancellationToken);
+
                 await UpsertAsync(SystemSettingKey.MainStoreId, request.MainStoreId, cancellationToken);
+
                 await UpsertAsync(SystemSettingKey.InventoryGainAccountId, request.InventoryGainAccountId, cancellationToken);
                 await UpsertAsync(SystemSettingKey.InventoryLossAccountId, request.InventoryLossAccountId, cancellationToken);
+
                 await UpsertAsync(SystemSettingKey.SuppliersAccountId, request.SuppliersAccountId, cancellationToken);
-                await UpsertAsync(SystemSettingKey.DoctorsAccountId, request.DoctorsAccountId, cancellationToken);
+                await UpsertAsync(SystemSettingKey.ClientsAccountId, request.ClientsAccountId, cancellationToken);
+
                 await UpsertAsync(SystemSettingKey.RevenueExpenditureAccountId, request.RevenueExpenditureAccountId, cancellationToken);
+
+                await UpsertAsync(SystemSettingKey.SalesReturnAccountId, request.SalesReturnAccountId, cancellationToken);
+                await UpsertAsync(SystemSettingKey.VATReturnAccountId, request.VATReturnAccountId, cancellationToken);
+
                 await UpsertAsync(SystemSettingKey.Benchmark, request.Benchmark, cancellationToken);
 
                 await _unitOfWork.CompleteAsync(cancellationToken);
@@ -79,10 +88,7 @@ namespace mogaERP.Services.Services.SettingsModule
             }
         }
 
-        private async Task UpsertAsync(
-            SystemSettingKey key,
-            object value,
-            CancellationToken cancellationToken)
+        private async Task UpsertAsync(SystemSettingKey key,object value,CancellationToken cancellationToken)
         {
             var repo = _unitOfWork.Repository<SystemSetting>();
             var stringValue = value.ToString()!;

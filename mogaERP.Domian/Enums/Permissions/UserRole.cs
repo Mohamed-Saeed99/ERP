@@ -14,16 +14,16 @@ namespace mogaERP.Domain.Enums.Permissions
 
     public enum AppPage
     {
-        Purchases,
-        Sales,
-        Inventory,
-        Manufacturing,
-        Finance,
-        HR,
-        CRM,
-        Reports,
-        Settings,
-        Administration
+        Purchases = 1,
+        Inventory = 2,
+        Sales = 3,
+        Manufacturing = 4,
+        Finance = 5,
+        HR = 6,
+        CRM = 7,
+        Reports = 8,
+        Settings = 9,
+        TaskManagement = 10,
     }
     public enum SystemDepartment
     {
@@ -33,6 +33,7 @@ namespace mogaERP.Domain.Enums.Permissions
         Sales,
         HR,
         Manufacturing,
+        CRM,
     }
 
     public enum AppFeature
@@ -60,11 +61,9 @@ namespace mogaERP.Domain.Enums.Permissions
         Manufacturingroccess,
         // ================= Finance =================
         FinanceDashboard,
-
         TreasuryIndex,
         TreasurySupplyReceipt,
         TreasuryExchangePermission,
-
         AddNotice,
         DeductNotice,
         JournalEntries,
@@ -72,25 +71,22 @@ namespace mogaERP.Domain.Enums.Permissions
         StaffList,
         StaffAdd,
         StaffEdit,
-
         StaffClassification,
         DepartmentAdmin,
         JobManagement,
-
         Attendance,
         Penalties,
         Vacations,
         Advances,
         Salaries,
+        // ================= CRM =================
+        Leads,
+        Meetings,
+        Calls,
+        FollowUps,
         // ================= Settings =================
-        InsuranceCompanies,
+        Clients,
         Suppliers,
-        MedicalDepartments,
-        MedicalServicesList,
-        DoctorsList,
-        Floors,
-        Rooms,
-        Beds,
         MainGroups,
         ItemGroups,
         Units,
@@ -104,7 +100,6 @@ namespace mogaERP.Domain.Enums.Permissions
         FiscalYears,
         PermissionsManagement,
         AppsManagement,
-
         // ================= System =================
         FullAccess
     }

@@ -124,6 +124,18 @@ export class PermissionsComponent {
         { key: 'Vacations', displayName: 'الإجازات', selected: false },
       ],
     },
+    {
+      page: 'CRM',
+      emoji: '📞',
+      displayName: 'إدارة العملاء',
+      selected: false,
+      features: [
+        { key: 'Leads', displayName: 'العملاء المحتملين', selected: false },
+        { key: 'Meetings', displayName: 'الاجتماعات', selected: false },
+        { key: 'Calls', displayName: 'المكالمات', selected: false },
+        { key: 'FollowUps', displayName: 'المتابعات', selected: false },
+      ],
+    },
 
     // ================= Settings =================
     {

@@ -711,33 +711,45 @@ public class StaffService(
                 [SystemDepartment.Finance] = new[]
                 {
                 AppPage.Finance,
-                AppPage.Reports
+                AppPage.Reports,
+                AppPage.TaskManagement
                 },
 
                 [SystemDepartment.Inventory] = new[]
                 {
                 AppPage.Purchases,
-                AppPage.Inventory
+                AppPage.Inventory,
+                AppPage.TaskManagement
                 },
 
                 [SystemDepartment.Sales] = new[]
                 {
                 AppPage.Sales,
                 AppPage.CRM,
-                AppPage.Reports
+                AppPage.Reports,
+                AppPage.TaskManagement
                 },
 
                 [SystemDepartment.HR] = new[]
                 {
                 AppPage.HR,
-                AppPage.Reports
+                AppPage.Reports,
+                AppPage.TaskManagement
+                },
+
+                [SystemDepartment.CRM] = new[]
+                {
+                AppPage.CRM,
+                AppPage.Reports,
+                AppPage.TaskManagement
                 },
 
                 [SystemDepartment.Manufacturing] = new[]
                 {
                 AppPage.Manufacturing,
                 AppPage.Inventory,
-                AppPage.Reports
+                AppPage.Reports,
+                AppPage.TaskManagement
                 },
 
                 [SystemDepartment.Admin] = Enum.GetValues<AppPage>()

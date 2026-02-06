@@ -19,6 +19,7 @@ import { EntriesTypesComponent } from './finance-settings/entries-types/entries-
 import { TaxesComponent } from './finance-settings/taxes/taxes.component';
 import { SettingsMainComponent } from '../settings/settings-main/settings-main.component';
 import { PermissionsComponent } from '../settings/permissions/permissions.component';
+import { BasicDataComponent } from '../settings/basic-data/basic-data.component';
 
 const routes: Routes = [
   { path: '', component: SettingsMainComponent },
@@ -46,6 +47,7 @@ const routes: Routes = [
   { path: 'finance-settings/taxes', component: TaxesComponent },
   { path: 'finance-settings/financial-year', component: FinYearComponent },
   { path: 'permissions', component: PermissionsComponent },
+  { path: 'basic-data', component: BasicDataComponent },
 ];
 
 @NgModule({

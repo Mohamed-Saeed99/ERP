@@ -6,6 +6,7 @@ using mogaERP.Domain.Entities;
 using mogaERP.Domain.Interfaces.AccountingModule;
 using mogaERP.Domain.Interfaces.InventoryModule;
 using mogaERP.Domain.Interfaces.SalesModule;
+using mogaERP.Domain.Interfaces.SettingsModule;
 
 namespace mogaERP.Services.Services.SalesModule
 {
@@ -15,17 +16,20 @@ namespace mogaERP.Services.Services.SalesModule
         private readonly ILogger<SalesInvoiceService> _logger;
         private readonly IDailyRestrictionService _dailyRestrictionService;
         private readonly IMaterialIssuePermissionService _materialIssuePermissionService;
-
+        private readonly ISettingsService _settingsService;
         public SalesInvoiceService(
             IUnitOfWork unitOfWork,
             ILogger<SalesInvoiceService> logger,
             IDailyRestrictionService dailyRestrictionService,
-            IMaterialIssuePermissionService materialIssuePermissionService)
+            IMaterialIssuePermissionService materialIssuePermissionService,
+            ISettingsService settingsService
+            )
         {
             _unitOfWork = unitOfWork;
             _logger = logger;
             _dailyRestrictionService = dailyRestrictionService;
             _materialIssuePermissionService = materialIssuePermissionService;
+            _settingsService = settingsService;
         }
 
         public async Task<ApiResponse<SalesInvoiceResponse>> CreateAsync(SalesInvoiceRequest request, CancellationToken cancellationToken = default)
@@ -197,8 +201,9 @@ namespace mogaERP.Services.Services.SalesModule
                     StoreId = request.StoreId,
                     DisbursementRequestId = null,
                 };
-                // التكلفة اللي طالعة من المخزن
                 var totalCost = createdInvoice.Items.Sum(i => i.Quantity * i.Item.AverageCost);
+                var settingsResult = await _settingsService.GetAsync(cancellationToken);
+                var COGSAccountId = settingsResult.Result?.COGSAccountId;
                 // قيد اذن الصرف
                 var permissionDailyRestriction = new DailyRestriction
                 {
@@ -212,8 +217,7 @@ namespace mogaERP.Services.Services.SalesModule
                     [
                         new DailyRestrictionDetail
                         {
-                            // TODO: Get from config
-                            AccountId = 63,
+                            AccountId = COGSAccountId,
                             Debit = totalCost,
                             Credit = 0,
                             Note = $"من حـ/ تكلفة البضاعة المباعة - إذن صرف ",
@@ -458,14 +462,12 @@ namespace mogaERP.Services.Services.SalesModule
 
                 await _unitOfWork.BeginTransactionAsync(cancellationToken);
 
-                // 1️⃣ حذف الأصناف القديمة
                 var oldItems = await _unitOfWork.Repository<InvoiceItem>()
                     .Query(x => x.InvoiceId == existing.Id)
                     .ToListAsync(cancellationToken);
                 _unitOfWork.Repository<InvoiceItem>().RemoveRange(oldItems);
                 await _unitOfWork.CompleteAsync(cancellationToken);
 
-                // 2️⃣ إضافة الأصناف الجديدة
                 var items = request.Items.Select(i => new InvoiceItem
                 {
                     ItemId = i.ItemId,
@@ -487,7 +489,6 @@ namespace mogaERP.Services.Services.SalesModule
                     withHoldingTaxAccountId = withHoldingTax?.AccountId;
                 }
 
-                // 3️⃣ تحديث بيانات الفاتورة
                 existing.Date = request.InvoiceDate;
                 existing.CustomerId = request.CustomerId;
                 existing.QuotationId = request.QuotationId;
@@ -503,7 +504,6 @@ namespace mogaERP.Services.Services.SalesModule
                 _unitOfWork.Repository<Invoice>().Update(existing);
                 await _unitOfWork.CompleteAsync(cancellationToken);
 
-                // 4️⃣ تحديث القيد المحاسبي للفاتورة
                 var invoiceRestriction = await _unitOfWork.Repository<DailyRestriction>()
                     .Query(x => x.Id == existing.DailyRestrictionId)
                     .Include(x => x.Details)
@@ -518,50 +518,49 @@ namespace mogaERP.Services.Services.SalesModule
                     invoiceRestriction.Description = $"فاتورة مبيعات رقم {existing.InvoiceNumber}";
 
                     invoiceRestriction.Details = new List<DailyRestrictionDetail>
-            {
-                new()
-                {
-                    AccountId = customer.AccountId,
-                    Debit = existing.TotalWithTax,
-                    Credit = 0,
-                    Note = $"فاتورة مبيعات رقم {existing.InvoiceNumber}",
-                    From = customer.Name,
-                    To = "المبيعات"
-                },
-                new()
-                {
-                    AccountId = withHoldingTaxAccountId,
-                    Debit = existing.TotalWithholdingTax,
-                    Credit = 0,
-                    Note = $"ضريبة خصم فاتورة مبيعات رقم {existing.InvoiceNumber}",
-                    From = customer.Name,
-                    To = "مصلحة الضرائب"
-                },
-                new()
-                {
-                    AccountId = existing.RevenueTypeId,
-                    Debit = 0,
-                    Credit = existing.Subtotal,
-                    Note = $"إيراد فاتورة مبيعات رقم {existing.InvoiceNumber}",
-                    From = "الإيرادات",
-                    To = "العميل"
-                },
-                new()
-                {
-                    AccountId = tax?.AccountId,
-                    Debit = 0,
-                    Credit = existing.TaxAmount,
-                    Note = $"ضريبة مبيعات رقم {existing.InvoiceNumber}",
-                    From = "الضريبة المستحقة",
-                    To = "المبيعات"
-                }
-            };
+                    {
+                        new()
+                        {
+                            AccountId = customer.AccountId,
+                            Debit = existing.TotalWithTax,
+                            Credit = 0,
+                            Note = $"فاتورة مبيعات رقم {existing.InvoiceNumber}",
+                            From = customer.Name,
+                            To = "المبيعات"
+                        },
+                        new()
+                        {
+                            AccountId = withHoldingTaxAccountId,
+                            Debit = existing.TotalWithholdingTax,
+                            Credit = 0,
+                            Note = $"ضريبة خصم فاتورة مبيعات رقم {existing.InvoiceNumber}",
+                            From = customer.Name,
+                            To = "مصلحة الضرائب"
+                        },
+                        new()
+                        {
+                            AccountId = existing.RevenueTypeId,
+                            Debit = 0,
+                            Credit = existing.Subtotal,
+                            Note = $"إيراد فاتورة مبيعات رقم {existing.InvoiceNumber}",
+                            From = "الإيرادات",
+                            To = "العميل"
+                        },
+                        new()
+                        {
+                            AccountId = tax?.AccountId,
+                            Debit = 0,
+                            Credit = existing.TaxAmount,
+                            Note = $"ضريبة مبيعات رقم {existing.InvoiceNumber}",
+                            From = "الضريبة المستحقة",
+                            To = "المبيعات"
+                        }
+                    };
 
                     _unitOfWork.Repository<DailyRestriction>().Update(invoiceRestriction);
                     await _unitOfWork.CompleteAsync(cancellationToken);
                 }
 
-                // 5️⃣ تحديث إذن الصرف (مع حذف الـ Batches المرتبطة الأول)
                 var permission = await _unitOfWork.Repository<MaterialIssuePermission>()
                     .Query(x => x.Id == existing.MaterialIssuePermissionId && !x.IsDeleted)
                     .Include(x => x.Items)
@@ -570,7 +569,6 @@ namespace mogaERP.Services.Services.SalesModule
 
                 if (permission != null)
                 {
-                    // حذف الـ batches قبل حذف items
                     var oldBatches = permission.Items.SelectMany(i => i.Batches).ToList();
                     if (oldBatches.Any())
                     {
@@ -602,14 +600,14 @@ namespace mogaERP.Services.Services.SalesModule
                     _unitOfWork.Repository<MaterialIssuePermission>().Update(permission);
                     await _unitOfWork.CompleteAsync(cancellationToken);
 
-                    // 6️⃣ تحديث قيد إذن الصرف
                     var totalCost = createdInvoiceItems.Sum(i => i.Quantity * i.Item.AverageCost);
 
                     var permissionRestriction = await _unitOfWork.Repository<DailyRestriction>()
                         .Query(x => x.DocumentNumber == existing.InvoiceNumber && x.Description.Contains("إذن صرف"))
                         .Include(x => x.Details)
                         .FirstOrDefaultAsync(cancellationToken);
-
+                    var settingsResult = await _settingsService.GetAsync(cancellationToken);
+                    var COGSAccountId = settingsResult.Result?.COGSAccountId;
                     if (permissionRestriction != null)
                     {
                         _unitOfWork.Repository<DailyRestrictionDetail>().RemoveRange(permissionRestriction.Details);
@@ -618,27 +616,26 @@ namespace mogaERP.Services.Services.SalesModule
                         permissionRestriction.RestrictionDate = existing.Date;
                         permissionRestriction.Description = $"تحديث إذن صرف لفاتورة مبيعات رقم {existing.InvoiceNumber}";
                         permissionRestriction.Details = new List<DailyRestrictionDetail>
-                {
-                    new()
-                    {
-                        // TODO
-                        AccountId = 63, // تكلفة البضاعة المباعة
-                        Debit = totalCost,
-                        Credit = 0,
-                        Note = $"من حـ/ تكلفة البضاعة المباعة - إذن صرف ",
-                        From = "تكلفة البضاعة المباعة",
-                        To = "المخزن"
-                    },
-                    new()
-                    {
-                        AccountId = store.AccountId,
-                        Debit = 0,
-                        Credit = totalCost,
-                        Note = $"إلى حـ/ المخزن - إذن صرف ",
-                        From = "المخزن",
-                        To = "تكلفة البضاعة المباعة"
-                    }
-                };
+                        {
+                            new()
+                            {
+                                AccountId = COGSAccountId,
+                                Debit = totalCost,
+                                Credit = 0,
+                                Note = $"من حـ/ تكلفة البضاعة المباعة - إذن صرف ",
+                                From = "تكلفة البضاعة المباعة",
+                                To = "المخزن"
+                            },
+                            new()
+                            {
+                                AccountId = store.AccountId,
+                                Debit = 0,
+                                Credit = totalCost,
+                                Note = $"إلى حـ/ المخزن - إذن صرف ",
+                                From = "المخزن",
+                                To = "تكلفة البضاعة المباعة"
+                            }
+                        };
 
                         _unitOfWork.Repository<DailyRestriction>().Update(permissionRestriction);
                         await _unitOfWork.CompleteAsync(cancellationToken);
