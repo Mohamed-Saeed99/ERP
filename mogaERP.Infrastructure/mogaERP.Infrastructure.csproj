@@ -58,5 +58,9 @@
 		<ProjectReference Include="..\mogaERP.Services\mogaERP.Services.csproj" />
 	</ItemGroup>
 
+	<ItemGroup>
+	  <Folder Include="Migrations\" />
+	</ItemGroup>
+
 </Project>
 

@@ -52,7 +52,8 @@ builder.Services.AddCors(options =>
             "http://localhost:4200",
             "https://localhost:4200",
             "https://erp.mogasoft.net",
-            "https://acc.mogasoft.net"
+            "https://acc.mogasoft.net",
+            "https://infinity-erp.runasp.net"
         )
         .AllowAnyHeader()
         .AllowAnyMethod()

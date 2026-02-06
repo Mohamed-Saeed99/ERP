@@ -24,7 +24,7 @@ export class FinanceService {
   dailyEntries = signal<DailyEntry[]>([]);
   supplyReceipts = signal<any[]>([]);
   exchangePermissions = signal<any[]>([]);
-  constructor(private http: HttpClient) {}
+  constructor(private http: HttpClient) { }
 
   // ============================================== Banks ==============================================
   getAllBanks(
@@ -62,8 +62,8 @@ export class FinanceService {
   GetAccountTreeHierarchicalData(SearchText: string) {
     return this.http.get<any>(
       this.baseUrl +
-        'Accounting/AccountTree/Hierarchical?SearchText=' +
-        SearchText,
+      'Accounting/AccountTree/Hierarchical?SearchText=' +
+      SearchText,
     );
   }
   getAccountById(id: number) {
@@ -140,8 +140,8 @@ export class FinanceService {
   GetCostCenterTreeHierarchicalData(SearchText: string) {
     return this.http.get<any>(
       this.baseUrl +
-        'CostCenterTree/GetCostCenterTreeHierarchicalData?SearchText=' +
-        SearchText,
+      'CostCenterTree/GetCostCenterTreeHierarchicalData?SearchText=' +
+      SearchText,
     );
   }
   addCostCenter(costCenter: any) {
@@ -323,7 +323,7 @@ export class FinanceService {
   disableTreasury(id: number, closeInDate: any) {
     return this.http.put<any>(
       this.baseUrl +
-        `Treasuries/Movement/${id}/Disable?closeInDate=${closeInDate}`,
+      `Treasuries/Movement/${id}/Disable?closeInDate=${closeInDate}`,
       {},
     );
   }
